@@ -12,6 +12,9 @@ KeyPool
 GroqClient
   * one shared ``httpx.AsyncClient`` (HTTP/2 when available)
   * ``post_json`` / ``post_multipart`` / ``post_bytes`` / ``stream_sse``
+  * every HTTP attempt is reported to an optional ``UsageRecorder`` (kind, model, key, status,
+    latency, tokens / audio seconds / characters), and ``x-ratelimit-*`` headers are kept as
+    per-(key, model) quota snapshots on the ``KeyState``
 """
 
 from __future__ import annotations
@@ -24,9 +27,12 @@ import time
 from collections.abc import AsyncIterator, Callable, Mapping
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import httpx
+
+from app.services.usage import UsageRecorder
 
 logger = logging.getLogger(__name__)
 
@@ -121,6 +127,43 @@ def cooldown_from_headers(headers: Mapping[str, str], default: float) -> float:
     return default
 
 
+_QUOTA_HEADERS = {
+    "limitRequests": "x-ratelimit-limit-requests",
+    "remainingRequests": "x-ratelimit-remaining-requests",
+    "limitTokens": "x-ratelimit-limit-tokens",
+    "remainingTokens": "x-ratelimit-remaining-tokens",
+}
+
+
+def parse_ratelimit_headers(headers: Mapping[str, str], now: datetime | None = None) -> dict[str, Any]:
+    """Quota snapshot from Groq's ``x-ratelimit-*`` headers (empty dict when none are present).
+
+    Groq reports requests per *day* and tokens per *minute*; reset durations such as
+    ``"3h36m0s"`` are converted to absolute ISO timestamps.
+    """
+    now = now or datetime.now(UTC)
+    out: dict[str, Any] = {}
+    for name, header in _QUOTA_HEADERS.items():
+        raw = headers.get(header)
+        if raw is None:
+            continue
+        try:
+            out[name] = int(float(raw))
+        except ValueError:
+            continue
+    for name, header in (
+        ("resetAt", "x-ratelimit-reset-requests"),
+        ("resetTokensAt", "x-ratelimit-reset-tokens"),
+    ):
+        raw = headers.get(header)
+        secs = parse_duration(raw) if raw else None
+        if secs is not None:
+            out[name] = (now + timedelta(seconds=secs)).isoformat()
+    if out:
+        out["updatedAt"] = now.isoformat()
+    return out
+
+
 # --------------------------------------------------------------------------- key pool
 
 
@@ -134,6 +177,7 @@ class KeyState:
     rate_limited: int = 0
     failovers: int = 0
     errors: int = 0
+    quota: dict[str, dict[str, Any]] = field(default_factory=dict)  # model -> last rate-limit snapshot
 
 
 class KeyPool:
@@ -204,6 +248,7 @@ class KeyPool:
                     "errors": ks.errors,
                     "disabled": ks.disabled,
                     "coolingModels": cooling,
+                    "quota": {m: dict(q) for m, q in ks.quota.items()},
                 }
             )
         return {
@@ -243,6 +288,67 @@ def _error_message(resp: httpx.Response) -> str:
     return resp.text[:300] if resp.text else resp.reason_phrase
 
 
+STT_MIN_BILLED_S = 10.0  # Groq bills every transcription as at least 10 seconds of audio
+
+
+def _kind_for(path: str, kind: str | None) -> str:
+    if kind:
+        return kind
+    if "transcriptions" in path or "translations" in path:
+        return "stt"
+    if "speech" in path:
+        return "tts"
+    return "chat"
+
+
+def extract_usage(data: Any) -> dict[str, int] | None:
+    """Token usage from a chat response or final stream chunk (``usage`` or ``x_groq.usage``)."""
+    if not isinstance(data, dict):
+        return None
+    usage = data.get("usage")
+    if not isinstance(usage, dict):
+        xg = data.get("x_groq")
+        usage = xg.get("usage") if isinstance(xg, dict) else None
+    if not isinstance(usage, dict):
+        return None
+    try:
+        return {
+            "input_tokens": int(usage.get("prompt_tokens") or 0),
+            "output_tokens": int(usage.get("completion_tokens") or 0),
+        }
+    except (TypeError, ValueError):
+        return None
+
+
+class SSEStream:
+    """Async iterator over parsed SSE events that remembers the token usage chunk.
+
+    Iterates exactly like ``iter_sse`` (existing callers are unaffected); ``usage`` is set
+    once a chunk carrying ``usage`` / ``x_groq.usage`` has been seen.
+    """
+
+    def __init__(self, events: AsyncIterator[dict[str, Any]]) -> None:
+        self._events = events
+        self.usage: dict[str, int] | None = None
+        self.failed = False
+
+    def __aiter__(self) -> SSEStream:
+        return self
+
+    async def __anext__(self) -> dict[str, Any]:
+        try:
+            event = await self._events.__anext__()
+        except StopAsyncIteration:
+            raise
+        except Exception:
+            self.failed = True
+            raise
+        usage = extract_usage(event)
+        if usage is not None:
+            self.usage = usage
+        return event
+
+
 class GroqClient:
     def __init__(
         self,
@@ -252,9 +358,11 @@ class GroqClient:
         http2: bool = True,
         transport: httpx.AsyncBaseTransport | None = None,
         max_transient_retries: int = 1,
+        usage: UsageRecorder | None = None,
     ) -> None:
         self.pool = pool
         self.max_transient_retries = max_transient_retries
+        self.usage = usage
         if http2:
             try:
                 import h2  # noqa: F401
@@ -271,10 +379,34 @@ class GroqClient:
     async def aclose(self) -> None:
         await self._http.aclose()
 
+    # ------------------------------------------------------------------ accounting
+    @staticmethod
+    def _elapsed_ms(started: float) -> float:
+        return (time.perf_counter() - started) * 1000.0
+
+    def _record(
+        self, kind: str, model: str, ks: KeyState, status: str, started: float, **amounts: float
+    ) -> None:
+        if self.usage is None:
+            return
+        try:
+            self.usage.record_call(kind, model, ks.key_id, status, self._elapsed_ms(started), **amounts)
+        except Exception:  # accounting must never break a request
+            logger.exception("usage recording failed")
+
+    @staticmethod
+    def _capture_quota(ks: KeyState, model: str, headers: Mapping[str, str]) -> None:
+        snap = parse_ratelimit_headers(headers)
+        if snap:
+            ks.quota[model] = {**ks.quota.get(model, {}), **snap}
+
+    # ------------------------------------------------------------------ send
     async def _send(
-        self, model: str, build: Callable[[str], httpx.Request], stream: bool = False
-    ) -> httpx.Response:
-        """Send with failover. Returns a successful (2xx) response; for stream=True caller must close."""
+        self, model: str, build: Callable[[str], httpx.Request], stream: bool = False, kind: str = "chat"
+    ) -> tuple[httpx.Response, KeyState, float]:
+        """Send with failover. Returns a successful (2xx) response, the key that served it and the
+        attempt's start time (perf_counter); for stream=True the caller must close the response.
+        Failed attempts are recorded here; the caller records the successful one (it knows the usage)."""
         stats = _current_stats.get()
         transient_left = self.max_transient_retries
         prev: KeyState | None = None
@@ -286,14 +418,18 @@ class GroqClient:
                 prev.failovers += 1
                 if stats is not None:
                     stats.key_switches += 1
+                if self.usage is not None:
+                    self.usage.record_failover(prev.key_id)
             ks.requests += 1
             if stats is not None:
                 stats.requests += 1
+            started = time.perf_counter()
             try:
                 resp = await self._http.send(build(ks.key), stream=stream)
             except httpx.TransportError as e:
                 ks.errors += 1
                 last_exc = e
+                self._record(kind, model, ks, "error", started)
                 logger.warning("Groq transport error on %s (%s): %s", ks.key_id, model, type(e).__name__)
                 if transient_left > 0:
                     transient_left -= 1
@@ -301,12 +437,14 @@ class GroqClient:
                     continue
                 raise GroqAPIError(0, f"transport error: {type(e).__name__}") from e
 
+            self._capture_quota(ks, model, resp.headers)
             if resp.status_code < 400:
-                return resp
+                return resp, ks, started
 
             if stream:
                 await resp.aread()
                 await resp.aclose()
+            self._record(kind, model, ks, "429" if resp.status_code == 429 else "error", started)
             if resp.status_code == 429:
                 cd = cooldown_from_headers(resp.headers, self.pool.default_cooldown)
                 self.pool.mark_rate_limited(ks, model, cd)
@@ -337,23 +475,32 @@ class GroqClient:
     def _auth(key: str) -> dict[str, str]:
         return {"Authorization": f"Bearer {key}"}
 
-    async def post_json(self, path: str, model: str, payload: dict[str, Any]) -> dict[str, Any]:
+    async def post_json(
+        self, path: str, model: str, payload: dict[str, Any], kind: str | None = None
+    ) -> dict[str, Any]:
         body = {"model": model, **payload}
+        kind = _kind_for(path, kind)
 
         def build(key: str) -> httpx.Request:
             return self._http.build_request("POST", path, json=body, headers=self._auth(key))
 
-        resp = await self._send(model, build)
+        resp, ks, started = await self._send(model, build, kind=kind)
         data: dict[str, Any] = resp.json()
+        self._record(kind, model, ks, "ok", started, **(extract_usage(data) or {}))
         return data
 
-    async def post_bytes(self, path: str, model: str, payload: dict[str, Any]) -> bytes:
+    async def post_bytes(
+        self, path: str, model: str, payload: dict[str, Any], kind: str | None = None
+    ) -> bytes:
         body = {"model": model, **payload}
+        kind = _kind_for(path, kind)
 
         def build(key: str) -> httpx.Request:
             return self._http.build_request("POST", path, json=body, headers=self._auth(key))
 
-        resp = await self._send(model, build)
+        resp, ks, started = await self._send(model, build, kind=kind)
+        text = body.get("input")
+        self._record(kind, model, ks, "ok", started, chars=len(text) if isinstance(text, str) else 0)
         return resp.content
 
     async def post_multipart(
@@ -362,32 +509,48 @@ class GroqClient:
         model: str,
         data: dict[str, str],
         files: dict[str, tuple[str, bytes, str]],
+        kind: str | None = None,
     ) -> dict[str, Any]:
         form = {"model": model, **data}
+        kind = _kind_for(path, kind)
 
         def build(key: str) -> httpx.Request:
             return self._http.build_request("POST", path, data=form, files=files, headers=self._auth(key))
 
-        resp = await self._send(model, build)
+        resp, ks, started = await self._send(model, build, kind=kind)
         out: dict[str, Any] = resp.json()
+        amounts: dict[str, float] = {}
+        if kind == "stt":
+            try:
+                duration = float(out.get("duration") or 0.0)
+            except (TypeError, ValueError):
+                duration = 0.0
+            amounts = {"audio_seconds": duration, "billed_audio_seconds": max(duration, STT_MIN_BILLED_S)}
+        self._record(kind, model, ks, "ok", started, **amounts)
         return out
 
     @asynccontextmanager
     async def stream_sse(
-        self, path: str, model: str, payload: dict[str, Any]
-    ) -> AsyncIterator[AsyncIterator[dict[str, Any]]]:
-        """Yield an async iterator of parsed SSE `data:` JSON events (stops at [DONE])."""
-        body = {"model": model, "stream": True, **payload}
+        self, path: str, model: str, payload: dict[str, Any], kind: str | None = None
+    ) -> AsyncIterator[SSEStream]:
+        """Yield an async iterator of parsed SSE `data:` JSON events (stops at [DONE]).
+
+        Asks Groq for a final usage chunk (``stream_options.include_usage``); the iterator's
+        ``usage`` attribute holds it and the call is recorded when the stream is closed."""
+        body = {"model": model, "stream": True, "stream_options": {"include_usage": True}, **payload}
+        kind = _kind_for(path, kind)
 
         def build(key: str) -> httpx.Request:
             headers = {**self._auth(key), "Accept": "text/event-stream"}
             return self._http.build_request("POST", path, json=body, headers=headers)
 
-        resp = await self._send(model, build, stream=True)
+        resp, ks, started = await self._send(model, build, stream=True, kind=kind)
+        events = SSEStream(iter_sse(resp.aiter_lines()))
         try:
-            yield iter_sse(resp.aiter_lines())
+            yield events
         finally:
             await resp.aclose()
+            self._record(kind, model, ks, "error" if events.failed else "ok", started, **(events.usage or {}))
 
 
 async def iter_sse(lines: AsyncIterator[str]) -> AsyncIterator[dict[str, Any]]:

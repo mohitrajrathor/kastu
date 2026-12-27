@@ -127,7 +127,7 @@ class GroqReplyLLM:
         }
         if self.reasoning_effort:
             payload["reasoning_effort"] = self.reasoning_effort
-        async with self.client.stream_sse("chat/completions", self.model, payload) as events:
+        async with self.client.stream_sse("chat/completions", self.model, payload, kind="chat") as events:
             async for event in events:
                 choices = event.get("choices") or []
                 if not choices:
@@ -158,7 +158,7 @@ class GroqGrammarChecker:
         }
         if self.reasoning_effort:
             payload["reasoning_effort"] = self.reasoning_effort
-        data = await self.client.post_json("chat/completions", self.model, payload)
+        data = await self.client.post_json("chat/completions", self.model, payload, kind="grammar")
         try:
             content = data["choices"][0]["message"]["content"]
         except (KeyError, IndexError, TypeError):

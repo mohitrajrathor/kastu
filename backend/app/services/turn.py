@@ -45,6 +45,8 @@ class TurnResult:
     corrections: list[GrammarCorrection] = field(default_factory=list)
     metrics: dict[str, Any] = field(default_factory=dict)
     interrupted: bool = False
+    tts_fallbacks: int = 0  # sentences sent as text because TTS failed
+    reply_fallback: bool = False  # the canned FALLBACK_REPLY was used
 
 
 class Turn:
@@ -68,6 +70,7 @@ class Turn:
         self._worker: asyncio.Task[None] | None = None
         self._t0 = time.perf_counter()
         self._first_audio_ms: int | None = None
+        self._tts_fallbacks = 0
         self._sem = asyncio.Semaphore(max(1, self.opts.tts_concurrency))
 
     # ------------------------------------------------------------------ helpers
@@ -116,6 +119,7 @@ class Turn:
                 raise
             except Exception as e:
                 logger.warning("TTS failed (%s); sending tts_fallback", type(e).__name__)
+                self._tts_fallbacks += 1
                 await self._mark_first_audio()
                 await self.emit({"type": "tts_fallback", "text": text})
                 continue
@@ -218,6 +222,7 @@ class Turn:
             messages += history[-self.opts.history_messages :]
             messages.append({"role": "user", "content": transcript})
             got_token = False
+            reply_fallback = False
             try:
                 async for delta in self.llm.stream_reply(messages):
                     if not got_token:
@@ -232,9 +237,11 @@ class Turn:
                 for s in chunker.flush():
                     await on_sentence(s)
                 if not sentences:
+                    reply_fallback = True
                     await on_sentence(FALLBACK_REPLY)
 
             if not sentences:  # model returned nothing
+                reply_fallback = True
                 await on_sentence(FALLBACK_REPLY)
             flush_pending()
             reply = " ".join(sentences)
@@ -266,6 +273,8 @@ class Turn:
                 corrections=corrections,
                 metrics=metrics,
                 interrupted=self._interrupted,
+                tts_fallbacks=self._tts_fallbacks,
+                reply_fallback=reply_fallback,
             )
         finally:
             for t in self._tts_tasks:

@@ -9,7 +9,8 @@ def test_register_login_me(client: TestClient, services: Services) -> None:
     r = client.post("/api/auth/register", json={"email": "Asha@Example.com", "password": "secret123"})
     assert r.status_code == 201
     body = r.json()
-    assert set(body) == {"userId", "token", "expiresIn"}
+    assert set(body) == {"userId", "token", "expiresIn", "role"}
+    assert body["role"] == "user"
     assert decode_access_token(body["token"])["sub"] == body["userId"]  # type: ignore[index]
 
     repo = services.repo

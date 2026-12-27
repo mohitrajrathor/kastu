@@ -161,6 +161,7 @@ class VoiceConnection:
         self.started_iso = datetime.now(UTC).isoformat()
         self.buffer = bytearray()
         self.overflow = False
+        self.services.usage.session_started(self.user_id, self.topic.id)
         await self.emit({"type": "voice_state", "state": "IDLE"})
 
     async def _utterance_end(self) -> None:
@@ -203,8 +204,16 @@ class VoiceConnection:
             if self.current_turn is turn:
                 self.current_turn = None
         if not result.ok:
+            self.services.usage.turn_failed(self.user_id)
             return
         self.turn_count += 1
+        self.services.usage.turn_completed(
+            self.user_id,
+            self.topic.id,
+            tts_fallbacks=result.tts_fallbacks,
+            reply_fallback=result.reply_fallback,
+            error_types=[c.error_type for c in result.corrections],
+        )
         self.history += [
             {"role": "user", "content": result.transcript},
             {"role": "assistant", "content": result.reply},
@@ -238,6 +247,8 @@ class VoiceConnection:
 
     def _persist_session(self) -> None:
         self.session_saved = True
+        duration = max(1, int(time.monotonic() - self.started_mono))
+        self.services.usage.session_ended(self.user_id, self.topic.id, duration, self.turn_count)
         record = {
             "userId": self.user_id,
             "sessionId": self.session_id,
@@ -245,7 +256,7 @@ class VoiceConnection:
             "topic": self.topic.id,
             "startedAt": self.started_iso,
             "endedAt": datetime.now(UTC).isoformat(),
-            "durationSeconds": max(1, int(time.monotonic() - self.started_mono)),
+            "durationSeconds": duration,
             "turnCount": self.turn_count,
         }
         spawn(self.services.repo.save_session(record), name="persist-session")
@@ -259,4 +270,5 @@ async def websocket_endpoint(websocket: WebSocket, user_id: str, token: str | No
         return
     await websocket.accept()
     services: Services = websocket.app.state.services
+    services.usage.ws_connected()
     await VoiceConnection(websocket, user_id, services).run()

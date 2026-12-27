@@ -17,7 +17,7 @@
 #   * Workload Identity Federation pool "github" + OIDC provider "github-oidc",
 #     restricted to assertion.repository == GITHUB_REPO; the repo's principalSet
 #     gets roles/iam.workloadIdentityUser on the deployer SA (no JSON keys)
-#   * Secret Manager secrets GROQ_API_KEYS, JWT_SECRET, DEV_USER_PASSWORD
+#   * Secret Manager secrets GROQ_API_KEYS, JWT_SECRET, DEV_USER_PASSWORD, ADMIN_PASSWORD
 #
 # Usage:
 #   scripts/gcp-bootstrap.sh [--project ID] [--region R] [--repo OWNER/NAME] [--set-gh-vars]
@@ -33,6 +33,8 @@
 #                      version is added (= key rotation).
 #   JWT_SECRET         [auto: openssl rand -hex 48] only used when creating
 #   DEV_USER_PASSWORD  [Password123!] only used when creating (or set to rotate)
+#   ADMIN_PASSWORD     [random]  admin dashboard login (admin@kastu.ai); read it back with
+#                      gcloud secrets versions access latest --secret=ADMIN_PASSWORD
 #
 # Requires: gcloud (authenticated as a project Owner or equivalent), openssl.
 # =============================================================================
@@ -69,7 +71,7 @@ RUN_SA="${RUN_SA_NAME}@${PROJECT_ID}.iam.gserviceaccount.com"
 DEPLOYER_SA="${DEPLOYER_SA_NAME}@${PROJECT_ID}.iam.gserviceaccount.com"
 WIF_POOL="github"
 WIF_PROVIDER="github-oidc"
-SECRETS=(GROQ_API_KEYS JWT_SECRET DEV_USER_PASSWORD)
+SECRETS=(GROQ_API_KEYS JWT_SECRET DEV_USER_PASSWORD ADMIN_PASSWORD)
 
 G=(--project="$PROJECT_ID" --quiet)
 
@@ -256,6 +258,17 @@ if secret_exists DEV_USER_PASSWORD; then
   fi
 else
   create_secret DEV_USER_PASSWORD "${DEV_USER_PASSWORD:-Password123!}"; log "  DEV_USER_PASSWORD: created"
+fi
+
+if secret_exists ADMIN_PASSWORD; then
+  if [[ -n "${ADMIN_PASSWORD:-}" ]]; then
+    add_version ADMIN_PASSWORD "$ADMIN_PASSWORD"; log "  ADMIN_PASSWORD: added new version"
+  else
+    skip "ADMIN_PASSWORD"
+  fi
+else
+  create_secret ADMIN_PASSWORD "${ADMIN_PASSWORD:-$(openssl rand -base64 18 | tr -d '/+=')}"
+  log "  ADMIN_PASSWORD: created (read it: gcloud secrets versions access latest --secret=ADMIN_PASSWORD)"
 fi
 
 for s in "${SECRETS[@]}"; do

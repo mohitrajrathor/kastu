@@ -1,6 +1,10 @@
+export type UserRole = 'user' | 'admin' | 'developer'
+
 export interface User {
   userId: string
   email: string
+  /** present on /api/auth/me; absent right after login until /me is re-read */
+  role?: UserRole
 }
 
 export type Difficulty = 'Beginner' | 'Intermediate' | 'Advanced'

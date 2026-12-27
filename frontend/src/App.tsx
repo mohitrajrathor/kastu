@@ -1,8 +1,9 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { LogOut } from 'lucide-react'
+import { LayoutDashboard, LogOut } from 'lucide-react'
 import type { Topic, User } from './types'
 import { clearToken, fetchCurrentUser, fetchTopics, getToken, loginUser, logoutUser, setToken } from './lib/api'
 import { DEMO_EMAIL, DEMO_PASSWORD } from './lib/config'
+import { navigate, usePathname } from './lib/router'
 import { Dashboard } from './components/Dashboard'
 import { Landing } from './components/Landing'
 import { ThrushMark } from './components/ThrushMark'
@@ -11,6 +12,7 @@ import type { AuthMode } from './components/AuthModal'
 
 const VoiceSession = lazy(() => import('./components/VoiceSession'))
 const AuthModal = lazy(() => import('./components/AuthModal'))
+const AdminPage = lazy(() => import('./admin/AdminPage'))
 
 function SoftLoader({ label }: { label: string }) {
   return (
@@ -28,13 +30,24 @@ export function App() {
   const [isCheckingAuth, setIsCheckingAuth] = useState(() => Boolean(getToken()))
   const [isDemoLoading, setIsDemoLoading] = useState(false)
   const [demoError, setDemoError] = useState<string | null>(null)
+  const pathname = usePathname()
+  const isAdminRoute = pathname === '/admin'
+
+  // Login responses don't carry the role; read it from /api/auth/me so the
+  // Admin link / admin route can decide. Failure means "not an admin".
+  const signedIn = (u: User) => {
+    setUser(u)
+    fetchCurrentUser()
+      .then((me) => setUser((cur) => (cur && cur.userId === u.userId ? { ...cur, ...me, role: me.role ?? 'user' } : cur)))
+      .catch(() => setUser((cur) => (cur && cur.userId === u.userId ? { ...cur, role: cur.role ?? 'user' } : cur)))
+  }
 
   useEffect(() => {
     if (!getToken()) return
     let cancelled = false
     fetchCurrentUser()
       .then((u) => {
-        if (!cancelled) setUser(u)
+        if (!cancelled) setUser({ ...u, role: u.role ?? 'user' })
       })
       .catch(() => clearToken())
       .finally(() => {
@@ -63,8 +76,10 @@ export function App() {
       const topic = await fetchTopics()
         .then((topics) => topics.find((t) => t.id === 'daily-life') ?? topics[0] ?? null)
         .catch(() => null)
-      setUser({ userId: resp.userId, email: DEMO_EMAIL })
+      // The public demo account is never an admin.
+      setUser({ userId: resp.userId, email: DEMO_EMAIL, role: 'user' })
       if (topic) setSelectedTopic(topic)
+      navigate('/')
     } catch {
       setDemoError('The demo account isn’t available right now. You can create a free account instead.')
     } finally {
@@ -85,7 +100,10 @@ export function App() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 sm:px-8">
           <button
             type="button"
-            onClick={() => setSelectedTopic(null)}
+            onClick={() => {
+              setSelectedTopic(null)
+              navigate('/')
+            }}
             className="flex items-center gap-2 rounded-full"
             aria-label="kastu home"
           >
@@ -95,6 +113,25 @@ export function App() {
 
           {user ? (
             <div className="flex items-center gap-2 sm:gap-3">
+              {user.role === 'admin' && (
+                <a
+                  href="/admin"
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
+                    e.preventDefault()
+                    navigate('/admin')
+                  }}
+                  aria-current={isAdminRoute ? 'page' : undefined}
+                  className={
+                    isAdminRoute
+                      ? 'inline-flex items-center gap-1.5 rounded-full bg-slate-deep px-3.5 py-1.5 text-xs font-bold text-white'
+                      : 'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold text-slate transition-colors hover:bg-sand hover:text-ember-ink'
+                  }
+                >
+                  <LayoutDashboard className="h-3.5 w-3.5" aria-hidden="true" />
+                  Admin
+                </a>
+              )}
               <span className="hidden max-w-[16rem] truncate rounded-full bg-sand px-3 py-1.5 text-xs font-semibold text-slate sm:inline-block">
                 {user.email}
               </span>
@@ -138,6 +175,10 @@ export function App() {
       <main id="main" className="flex flex-1 flex-col">
         {isCheckingAuth ? (
           <SoftLoader label="Waking up kastu…" />
+        ) : isAdminRoute ? (
+          <Suspense fallback={<SoftLoader label="Opening the dashboard…" />}>
+            <AdminPage user={user} onSignIn={() => setAuthMode('login')} />
+          </Suspense>
         ) : user ? (
           selectedTopic ? (
             <Suspense fallback={<SoftLoader label="Preparing your session…" />}>
@@ -164,7 +205,7 @@ export function App() {
             initialMode={authMode}
             onClose={() => setAuthMode(null)}
             onSuccess={(u) => {
-              setUser(u)
+              signedIn(u)
               setSelectedTopic(null)
             }}
           />

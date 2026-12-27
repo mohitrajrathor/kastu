@@ -19,6 +19,7 @@ from app.services.metrics import TurnMetricsStore
 from app.services.storage import Repository, build_repository
 from app.services.stt import GroqWhisperSTT, MockSTT, STTService
 from app.services.tts import GroqTTS, MockTTS, TTSService
+from app.services.usage import UsageRecorder
 
 logger = logging.getLogger(__name__)
 
@@ -34,6 +35,7 @@ class Services:
     pool: KeyPool | None = None
     groq: GroqClient | None = None
     metrics: TurnMetricsStore = field(default_factory=TurnMetricsStore)
+    usage: UsageRecorder = field(default_factory=UsageRecorder)
 
     @property
     def mode(self) -> str:
@@ -60,6 +62,7 @@ def build_groq_services(
 
 def build_services(settings: Settings, repo: Repository | None = None) -> Services:
     repo = repo or build_repository(settings)
+    usage = UsageRecorder()
     if settings.use_mocks:
         logger.info("Groq disabled (no keys or ENVIRONMENT=test): using mock AI services")
         return Services(
@@ -69,13 +72,26 @@ def build_services(settings: Settings, repo: Repository | None = None) -> Servic
             llm=MockReplyLLM(),
             grammar=MockGrammarChecker(),
             tts=MockTTS(),
+            usage=usage,
         )
     pool = KeyPool(settings.groq_key_list, default_cooldown=settings.groq_default_cooldown_s)
     client = GroqClient(
-        pool, settings.groq_base_url, timeout=settings.groq_timeout_s, http2=settings.groq_http2
+        pool,
+        settings.groq_base_url,
+        timeout=settings.groq_timeout_s,
+        http2=settings.groq_http2,
+        usage=usage,
     )
     stt, llm, grammar, tts = build_groq_services(settings, client)
     logger.info("Groq enabled with %d key(s)", len(pool))
     return Services(
-        settings=settings, repo=repo, stt=stt, llm=llm, grammar=grammar, tts=tts, pool=pool, groq=client
+        settings=settings,
+        repo=repo,
+        stt=stt,
+        llm=llm,
+        grammar=grammar,
+        tts=tts,
+        pool=pool,
+        groq=client,
+        usage=usage,
     )

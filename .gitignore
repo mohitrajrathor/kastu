@@ -16,3 +16,5 @@ node_modules/
 
 # Vercel CLI project link (scripts/deploy-frontend.sh)
 .vercel/
+.vercel
+.env*
