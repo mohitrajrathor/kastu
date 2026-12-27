@@ -6,7 +6,7 @@
 [![API health](https://img.shields.io/badge/API-Cloud_Run-3D4A5C?style=for-the-badge)](https://kastu-api-zkayds4icq-el.a.run.app/api/health)
 [![CI](https://img.shields.io/github/actions/workflow/status/mohitrajrathor/kastu/ci.yml?style=for-the-badge&label=CI)](https://github.com/mohitrajrathor/kastu/actions)
 
-Open the site, press **Live demo** and hold Space to talk. No sign-up. Use Chrome or Edge with a microphone.
+Open the site and press **Live demo**. No sign-up. Then either switch on **Hands-free** and just talk, or hold Space while you speak. Use Chrome or Edge with a microphone.
 
 ![kastu landing page](screenshots/landing.jpg)
 
@@ -19,7 +19,9 @@ Plenty of learners in India read and write English well but freeze when they hav
 kastu splits the two jobs:
 
 - **The voice** keeps the conversation going. It replies in one to three short sentences and usually asks you something back. It never stops to correct you.
-- **The screen** quietly shows what you could have said better ("I am working here since five years" → "I have been working here for five years"), with a one-line reason.
+- **The screen** shows what you could have said better ("I am working here since five years" → "I have been working here for five years") about a second after you finish the sentence. The words you got wrong are underlined in your own message, the fix sits right under it, and a **Live feedback** panel keeps the latest corrections large with a one-line reason.
+
+You can take turns two ways. **Hands-free**: a small voice-activity model in the browser notices when you start and stop talking. **Push-to-talk**: hold Space or the mic. The whole session fits on one screen, so the feedback never ends up below the fold.
 
 The name comes from the *Kasturi*, the Indian thrush whose whistling song you hear in forests at dawn. The colours in the UI (burnt orange head, slate wings, cream belly) come from the bird.
 
@@ -111,6 +113,8 @@ sequenceDiagram
 
 Some details that took more than one try:
 
+- **Hands-free turn detection.** [Silero VAD](https://github.com/snakers4/silero-vad), a ~2 MB neural voice-activity model, runs in the browser via onnxruntime-web. It scores every 32 ms audio frame, and a turn ends after a pause you choose (0.6, 1 or 1.6 s). Learners often stop mid-sentence to find a word, so the default (1 s) is more patient than most voice agents. Coughs and clicks under 300 ms are ignored. The finished turn goes up as a 16 kHz WAV, and the server works out the format from the first bytes, so push-to-talk (webm/opus) and hands-free share one protocol. The model and WASM (~6 MB) are self-hosted and only downloaded the first time hands-free is switched on, so the landing page stays at 83 kB.
+- **Not hearing itself.** On laptop speakers, kastu's own voice leaks back into the mic. By default the detector pauses while kastu is thinking or talking and reopens when the audio ends. If you wear headphones you can switch on interrupting. The detector then keeps listening while kastu talks, but needs clearer, longer speech before it cuts in.
 - **Barge-in.** If you start talking while kastu is speaking, the browser stops playback and the server cancels the speech it hasn't sent yet.
 - **Two models on purpose.** Replies use `qwen/qwen3.8-27b` with reasoning off (fastest first token I measured: 166 ms vs ~400 ms for `gpt-oss`). Grammar uses `openai/gpt-oss-120b`. Groq's free-tier limits are per model, so splitting them roughly doubles how many turns fit before a 429.
 - **Key rotation.** `GROQ_API_KEYS` takes several keys. A 429 only cools down that key *for that model* (using Groq's `retry-after` / `x-ratelimit-reset-*` headers) and the request is retried on the next key immediately. A 401 disables the key. If a key's account can't use a model, that key is skipped for that model only.
@@ -138,7 +142,7 @@ Usage is counted in memory and written to Firestore at most once a minute per in
 
 | | |
 |---|---|
-| Frontend | React 19, TypeScript, Vite, Tailwind v4, Web Audio API, hand-drawn SVG mascot and charts. Hosted on **Vercel** |
+| Frontend | React 19, TypeScript, Vite, Tailwind v4, Web Audio API, Silero VAD (onnxruntime-web) for hands-free mode, hand-drawn SVG mascot and charts. Hosted on **Vercel** |
 | Backend | Python 3.13, FastAPI, WebSockets, httpx (HTTP/2, one shared client), Pydantic. Hosted on **Google Cloud Run** |
 | AI (Groq) | `whisper-large-v3-turbo` · `qwen/qwen3.8-27b` · `openai/gpt-oss-120b` · `canopylabs/orpheus-v1-english` |
 | Data | Firestore (Native), in-memory repository for tests and local dev |
@@ -177,7 +181,7 @@ Locally, storage defaults to in-memory. A demo account (`dev@kastu.ai` / `Passwo
 
 ```bash
 cd backend  && uv run ruff check . && uv run mypy app && uv run pytest   # 73 tests
-cd frontend && npm run lint && npm run test && npm run build             # 44 tests
+cd frontend && npm run lint && npm run test && npm run build             # 46 tests
 cd backend  && uv run python scripts/bench.py --offline-only             # key-rotation sim
 ```
 
@@ -195,7 +199,7 @@ After that, merging to `main` redeploys the backend through GitHub Actions, and 
 
 ## What I'd do next
 
-- Voice activity detection, so you don't have to hold Space.
+- A semantic end-of-turn model on top of the VAD, so "I went to the… umm…" isn't treated as finished.
 - Stream audio into STT while the user is still talking, to cut another ~200 ms.
 - A progress view for learners: which mistakes keep coming back across sessions.
 - A paid TTS fallback with a daily budget cap, for when both free keys run out.

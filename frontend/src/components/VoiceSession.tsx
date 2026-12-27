@@ -1,13 +1,20 @@
 import { lazy, Suspense, useEffect, useEffectEvent, useRef, type UIEvent } from 'react'
-import { AlertCircle, ArrowLeft, Info, Lightbulb, RefreshCw, Timer, WifiOff, X } from 'lucide-react'
+import { AlertCircle, ArrowLeft, AudioLines, Hand, Info, Loader2, Mic, MicOff, RefreshCw, Timer, WifiOff, X } from 'lucide-react'
 import type { ChatMessage, Topic, User, VoiceState } from '../types'
-import { useVoiceSession, type ConnectionStatus, type Notice } from '../hooks/useVoiceSession'
+import {
+  useVoiceSession,
+  type ConnectionStatus,
+  type HandsFreeStatus,
+  type InputMode,
+  type Notice,
+} from '../hooks/useVoiceSession'
+import type { PauseLength } from '../lib/vad'
 import { formatMs, perceivedLatency } from '../lib/messages'
 import { poseForVoiceState } from '../lib/mascot'
 import { cn } from '../lib/utils'
 import { AudioWaveform, type WaveMode } from './AudioWaveform'
 import { Emoji } from './Emoji'
-import { GrammarCard } from './GrammarCard'
+import { HighlightedText, InlineFeedback, LiveFeedbackPanel } from './LiveFeedback'
 import { Mascot } from './Mascot'
 import { MicButton } from './MicButton'
 import { ThrushMark } from './ThrushMark'
@@ -21,10 +28,10 @@ interface VoiceSessionProps {
 }
 
 const STATE_COPY: Record<VoiceState, { label: string; announce: string }> = {
-  IDLE: { label: 'Your turn — hold Space or tap the mic', announce: 'Ready. Your turn to speak.' },
+  IDLE: { label: 'Your turn: hold Space or tap the mic', announce: 'Ready. Your turn to speak.' },
   LISTENING: { label: 'Listening…', announce: 'Listening.' },
   PROCESSING: { label: 'kastu is thinking…', announce: 'kastu is thinking.' },
-  SPEAKING: { label: 'kastu is speaking — talk anytime to interrupt', announce: 'kastu is speaking.' },
+  SPEAKING: { label: 'kastu is speaking. Talk to interrupt', announce: 'kastu is speaking.' },
 }
 
 const CONNECTION_COPY: Partial<Record<ConnectionStatus, string>> = {
@@ -106,15 +113,125 @@ function NoticeBanner({ notice, onDismiss, onRetry }: { notice: Notice; onDismis
   )
 }
 
+const HF_COPY: Record<HandsFreeStatus, { label: string; hint: string }> = {
+  off: { label: 'Hands-free is ready', hint: 'Tap to start listening' },
+  loading: { label: 'Loading the voice detector…', hint: 'First time only, about 6 MB' },
+  listening: { label: 'Listening. Just start talking', hint: 'Pause when you’re done and kastu replies' },
+  hearing: { label: 'Hearing you…', hint: 'Take your time; kastu waits for a pause' },
+  waiting: { label: 'kastu’s turn', hint: 'The mic reopens when kastu finishes' },
+  muted: { label: 'Listening paused', hint: 'Tap or press Space to resume' },
+  error: { label: 'Hands-free unavailable', hint: 'Use push-to-talk instead' },
+}
+
+const PAUSE_OPTIONS: { value: PauseLength; label: string; title: string }[] = [
+  { value: 'short', label: 'Short', title: 'Reply after 0.6 s of silence' },
+  { value: 'medium', label: 'Medium', title: 'Reply after 1 s of silence' },
+  { value: 'long', label: 'Long', title: 'Reply after 1.6 s of silence, good if you pause to think' },
+]
+
+function Segmented<T extends string>({
+  label,
+  value,
+  options,
+  onChange,
+  size = 'md',
+}: {
+  label: string
+  value: T
+  options: { value: T; label: string; title?: string; icon?: typeof Mic }[]
+  onChange: (v: T) => void
+  size?: 'sm' | 'md'
+}) {
+  return (
+    <div role="radiogroup" aria-label={label} className="flex w-full rounded-full border border-line bg-cream p-1">
+      {options.map((o) => {
+        const active = o.value === value
+        const Icon = o.icon
+        return (
+          <button
+            key={o.value}
+            type="button"
+            role="radio"
+            aria-checked={active}
+            title={o.title}
+            onClick={() => onChange(o.value)}
+            className={cn(
+              'flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full font-bold transition-colors',
+              size === 'sm' ? 'px-2 py-1 text-[11px]' : 'px-2 py-1.5 text-xs',
+              active ? 'bg-slate-deep text-cream shadow-soft' : 'text-slate hover:text-slate-deep',
+            )}
+          >
+            {Icon && <Icon className="h-3.5 w-3.5" aria-hidden="true" />}
+            {o.label}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+function HandsFreeButton({ status, disabled, onClick }: { status: HandsFreeStatus; disabled: boolean; onClick: () => void }) {
+  const active = status === 'listening' || status === 'hearing'
+  const Icon =
+    status === 'loading' ? Loader2 : status === 'muted' ? MicOff : status === 'error' ? AlertCircle : status === 'off' ? Mic : AudioLines
+  const label =
+    status === 'off' || status === 'error'
+      ? 'Start hands-free listening'
+      : status === 'muted'
+        ? 'Resume listening'
+        : 'Pause listening'
+  return (
+    <div className="relative inline-flex items-center justify-center">
+      {active && (
+        <>
+          <span
+            aria-hidden="true"
+            className={cn('motion-decor absolute inset-0 rounded-full animate-ripple', status === 'hearing' ? 'bg-ember/45' : 'bg-moss/30')}
+          />
+          {status === 'hearing' && (
+            <span aria-hidden="true" className="motion-decor absolute inset-0 rounded-full bg-ember/30 animate-ripple" style={{ animationDelay: '0.6s' }} />
+          )}
+        </>
+      )}
+      <button
+        type="button"
+        data-ptt=""
+        onClick={onClick}
+        disabled={disabled || status === 'loading'}
+        aria-label={label}
+        aria-pressed={active}
+        className={cn(
+          'relative z-10 flex h-20 w-20 items-center justify-center rounded-full text-white transition-all duration-200 focus-visible:outline-offset-4',
+          status === 'hearing' && 'bg-ember-deep shadow-glow',
+          status === 'listening' && 'bg-moss shadow-[0_0_0_6px_rgb(47_93_80/0.18)]',
+          status === 'waiting' && 'bg-slate-soft',
+          (status === 'muted' || status === 'error') && 'bg-slate-deep',
+          (status === 'off' || status === 'loading') && 'bg-ember-deep shadow-glow hover:-translate-y-0.5',
+          disabled && 'cursor-not-allowed opacity-50 shadow-none',
+        )}
+      >
+        <Icon className={cn('h-8 w-8', status === 'loading' && 'animate-spin')} strokeWidth={2.2} aria-hidden="true" />
+      </button>
+    </div>
+  )
+}
+
 export function VoiceSession({ user, topic, onEndSession }: VoiceSessionProps) {
   const session = useVoiceSession({ userId: user.userId, topicId: topic.id })
   const {
     displayState,
+    mode,
+    pauseLength,
+    allowInterrupt,
+    handsFreeStatus,
+    setMode,
+    setPauseLength,
+    setAllowInterrupt,
+    toggleHandsFree,
     isRecording,
     connection,
     messages,
     liveTranscript,
-    grammarQueue,
     allCorrections,
     notice,
     summary,
@@ -126,13 +243,13 @@ export function VoiceSession({ user, topic, onEndSession }: VoiceSessionProps) {
     toggleRecording,
     endSession,
     retryConnection,
-    dismissCorrection,
     dismissNotice,
   } = session
 
   const scrollRef = useRef<HTMLDivElement | null>(null)
   const stickToBottomRef = useRef(true)
   const spaceHeldRef = useRef(false)
+  const handsFree = mode === 'handsfree'
 
   // ---- auto-scroll (unless the learner scrolled up to read) ----
   useEffect(() => {
@@ -145,7 +262,7 @@ export function VoiceSession({ user, topic, onEndSession }: VoiceSessionProps) {
     stickToBottomRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 120
   }
 
-  // ---- Space bar push-to-talk: hold to speak, release to send ----
+  // ---- Space: hold-to-talk in push-to-talk mode, pause/resume in hands-free ----
   const onKeyDown = useEffectEvent((e: KeyboardEvent) => {
     if (e.code !== 'Space' || summary || isEnding) return
     if (isOtherInteractiveTarget(e.target)) return
@@ -153,18 +270,19 @@ export function VoiceSession({ user, topic, onEndSession }: VoiceSessionProps) {
     if (e.repeat || spaceHeldRef.current) return
     spaceHeldRef.current = true
     stickToBottomRef.current = true
-    void startRecording()
+    if (handsFree) toggleHandsFree()
+    else void startRecording()
   })
   const onKeyUp = useEffectEvent((e: KeyboardEvent) => {
     if (e.code !== 'Space' || !spaceHeldRef.current) return
     e.preventDefault()
     spaceHeldRef.current = false
-    stopRecording()
+    if (!handsFree) stopRecording()
   })
   const onBlur = useEffectEvent(() => {
     if (spaceHeldRef.current) {
       spaceHeldRef.current = false
-      stopRecording()
+      if (!handsFree) stopRecording()
     }
   })
   useEffect(() => {
@@ -184,18 +302,28 @@ export function VoiceSession({ user, topic, onEndSession }: VoiceSessionProps) {
   const isConnected = connection === 'open'
   const connectionLabel = CONNECTION_COPY[connection]
   const stateCopy = STATE_COPY[displayState]
-  const statusLabel = !isConnected && connectionLabel ? connectionLabel : stateCopy.label
-  const announcement = !isConnected && connectionLabel ? connectionLabel : stateCopy.announce
+  const hfCopy = HF_COPY[handsFreeStatus]
+  const stateLabel = handsFree
+    ? displayState === 'PROCESSING'
+      ? stateCopy.label
+      : displayState === 'SPEAKING'
+        ? allowInterrupt
+          ? stateCopy.label
+          : 'kastu is speaking'
+        : hfCopy.label
+    : stateCopy.label
+  const statusLabel = !isConnected && connectionLabel ? connectionLabel : stateLabel
+  const announcement = !isConnected && connectionLabel ? connectionLabel : handsFree ? hfCopy.label : stateCopy.announce
   const waveAnalyser = displayState === 'LISTENING' ? micAnalyser : displayState === 'SPEAKING' ? agentAnalyser : null
   const lastMessage = messages[messages.length - 1]
   const showThinking =
     displayState === 'PROCESSING' && !liveTranscript && !(lastMessage?.sender === 'agent' && lastMessage.streaming)
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-5 sm:px-6 sm:py-6">
+    <div className="mx-auto flex w-full max-w-[90rem] flex-1 flex-col px-3 py-3 sm:px-5 lg:h-[calc(100dvh-3.6rem)] lg:overflow-hidden">
       {/* Top bar */}
-      <div className="mb-5 flex items-center justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-2">
           <button
             type="button"
             onClick={endSession}
@@ -205,9 +333,7 @@ export function VoiceSession({ user, topic, onEndSession }: VoiceSessionProps) {
             <ArrowLeft className="h-5 w-5" aria-hidden="true" />
           </button>
           <div className="min-w-0">
-            <h1 className="truncate font-display text-xl font-semibold leading-tight text-slate-deep sm:text-2xl">
-              {topic.title}
-            </h1>
+            <h1 className="truncate font-display text-xl font-semibold leading-tight text-slate-deep">{topic.title}</h1>
             <p className="flex items-center gap-2 text-xs font-semibold text-slate-soft">
               <span>{topic.difficulty} practice</span>
               <span aria-hidden="true">·</span>
@@ -242,63 +368,106 @@ export function VoiceSession({ user, topic, onEndSession }: VoiceSessionProps) {
 
       {notice && <NoticeBanner notice={notice} onDismiss={dismissNotice} onRetry={retryConnection} />}
 
-      <div className="grid flex-1 grid-cols-1 gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:grid-rows-[auto_1fr]">
-        {/* Stage: mascot, waveform, mic */}
-        <section
-          aria-label="Voice controls"
-          className="card relative flex flex-col items-center overflow-hidden px-5 pt-6 pb-6 text-center"
-        >
-          <div className="dawn-sky pointer-events-none absolute inset-x-0 top-0 h-2/3 opacity-80" aria-hidden="true" />
-          <div className="relative">
-            <div
-              aria-hidden="true"
-              className={cn(
-                'absolute inset-[6%] rounded-full bg-[radial-gradient(circle,rgb(233_180_76/0.5)_0%,transparent_68%)] transition-opacity duration-500',
-                displayState === 'SPEAKING' ? 'opacity-100' : 'opacity-50',
-              )}
-            />
-            <Mascot
-              pose={poseForVoiceState(displayState)}
-              preloadAll
-              alt={`kastu mascot, ${stateCopy.announce.replace(/\.$/, '').toLowerCase()}`}
-              className="relative h-36 w-36 sm:h-48 sm:w-48"
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-[18.5rem_minmax(0,1fr)_minmax(20rem,25rem)]">
+        {/* Stage: mascot, waveform, controls */}
+        <section aria-label="Voice controls" className="card relative flex min-h-0 flex-col items-center overflow-y-auto px-4 pt-4 pb-4 text-center">
+          <div className="dawn-sky pointer-events-none absolute inset-x-0 top-0 h-56 opacity-80" aria-hidden="true" />
+
+          <div className="relative w-full">
+            <Segmented<InputMode>
+              label="How you take turns"
+              value={mode}
+              onChange={setMode}
+              options={[
+                { value: 'handsfree', label: 'Hands-free', icon: AudioLines, title: 'kastu detects when you start and stop talking' },
+                { value: 'ptt', label: 'Push-to-talk', icon: Hand, title: 'Hold Space or the mic while you speak' },
+              ]}
             />
           </div>
 
-          <p
-            className={cn(
-              'relative mt-3 rounded-full border px-4 py-1.5 text-xs font-bold transition-colors',
-              displayState === 'LISTENING' && 'border-dusk/40 bg-white text-slate',
-              displayState === 'SPEAKING' && 'border-ember/30 bg-ember-soft text-ember-ink',
-              displayState === 'PROCESSING' && 'border-line bg-white text-slate',
-              displayState === 'IDLE' && 'border-line bg-white/80 text-slate-soft',
-            )}
-          >
-            {statusLabel}
-          </p>
+          <div className="relative mt-3 flex items-center gap-4 lg:flex-col lg:gap-0">
+            <div className="relative">
+              <div
+                aria-hidden="true"
+                className={cn(
+                  'absolute inset-[6%] rounded-full bg-[radial-gradient(circle,rgb(233_180_76/0.5)_0%,transparent_68%)] transition-opacity duration-500',
+                  displayState === 'SPEAKING' ? 'opacity-100' : 'opacity-50',
+                )}
+              />
+              <Mascot
+                pose={poseForVoiceState(displayState)}
+                preloadAll
+                alt={`kastu mascot, ${stateCopy.announce.replace(/\.$/, '').toLowerCase()}`}
+                className="relative h-24 w-24 lg:h-32 lg:w-32"
+              />
+            </div>
+            <p
+              className={cn(
+                'relative rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors lg:mt-2',
+                displayState === 'LISTENING' && 'border-ember/40 bg-white text-ember-ink',
+                displayState === 'SPEAKING' && 'border-ember/30 bg-ember-soft text-ember-ink',
+                displayState === 'PROCESSING' && 'border-line bg-white text-slate',
+                displayState === 'IDLE' && 'border-line bg-white/80 text-slate-soft',
+              )}
+            >
+              {statusLabel}
+            </p>
+          </div>
 
-          <AudioWaveform mode={waveModeFor(displayState)} analyser={waveAnalyser} className="relative my-3" />
+          <AudioWaveform mode={waveModeFor(displayState)} analyser={waveAnalyser} className="relative my-2" />
 
-          <MicButton isRecording={isRecording} disabled={!isConnected || isEnding} onClick={toggleRecording} />
-          <p className="mt-4 text-xs text-slate-soft">
-            {isRecording ? (
+          {handsFree ? (
+            <HandsFreeButton status={handsFreeStatus} disabled={!isConnected || isEnding} onClick={toggleHandsFree} />
+          ) : (
+            <MicButton isRecording={isRecording} disabled={!isConnected || isEnding} onClick={toggleRecording} />
+          )}
+          <p className="mt-3 text-xs text-slate-soft">
+            {handsFree ? (
+              hfCopy.hint
+            ) : isRecording ? (
               <>Release <kbd className="rounded border border-line bg-cream px-1 font-sans">Space</kbd> or tap to send</>
             ) : (
-              <>Hold <kbd className="rounded border border-line bg-cream px-1 font-sans">Space</kbd> or tap the mic to speak</>
+              <>
+                <span className="sm:hidden">Tap the mic, speak, then tap again to send</span>
+                <span className="hidden sm:inline">
+                  Hold <kbd className="rounded border border-line bg-cream px-1 font-sans">Space</kbd> or tap the mic to speak
+                </span>
+              </>
             )}
           </p>
+
+          {handsFree && (
+            <div className="relative mt-4 w-full space-y-3 border-t border-line pt-3 text-left">
+              <div>
+                <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate">Reply after a pause of</p>
+                <Segmented<PauseLength> label="Pause before kastu replies" value={pauseLength} onChange={setPauseLength} options={PAUSE_OPTIONS} size="sm" />
+              </div>
+              <label className="flex cursor-pointer items-start gap-2.5 text-xs text-slate">
+                <input
+                  type="checkbox"
+                  checked={allowInterrupt}
+                  onChange={(e) => setAllowInterrupt(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 accent-ember-deep"
+                />
+                <span>
+                  <span className="font-bold">Let me interrupt kastu</span>
+                  <span className="block text-slate-soft">Best with headphones, so kastu doesn’t hear itself.</span>
+                </span>
+              </label>
+            </div>
+          )}
         </section>
 
+        {/* Live feedback: the point of the app, always in view */}
+        <LiveFeedbackPanel messages={messages} className="max-h-[45dvh] lg:order-last lg:max-h-none" />
+
         {/* Conversation */}
-        <section
-          aria-label="Conversation"
-          className="card flex min-h-[320px] flex-col overflow-hidden lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[calc(100dvh-13rem)] lg:min-h-[480px]"
-        >
+        <section aria-label="Conversation" className="card flex min-h-[360px] flex-col overflow-hidden lg:min-h-0">
           <h2 className="border-b border-line px-5 py-3 text-xs font-bold uppercase tracking-wider text-slate">Conversation</h2>
           <div
             ref={scrollRef}
             onScroll={handleScroll}
-            className="max-h-[55dvh] flex-1 space-y-4 overflow-y-auto scroll-smooth px-4 py-5 sm:px-5 lg:max-h-none"
+            className="max-h-[60dvh] flex-1 space-y-4 overflow-y-auto scroll-smooth px-4 py-5 sm:px-5 lg:max-h-none"
             role="log"
             aria-live="polite"
             aria-relevant="additions"
@@ -318,8 +487,9 @@ export function VoiceSession({ user, topic, onEndSession }: VoiceSessionProps) {
                 <div key={m.id} className="flex flex-col items-end animate-fade-up">
                   <div className="max-w-[85%] rounded-3xl rounded-br-md bg-slate px-4 py-3 text-sm leading-relaxed text-cream shadow-soft">
                     <span className="sr-only">You: </span>
-                    {m.text}
+                    <HighlightedText text={m.text} corrections={m.corrections} tone="dark" />
                   </div>
+                  <InlineFeedback message={m} />
                   <span className="mt-1 px-1 text-[11px] text-slate-soft">{m.timestamp}</span>
                 </div>
               ) : (
@@ -360,25 +530,6 @@ export function VoiceSession({ user, topic, onEndSession }: VoiceSessionProps) {
                   <TypingDots />
                 </div>
               </div>
-            )}
-          </div>
-        </section>
-
-        {/* Grammar tips */}
-        <section aria-labelledby="tips-heading" className="flex flex-col">
-          <h2 id="tips-heading" className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate">
-            <Lightbulb className="h-4 w-4 text-ember-ink" aria-hidden="true" />
-            Gentle tips
-          </h2>
-          <div className="space-y-3" aria-live="polite">
-            {grammarQueue.length > 0 ? (
-              grammarQueue.map((c) => <GrammarCard key={c.key} correction={c} onDismiss={() => dismissCorrection(c.key)} />)
-            ) : (
-              <p className="rounded-3xl border border-dashed border-line bg-white/50 p-5 text-center text-sm text-slate-soft">
-                {isRecording
-                  ? 'Keep going — tips appear after you finish speaking.'
-                  : 'No tips yet. Speak naturally; helpful corrections will settle here.'}
-              </p>
             )}
           </div>
         </section>

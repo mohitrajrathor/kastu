@@ -43,6 +43,10 @@ export interface ChatMessage {
   /** agent message still receiving streamed sentences */
   streaming?: boolean
   metrics?: TurnMetrics
+  /** user message: grammar feedback for this utterance (empty = sounded natural) */
+  corrections?: GrammarCorrection[]
+  /** user message: grammar check still running */
+  checking?: boolean
 }
 
 export type ServerErrorCode = 'STT_FAILED' | 'RATE_LIMITED' | 'WS_ERROR' | 'AUDIO_TOO_LARGE'
