@@ -1,127 +1,201 @@
 # kastu
 
-> AI-powered spoken English voice agent and real-time on-screen grammar assistant.
+**Speak English out loud with a patient partner, and get grammar tips on screen without being interrupted.**
 
-**kastu** pairs Indian English learners with a patient, natural voice conversational partner. It implements a dual-output architecture:
-- **Audio Conversation**: Natural voice responses generated via Amazon Bedrock (Nova Pro) and spoken via AWS Polly Neural (`Kajal` voice) without interrupting speech with verbal corrections.
-- **On-Screen Grammar Guidance**: Real-time, non-blocking visual feedback cards that highlight phrasing errors with corrected forms and explanations.
+[![Live demo](https://img.shields.io/badge/▶_Live_demo-kastu.vercel.app-D9692B?style=for-the-badge)](https://kastu.vercel.app)
+[![API health](https://img.shields.io/badge/API-Cloud_Run-3D4A5C?style=for-the-badge)](https://kastu-api-zkayds4icq-el.a.run.app/api/health)
+[![CI](https://img.shields.io/github/actions/workflow/status/mohitrajrathor/kastu/ci.yml?style=for-the-badge&label=CI)](https://github.com/mohitrajrathor/kastu/actions)
 
----
+Open the site, press **Live demo** and hold Space to talk. No sign-up. Use Chrome or Edge with a microphone.
 
-## Architecture & Specs
-
-| Layer | Technologies & Services | Details |
-| :--- | :--- | :--- |
-| **Frontend** | React 19, Vite, TypeScript, Tailwind CSS v4, Lucide React | Single-page application, Web Audio API (16kHz PCM capture & chunked audio playback), HTML5 Canvas waveform visualization |
-| **Backend** | FastAPI, WebSockets, Uvicorn, LangGraph | Async turn coordinator, session state machine, JWT authentication (`HS256`, 30m TTL) |
-| **ASR** | Amazon Transcribe Streaming | Live bi-directional WebSocket audio streaming (`en-IN`, 16,000 Hz, 16-bit mono PCM) |
-| **LLM & Safety** | Amazon Bedrock (Amazon Nova Pro), Bedrock Guardrails | Model ID: `apac.amazon.nova-pro-v1:0` (ap-south-1). Structured JSON generation for conversational replies and grammar suggestions |
-| **TTS** | AWS Polly Neural | Neural engine, Voice: `Kajal` (bilingual Indian English / Hindi accent) |
-| **Database** | Amazon DynamoDB | Tables: `users`, `sessions`, `grammar_errors`, `websocket_connections` |
+![kastu landing page](screenshots/landing.jpg)
 
 ---
 
-## Prerequisites
+## Why I built this
 
-- **Python** >= 3.13 and [`uv`](https://github.com/astral-sh/uv)
-- **Node.js** >= 20 and `npm`
-- **AWS Account** with permissions for Amazon Bedrock, Transcribe, Polly, and DynamoDB in `ap-south-1`
-- **Docker** *(optional, for containerized run)*
+Plenty of learners in India read and write English well but freeze when they have to speak it. Practising with a person feels high-stakes, and most apps either correct you mid-sentence or make you type.
+
+kastu splits the two jobs:
+
+- **The voice** keeps the conversation going. It replies in one to three short sentences and usually asks you something back. It never stops to correct you.
+- **The screen** quietly shows what you could have said better ("I am working here since five years" → "I have been working here for five years"), with a one-line reason.
+
+The name comes from the *Kasturi*, the Indian thrush whose whistling song you hear in forests at dawn. The colours in the UI (burnt orange head, slate wings, cream belly) come from the bird.
+
+![voice session](screenshots/session.jpg)
 
 ---
 
-## Environment Configuration
+## Measured results
 
-Create a `.env` file in the project root:
+All numbers below were measured on 27 Dec 2026 against the deployed stack (Cloud Run in `asia-south1`, Groq free tier), unless noted. Sample sizes are small because the Groq free tier only allows 100 text-to-speech requests per key per day, so read them as ballpark figures rather than benchmarks.
+
+### Latency (end of speech → first audio)
+
+| Stage | p50 | p95 | Notes |
+|---|---|---|---|
+| Speech-to-text (Whisper turbo) | **202 ms** | 338 ms | whole utterance, uploaded after you release Space |
+| First reply token (Qwen3 27B) | **315 ms** | 520 ms | measured from end of speech, so it includes STT |
+| **First audio the user hears** | **853 ms** | 1,100 ms | server-side, n = 7 turns |
+| Same, measured from a client over the internet | ~830–1,020 ms | | includes the network hop to `asia-south1` |
+| Grammar check (runs in parallel) | 568 ms | 891 ms | arrives on screen while kastu is already talking |
+
+For voice agents, what counts is how long the user hears silence after they stop speaking. People start to notice the pause at around 1 second. kastu stays under that on the median turn, using only free-tier APIs.
+
+### What each design choice was worth
+
+I benchmarked the pipeline with each optimisation switched off (`backend/scripts/bench.py`, real Groq calls, modes interleaved so rate limits hit all of them equally, 3 clean turns each, run from my laptop):
+
+| Change | First audio, p50 | Without it | Saved |
+|---|---|---|---|
+| Grammar check runs **in parallel** with the reply instead of before it | 1,080 ms | 1,708 ms | **628 ms (−37%)** |
+| Reply is **streamed and spoken sentence by sentence** instead of waiting for the full reply | 1,080 ms | 1,538 ms | **458 ms (−30%)** |
+
+### Staying inside the free tier
+
+| What | Result |
+|---|---|
+| Requests served during a simulated 429 storm on one key | **0% with 1 key → 100% with 2 keys** (100 requests) |
+| Requests served at 50 req/min against a 30 req/min-per-key limit | **60% → 100%** with 2 keys |
+| Same at 70 req/min | 43% → 86% |
+| TTS calls per turn | **2** on average (14 calls for 7 turns). The first sentence is spoken alone so audio starts fast, then the rest is packed into ≤200-character requests instead of one call per sentence |
+| Daily capacity on the free tier | TTS is the bottleneck at 100 req/day/key, so about **50 turns per key per day, ~100 with two keys** |
+| Cost per turn at Groq list price | **$0.0026** (TTS is ~77% of it) |
+| Actually billed | **$0.00**: Groq free tier, Cloud Run and Firestore free allowances |
+
+The key-rotation numbers come from an offline simulation that runs the real `KeyPool` against a fake Groq with a virtual clock (`bench.py --offline-only`), so they're reproducible without spending quota.
+
+### Grammar feedback quality
+
+On a hand-made set of typical Indian-English slips, the grammar model caught the ones I'd want a tutor to catch and left a correct sentence alone:
+
+| Said | Suggested |
+|---|---|
+| Yesterday I go to market … buy many vegetable | went · bought · many vegetables |
+| He don't like to discuss about this topic | He doesn't like · discuss this topic |
+| I am working here since five years | I have been working here for five years |
+| On weekends I am usually going to temple | I usually go to the temple |
+| I went to the office early today and finished my report | *(no corrections)* |
+
+### Frontend weight
+
+The landing page ships **83 kB of JS (gzip)**. The voice session (10.5 kB) and admin dashboard (13 kB) are separate chunks that only load when you open them. Fonts are self-hosted, so nothing blocks the first paint.
+
+---
+
+## How a turn works
+
+```mermaid
+sequenceDiagram
+    participant B as Browser
+    participant A as FastAPI (Cloud Run)
+    participant G as Groq
+    B->>A: audio chunks (webm/opus) while Space is held
+    B->>A: utterance_end
+    A->>G: Whisper: transcribe
+    G-->>A: "I am working here since five years"
+    par reply
+        A->>G: Qwen3: stream reply
+        G-->>A: tokens…
+        A->>G: Orpheus TTS: first sentence
+        A-->>B: WAV, plays immediately
+        A->>G: TTS: rest of the reply, batched
+        A-->>B: WAV
+    and grammar
+        A->>G: gpt-oss-120b: JSON corrections
+        A-->>B: suggestion card
+    end
+    A-->>B: turn_metrics (latency per stage)
+```
+
+Some details that took more than one try:
+
+- **Barge-in.** If you start talking while kastu is speaking, the browser stops playback and the server cancels the speech it hasn't sent yet.
+- **Two models on purpose.** Replies use `qwen/qwen3.8-27b` with reasoning off (fastest first token I measured: 166 ms vs ~400 ms for `gpt-oss`). Grammar uses `openai/gpt-oss-120b`. Groq's free-tier limits are per model, so splitting them roughly doubles how many turns fit before a 429.
+- **Key rotation.** `GROQ_API_KEYS` takes several keys. A 429 only cools down that key *for that model* (using Groq's `retry-after` / `x-ratelimit-reset-*` headers) and the request is retried on the next key immediately. A 401 disables the key. If a key's account can't use a model, that key is skipped for that model only.
+- **Graceful degradation.** If TTS fails, the browser reads the sentence aloud with `speechSynthesis` (an Indian-English voice if one is installed). If the LLM fails, you get a short "could you say that again?" instead of silence.
+
+## Admin dashboard
+
+`/admin` (admin account only; the public demo account can never be admin) shows what a voice app actually costs and where it's fragile:
+
+- users, active users, sessions, turns, average session length
+- tokens in/out, STT audio seconds, TTS characters, per model
+- cost per day and per turn at list price, next to what is actually billed
+- p50/p95 latency for every stage
+- remaining Groq quota per key and model, read from rate-limit headers, with reset countdowns
+- 429s absorbed by key rotation, TTS fallbacks, canned replies
+- popular topics and the most common grammar slips
+
+![admin dashboard](screenshots/admin.jpg)
+
+Usage is counted in memory and written to Firestore at most once a minute per instance, as one document per day (`Increment` / `ArrayUnion`). The Firestore free tier is 20k writes a day, so tracking costs almost nothing.
+
+---
+
+## Stack
+
+| | |
+|---|---|
+| Frontend | React 19, TypeScript, Vite, Tailwind v4, Web Audio API, hand-drawn SVG mascot and charts. Hosted on **Vercel** |
+| Backend | Python 3.13, FastAPI, WebSockets, httpx (HTTP/2, one shared client), Pydantic. Hosted on **Google Cloud Run** |
+| AI (Groq) | `whisper-large-v3-turbo` · `qwen/qwen3.8-27b` · `openai/gpt-oss-120b` · `canopylabs/orpheus-v1-english` |
+| Data | Firestore (Native), in-memory repository for tests and local dev |
+| Auth | JWT (HS256) + bcrypt, run off the event loop |
+| CI/CD | GitHub Actions: ruff, mypy, pytest, eslint, vitest, build, Docker smoke test on every PR. Pushes to `main` deploy to Cloud Run through **Workload Identity Federation** (no service-account keys in GitHub). Vercel deploys the frontend from git |
+| Secrets | Google Secret Manager (`GROQ_API_KEYS`, `JWT_SECRET`, `ADMIN_PASSWORD`, …) |
+
+## Things that went wrong (and what I changed)
+
+- **The first version never transcribed anything.** The original AWS Transcribe adapter returned a placeholder, and the server ran a full LLM + TTS turn for every 250 ms audio chunk. I rewrote the protocol so the client streams chunks and sends one `utterance_end`.
+- **Groq retired the Llama models mid-build.** Every reply silently fell back to the canned answer. The bench made it obvious (`llmFirstTokenMs` was empty), and since then it counts fallback turns separately instead of averaging them in as "fast".
+- **TTS quota is tiny.** 100 requests a day per key. That's why the first sentence is spoken alone and the rest is batched, why there are two keys, and why the dashboard shows remaining quota.
+- **One account hadn't accepted the Orpheus terms**, so every TTS call on that key failed with a 400. The pool now parks a key for a model it can't use and fails over, instead of erroring.
+- **Docker pushed three manifests per image** (provenance attestations), which made cleanup fail. Builds now run with `--provenance=false`, and Artifact Registry keeps only the 3 newest images so storage doesn't quietly cost money.
+
+---
+
+## Run it locally
+
+You need Python 3.13 with [`uv`](https://github.com/astral-sh/uv), Node 20+, and (optionally) a free [Groq API key](https://console.groq.com/keys). Without a key, everything runs on mock voices, which is handy for UI work.
 
 ```bash
-cp example.env .env
+cp example.env .env          # add GROQ_API_KEYS=gsk_...,gsk_... if you have them
+
+# backend  → http://localhost:8000/docs
+cd backend && uv sync
+uv run uvicorn app.main:app --reload --port 8000
+
+# frontend → http://localhost:5173 (proxies /api and /ws to :8000)
+cd frontend && npm install && npm run dev
 ```
 
-Fill in your AWS credentials and configuration:
+Locally, storage defaults to in-memory. A demo account (`dev@kastu.ai` / `Password123!`) is created on startup.
 
-```env
-# AWS Credentials
-AWS_ACCESS_KEY_ID=your-access-key-id
-AWS_SECRET_ACCESS_KEY=your-secret-access-key
-AWS_REGION=ap-south-1
-
-# AI Services
-BEDROCK_MODEL_ID=apac.amazon.nova-pro-v1:0
-TRANSCRIBE_LANGUAGE_CODE=en-IN
-TTS_VOICE_ID=Kajal
-
-# Security
-JWT_SECRET=your-random-secret-key-32-chars-minimum
-
-# Testing & Dev Account (auto-seeded at startup)
-DEV_USER_EMAIL=dev@kastu.ai
-DEV_USER_PASSWORD=Password123!
-AUTO_SEED_DEV_USER=true
-```
-
----
-
-## Local Development Setup
-
-### 1. Backend
+### Tests
 
 ```bash
-cd backend
-uv sync
-uv run uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+cd backend  && uv run ruff check . && uv run mypy app && uv run pytest   # 73 tests
+cd frontend && npm run lint && npm run test && npm run build             # 44 tests
+cd backend  && uv run python scripts/bench.py --offline-only             # key-rotation sim
 ```
-Backend API and OpenAPI docs will be available at `http://localhost:8000/docs`.
 
-### 2. Frontend
+## Deploy your own
 
 ```bash
-cd frontend
-npm install
-npm run dev
-```
-Frontend development server will run at `http://localhost:5173`.
-
----
-
-## Containerized Deployment (Docker)
-
-The multi-stage `Dockerfile` compiles the frontend into static assets and serves both the API and the React UI from a single port (`8000`):
-
-```bash
-# Build the Docker image
-docker build -t kastu:latest .
-
-# Run the container
-docker run -p 8000:8000 --env-file .env kastu:latest
+gcloud config set project <your-project>
+GROQ_API_KEYS=key1,key2 scripts/gcp-bootstrap.sh --set-gh-vars   # APIs, Artifact Registry, Firestore,
+                                                                  # service accounts, WIF, secrets
+URL=$(scripts/deploy-backend.sh)                                  # build, push, deploy, prune old images
+scripts/deploy-frontend.sh "$URL"                                 # Vercel project + env + prod deploy
 ```
 
-Open `http://localhost:8000` in your browser.
+After that, merging to `main` redeploys the backend through GitHub Actions, and Vercel redeploys the frontend.
 
----
+## What I'd do next
 
-## Developer Test Account
-
-On application startup, the backend automatically provisions an active developer test account:
-- **Email**: `dev@kastu.ai`
-- **Password**: `Password123!`
-
-The frontend sign-in modal comes pre-filled with these credentials for instant 1-click testing.
-
----
-
-## Running Tests
-
-### Backend (pytest & mypy)
-```bash
-cd backend
-uv run pytest
-uv run mypy app
-```
-
-### Frontend (vitest & build)
-```bash
-cd frontend
-npm run test
-npm run build
-```
+- Voice activity detection, so you don't have to hold Space.
+- Stream audio into STT while the user is still talking, to cut another ~200 ms.
+- A progress view for learners: which mistakes keep coming back across sessions.
+- A paid TTS fallback with a daily budget cap, for when both free keys run out.
