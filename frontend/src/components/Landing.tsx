@@ -184,7 +184,7 @@ export function Landing({ onDemo, onSignIn, onRegister, isDemoLoading, demoError
                 ) : (
                   <Mic className="h-5 w-5" aria-hidden="true" />
                 )}
-                <span>{isDemoLoading ? 'Opening the demo…' : 'Try the demo'}</span>
+                <span>{isDemoLoading ? 'Starting the live demo…' : 'Start live demo'}</span>
               </button>
               <button type="button" onClick={onRegister} className="btn-secondary px-7 py-3.5 text-base">
                 Create account
@@ -200,7 +200,7 @@ export function Landing({ onDemo, onSignIn, onRegister, isDemoLoading, demoError
                 Sign in
               </button>
               <span aria-hidden="true"> · </span>
-              <span>The demo uses a shared account — no sign-up needed.</span>
+              <span>The live demo opens a voice session on a shared account. No sign-up needed.</span>
             </p>
             {demoError && (
               <p role="alert" className="mt-4 flex max-w-lg items-start gap-2 rounded-2xl border border-error/25 bg-error-soft p-3 text-sm text-error">
@@ -276,7 +276,7 @@ export function Landing({ onDemo, onSignIn, onRegister, isDemoLoading, demoError
         <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
           <button type="button" onClick={onDemo} disabled={isDemoLoading} className="btn-primary px-7 py-3.5 text-base">
             <Mic className="h-5 w-5" aria-hidden="true" />
-            <span>Try the demo</span>
+            <span>Start live demo</span>
           </button>
           <button type="button" onClick={onRegister} className="btn-secondary px-7 py-3.5 text-base">
             Create account
