@@ -17,7 +17,7 @@ from app.services.groq_pool import (
 
 KEY_A = "gsk_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
 KEY_B = "gsk_BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
-MODEL = "llama-3.1-8b-instant"
+MODEL = "qwen/qwen3.8-27b"
 
 
 class FakeClock:
@@ -240,5 +240,29 @@ async def test_stream_sse_fails_over_and_parses() -> None:
             async for ev in events:
                 out.append(ev["choices"][0]["delta"]["content"])
         assert "".join(out) == "Hello there."
+    finally:
+        await client.aclose()
+
+
+async def test_model_terms_error_parks_key_for_that_model_only() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        model = json.loads(request.content)["model"]
+        if auth_key(request) == KEY_A and model == "tts-model":
+            return httpx.Response(
+                400, json={"error": {"message": "accept terms", "code": "model_terms_required"}}
+            )
+        return ok_json({"ok": model})
+
+    pool = KeyPool([KEY_A, KEY_B])
+    client = GroqClient(pool, transport=httpx.MockTransport(handler))
+    try:
+        for _ in range(3):
+            assert await client.post_json("x", "tts-model", {}) == {"ok": "tts-model"}
+        key_a = pool.stats()["keys"][0]
+        assert key_a["disabled"] is False and "tts-model" in key_a["coolingModels"]
+        assert key_a["errors"] == 1  # parked after the first failure, not retried every call
+        # the same key still serves other models
+        pool._next = 0
+        assert await client.post_json("x", MODEL, {}) == {"ok": MODEL}
     finally:
         await client.aclose()

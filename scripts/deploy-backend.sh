@@ -81,7 +81,8 @@ if [[ -z "$IMAGE" ]]; then
       log "Configuring docker auth for ${REGION}-docker.pkg.dev"
       gcloud auth configure-docker "${REGION}-docker.pkg.dev" --quiet >/dev/null
       log "Building ${IMAGE} (linux/amd64)"
-      docker build --platform linux/amd64 -t "$IMAGE" -f "$REPO_ROOT/Dockerfile" "$REPO_ROOT"
+      # --provenance/--sbom off: one plain manifest per push, nothing orphaned to clean up
+      docker build --platform linux/amd64 --provenance=false --sbom=false -t "$IMAGE" -f "$REPO_ROOT/Dockerfile" "$REPO_ROOT"
       log "Pushing ${IMAGE}"
       docker push "$IMAGE"
       ;;
@@ -143,6 +144,27 @@ if [[ "$SMOKE_TEST" == 1 ]]; then
     sleep 5
   done
   [[ "$ok" == 1 ]] || die "health check failed for ${URL}/api/health"
+fi
+
+# ---------------------------------------------------------------------------
+# Prune old images so Artifact Registry storage doesn't grow (and bill) forever.
+# Keeps the KEEP_IMAGES newest digests plus whatever the live revision runs.
+if [[ "${KEEP_IMAGES:-2}" -gt 0 ]]; then
+  PKG="${REGION}-docker.pkg.dev/${PROJECT_ID}/${AR_REPO}/backend"
+  LIVE_IMAGE="$(gcloud run services describe "$SERVICE" --project="$PROJECT_ID" --region="$REGION" \
+    --format='value(spec.template.spec.containers[0].image)')"
+  mapfile -t DIGESTS < <(gcloud artifacts docker images list "$PKG" --project="$PROJECT_ID" \
+    --include-tags --filter='tags:*' --sort-by=~UPDATE_TIME --format='value(version)' 2>/dev/null || true)
+  log "Pruning old images (keeping ${KEEP_IMAGES:-2} newest of ${#DIGESTS[@]})"
+  for d in "${DIGESTS[@]:${KEEP_IMAGES:-2}}"; do
+    [[ -n "$d" && "$LIVE_IMAGE" != *"$d"* ]] || continue
+    if gcloud artifacts docker images delete "${PKG}@${d}" --project="$PROJECT_ID" \
+      --delete-tags --quiet >/dev/null 2>&1; then
+      log "  deleted ${d:0:19}"
+    else
+      log "  could not delete ${d:0:19}"
+    fi
+  done
 fi
 
 log "Backend deployed: ${URL}"

@@ -112,6 +112,11 @@ else
     --location="$REGION" --repository-format=docker \
     --description="kastu container images"
 fi
+# Storage costs money: let Artifact Registry itself delete everything except the
+# 3 newest backend images (deploy-backend.sh also prunes right after each deploy).
+log "  cleanup policy: keep 3 newest images, delete the rest"
+gcloud artifacts repositories set-cleanup-policies "$AR_REPO" "${G[@]}" \
+  --location="$REGION" --policy="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/ar-cleanup-policy.json" --no-dry-run >/dev/null
 
 # ---------------------------------------------------------------------------
 log "Firestore (Native) database '(default)' in ${REGION}"
@@ -145,10 +150,10 @@ log "IAM: deployer SA -> roles/run.admin"
 retry gcloud projects add-iam-policy-binding "$PROJECT_ID" --quiet \
   --member="serviceAccount:${DEPLOYER_SA}" --role="roles/run.admin" --condition=None >/dev/null
 
-log "IAM: deployer SA -> roles/artifactregistry.writer on repo ${AR_REPO}"
+log "IAM: deployer SA -> roles/artifactregistry.repoAdmin on repo ${AR_REPO}"
 retry gcloud artifacts repositories add-iam-policy-binding "$AR_REPO" "${G[@]}" \
   --location="$REGION" \
-  --member="serviceAccount:${DEPLOYER_SA}" --role="roles/artifactregistry.writer" >/dev/null
+  --member="serviceAccount:${DEPLOYER_SA}" --role="roles/artifactregistry.repoAdmin" >/dev/null
 
 log "IAM: deployer SA -> roles/iam.serviceAccountUser on ${RUN_SA}"
 retry gcloud iam service-accounts add-iam-policy-binding "$RUN_SA" "${G[@]}" \

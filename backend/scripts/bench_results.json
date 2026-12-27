@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T15:31:23Z",
+  "generatedAt": "2026-12-27T16:00:44Z",
   "offline": {
     "storm_keyA_always_429": {
       "1_key": {
@@ -95,6 +95,159 @@
     }
   },
   "live": {
-    "skipped": "GROQ_API_KEYS not set"
+    "turnsPerMode": 3,
+    "sampleText": "Yesterday I go to the market and buy many vegetable for my mother.",
+    "sampleTtsMs": 918,
+    "models": {
+      "stt": "whisper-large-v3-turbo",
+      "chat": "qwen/qwen3.8-27b",
+      "grammar": "openai/gpt-oss-120b",
+      "tts": "canopylabs/orpheus-v1-english / hannah"
+    },
+    "modes": {
+      "parallel_grammar+per_sentence_tts": {
+        "summary": {
+          "count": 0,
+          "sttMs": {
+            "p50": null,
+            "p95": null,
+            "n": 0
+          },
+          "llmFirstTokenMs": {
+            "p50": null,
+            "p95": null,
+            "n": 0
+          },
+          "firstAudioMs": {
+            "p50": null,
+            "p95": null,
+            "n": 0
+          },
+          "grammarMs": {
+            "p50": null,
+            "p95": null,
+            "n": 0
+          },
+          "totalMs": {
+            "p50": null,
+            "p95": null,
+            "n": 0
+          },
+          "keySwitches": {
+            "p50": null,
+            "p95": null,
+            "n": 0
+          }
+        },
+        "clean": 0,
+        "ttsFallbacks": 5,
+        "replyFallbacks": 0,
+        "errors": 0
+      },
+      "sequential_grammar": {
+        "summary": {
+          "count": 0,
+          "sttMs": {
+            "p50": null,
+            "p95": null,
+            "n": 0
+          },
+          "llmFirstTokenMs": {
+            "p50": null,
+            "p95": null,
+            "n": 0
+          },
+          "firstAudioMs": {
+            "p50": null,
+            "p95": null,
+            "n": 0
+          },
+          "grammarMs": {
+            "p50": null,
+            "p95": null,
+            "n": 0
+          },
+          "totalMs": {
+            "p50": null,
+            "p95": null,
+            "n": 0
+          },
+          "keySwitches": {
+            "p50": null,
+            "p95": null,
+            "n": 0
+          }
+        },
+        "clean": 0,
+        "ttsFallbacks": 4,
+        "replyFallbacks": 0,
+        "errors": 0
+      },
+      "whole_reply_tts": {
+        "summary": {
+          "count": 1,
+          "sttMs": {
+            "p50": 328.0,
+            "p95": 328.0,
+            "n": 1
+          },
+          "llmFirstTokenMs": {
+            "p50": 469.0,
+            "p95": 469.0,
+            "n": 1
+          },
+          "firstAudioMs": {
+            "p50": 1572.0,
+            "p95": 1572.0,
+            "n": 1
+          },
+          "grammarMs": {
+            "p50": 905.0,
+            "p95": 905.0,
+            "n": 1
+          },
+          "totalMs": {
+            "p50": 1572.0,
+            "p95": 1572.0,
+            "n": 1
+          },
+          "keySwitches": {
+            "p50": 0.0,
+            "p95": 0.0,
+            "n": 1
+          }
+        },
+        "clean": 1,
+        "ttsFallbacks": 2,
+        "replyFallbacks": 0,
+        "errors": 0
+      }
+    },
+    "keyPool": {
+      "keys": [
+        {
+          "id": "key#1",
+          "requests": 21,
+          "rateLimited": 2,
+          "failovers": 2,
+          "errors": 0,
+          "disabled": false,
+          "coolingModels": {}
+        },
+        {
+          "id": "key#2",
+          "requests": 24,
+          "rateLimited": 0,
+          "failovers": 0,
+          "errors": 11,
+          "disabled": false,
+          "coolingModels": {}
+        }
+      ],
+      "totalRequests": 45,
+      "rateLimitedAbsorbed": 2,
+      "total429s": 2,
+      "rateLimitedErrors": 0
+    }
   }
 }

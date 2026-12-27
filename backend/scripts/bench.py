@@ -34,7 +34,7 @@ from app.services.groq_pool import GroqClient, GroqError, KeyPool, RateLimited  
 from app.services.metrics import summarize  # noqa: E402
 
 RESULTS_PATH = Path(__file__).resolve().parent / "bench_results.json"
-MODEL = "llama-3.1-8b-instant"
+MODEL = "qwen/qwen3.8-27b"
 SAMPLE_TEXT = "Yesterday I go to the market and buy many vegetable for my mother."
 
 
@@ -194,22 +194,39 @@ async def run_live(n_turns: int, gap: float) -> dict[str, Any]:
             "sequential_grammar": TurnOptions(parallel_grammar=False),
             "whole_reply_tts": TurnOptions(per_sentence_tts=False),
         }
-        results: dict[str, Any] = {}
-        for name, opts in modes.items():
-            rows: list[dict[str, Any]] = []
-            fallbacks = errors = 0
-            for _ in range(n_turns):
+        # Modes are interleaved (A, B, C, A, B, C, ...) so that any Groq rate limiting
+        # hits every mode equally. A turn only counts as "clean" if the real LLM replied
+        # and every sentence got real TTS audio; fallbacks are reported, not averaged in,
+        # because a browser-speech fallback "arrives" instantly and would skew latency.
+        acc: dict[str, dict[str, Any]] = {
+            name: {"rows": [], "ttsFallbacks": 0, "replyFallbacks": 0, "errors": 0} for name in modes
+        }
+        for i in range(n_turns):
+            for name, opts in modes.items():
+                a = acc[name]
                 col = Collector()
                 turn = Turn(svc.stt, svc.llm, svc.grammar, svc.tts, col, opts)
                 res = await turn.run(sample_wav, system, [], t0=time.perf_counter())
-                fallbacks += col.count("tts_fallback")
-                errors += col.count("error")
-                if res.ok:
-                    rows.append(res.metrics)
+                fb = col.count("tts_fallback")
+                a["ttsFallbacks"] += fb
+                a["errors"] += col.count("error")
+                reply_ok = res.ok and res.metrics.get("llmFirstTokenMs") is not None
+                if res.ok and not reply_ok:
+                    a["replyFallbacks"] += 1
+                if reply_ok and fb == 0:
+                    a["rows"].append(res.metrics)
                 if gap:
                     await asyncio.sleep(gap)
-            results[name] = {"summary": summarize(rows), "ttsFallbacks": fallbacks, "errors": errors}
-            print(f"  ran {len(rows)}/{n_turns} turns in mode {name}", file=sys.stderr)
+            print(f"  round {i + 1}/{n_turns} done", file=sys.stderr)
+        results: dict[str, Any] = {}
+        for name, a in acc.items():
+            results[name] = {
+                "summary": summarize(a["rows"]),
+                "clean": len(a["rows"]),
+                "ttsFallbacks": a["ttsFallbacks"],
+                "replyFallbacks": a["replyFallbacks"],
+                "errors": a["errors"],
+            }
         return {
             "turnsPerMode": n_turns,
             "sampleText": SAMPLE_TEXT,
@@ -234,8 +251,9 @@ def live_markdown(res: dict[str, Any]) -> str:
         "",
         f"Models: {res['models']}",
         "",
-        "| mode | n | " + " | ".join(f"{f} p50 / p95" for f in fields) + " | tts_fallback | errors |",
-        "|---|---|" + "---|" * len(fields) + "---|---|",
+        "| mode | clean turns | " + " | ".join(f"{f} p50 / p95" for f in fields)
+        + " | tts_fallback | reply_fallback | errors |",
+        "|---|---|" + "---|" * len(fields) + "---|---|---|",
     ]
 
     def fmt(v: Any) -> str:
@@ -245,13 +263,14 @@ def live_markdown(res: dict[str, Any]) -> str:
         s = r["summary"]
         cells = [f"{fmt(s[f]['p50'])} / {fmt(s[f]['p95'])}" for f in fields]
         lines.append(
-            f"| {name} | {s['count']} | " + " | ".join(cells) + f" | {r['ttsFallbacks']} | {r['errors']} |"
+            f"| {name} | {r['clean']}/{res['turnsPerMode']} | " + " | ".join(cells)
+            + f" | {r['ttsFallbacks']} | {r['replyFallbacks']} | {r['errors']} |"
         )
 
     base = res["modes"]["parallel_grammar+per_sentence_tts"]["summary"]["firstAudioMs"]["p50"]
     seq = res["modes"]["sequential_grammar"]["summary"]["firstAudioMs"]["p50"]
     whole = res["modes"]["whole_reply_tts"]["summary"]["firstAudioMs"]["p50"]
-    lines += ["", "| first-audio comparison (p50 ms) | baseline | variant | saved |", "|---|---|---|---|"]
+    lines += ["", "| first-audio comparison (p50 ms) | kastu default | variant | kastu is faster by |", "|---|---|---|---|"]
     for label, other in (("parallel vs sequential grammar", seq), ("per-sentence vs whole-reply TTS", whole)):
         saved = "-" if base is None or other is None else f"{other - base:.0f}"
         lines.append(f"| {label} | {fmt(base)} | {fmt(other)} | {saved} |")

@@ -88,18 +88,45 @@ def parse_corrections(raw: Any) -> list[GrammarCorrection]:
                 explanation=str(it.get("explanation", "")).strip(),
             )
         )
-    return out[:3]
+    return _drop_overlaps(out)[:3]
+
+
+def _drop_overlaps(items: list[GrammarCorrection]) -> list[GrammarCorrection]:
+    """Models sometimes flag a phrase and again a sub-phrase of it ("since five years"
+    inside "I am working here since five years"). Keep only the widest, first-seen one."""
+    kept: list[GrammarCorrection] = []
+    for c in sorted(items, key=lambda c: -len(c.original)):
+        o = c.original.lower()
+        if any(o in k.original.lower() for k in kept):
+            continue
+        kept.append(c)
+    order = {id(c): i for i, c in enumerate(items)}
+    return sorted(kept, key=lambda c: order[id(c)])
 
 
 class GroqReplyLLM:
-    def __init__(self, client: GroqClient, model: str, max_tokens: int = 160, temperature: float = 0.7):
+    def __init__(
+        self,
+        client: GroqClient,
+        model: str,
+        max_tokens: int = 200,
+        temperature: float = 0.7,
+        reasoning_effort: str = "",
+    ):
         self.client = client
         self.model = model
         self.max_tokens = max_tokens
         self.temperature = temperature
+        self.reasoning_effort = reasoning_effort
 
     async def stream_reply(self, messages: list[Message]) -> AsyncIterator[str]:
-        payload = {"messages": messages, "max_tokens": self.max_tokens, "temperature": self.temperature}
+        payload: dict[str, Any] = {
+            "messages": messages,
+            "max_tokens": self.max_tokens,
+            "temperature": self.temperature,
+        }
+        if self.reasoning_effort:
+            payload["reasoning_effort"] = self.reasoning_effort
         async with self.client.stream_sse("chat/completions", self.model, payload) as events:
             async for event in events:
                 choices = event.get("choices") or []
@@ -111,26 +138,27 @@ class GroqReplyLLM:
 
 
 class GroqGrammarChecker:
-    def __init__(self, client: GroqClient, model: str) -> None:
+    def __init__(self, client: GroqClient, model: str, reasoning_effort: str = "") -> None:
         self.client = client
         self.model = model
+        self.reasoning_effort = reasoning_effort
 
     async def check(self, utterance: str) -> list[GrammarCorrection]:
         if len(utterance.split()) < 2:
             return []
-        data = await self.client.post_json(
-            "chat/completions",
-            self.model,
-            {
-                "messages": [
-                    {"role": "system", "content": GRAMMAR_SYSTEM_PROMPT},
-                    {"role": "user", "content": utterance},
-                ],
-                "response_format": {"type": "json_object"},
-                "temperature": 0,
-                "max_tokens": 400,
-            },
-        )
+        payload: dict[str, Any] = {
+            "messages": [
+                {"role": "system", "content": GRAMMAR_SYSTEM_PROMPT},
+                {"role": "user", "content": utterance},
+            ],
+            "response_format": {"type": "json_object"},
+            "temperature": 0,
+            # reasoning models spend tokens thinking before the JSON; leave headroom
+            "max_tokens": 1000,
+        }
+        if self.reasoning_effort:
+            payload["reasoning_effort"] = self.reasoning_effort
+        data = await self.client.post_json("chat/completions", self.model, payload)
         try:
             content = data["choices"][0]["message"]["content"]
         except (KeyError, IndexError, TypeError):

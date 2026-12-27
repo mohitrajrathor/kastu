@@ -30,8 +30,12 @@ class Settings(BaseSettings):
     groq_api_key: str = ""  # single-key fallback
     groq_base_url: str = "https://api.groq.com/openai/v1"
     groq_stt_model: str = "whisper-large-v3-turbo"
-    groq_chat_model: str = "llama-3.1-8b-instant"
-    groq_grammar_model: str = "llama-3.3-70b-versatile"
+    # Reply and grammar deliberately use different models: Groq's free-tier limits
+    # are per model, so splitting them roughly doubles turns before a 429.
+    groq_chat_model: str = "qwen/qwen3.8-27b"
+    groq_chat_reasoning_effort: str = "none"  # "" to omit; reasoning adds first-token latency
+    groq_grammar_model: str = "openai/gpt-oss-120b"
+    groq_grammar_reasoning_effort: str = "low"
     groq_tts_model: str = "canopylabs/orpheus-v1-english"
     groq_tts_voice: str = "hannah"
     groq_stt_prompt: str = (

@@ -42,7 +42,7 @@ async def test_happy_path_event_order_and_metrics() -> None:
     t = rec.types()
     assert result.ok and result.reply == REPLY
     assert t[0] == "transcript"
-    assert t.count("<wav>") == 3  # one WAV per sentence
+    assert t.count("<wav>") == 2  # first sentence alone, the rest packed into one call
     assert [e["text"] for e in rec.of("agent_text") if not e["isFinal"]] == [
         "That sounds lovely!",
         "What did you buy at the market?",
@@ -92,14 +92,13 @@ async def test_system_prompt_and_history_passed_to_llm() -> None:
     assert msgs[-1]["role"] == "user"
 
 
-async def test_tts_failure_emits_fallback_per_sentence() -> None:
+async def test_tts_failure_emits_fallback_per_chunk() -> None:
     rec = Recorder()
     await make_turn(rec, tts=MockTTS(fail=True)).run(b"a", "s", [])
     assert "<wav>" not in rec.types()
     assert [e["text"] for e in rec.of("tts_fallback")] == [
         "That sounds lovely!",
-        "What did you buy at the market?",
-        "Tell me about it.",
+        "What did you buy at the market? Tell me about it.",
     ]
     assert "audio_end" in rec.types()
 
@@ -157,3 +156,22 @@ async def test_whole_reply_tts_mode() -> None:
     await make_turn(rec, tts=tts, options=TurnOptions(per_sentence_tts=False)).run(b"a", "s", [])
     assert tts.calls == [REPLY]
     assert rec.types().count("<wav>") == 1
+
+
+async def test_tts_batching_saves_requests_but_keeps_first_sentence_alone() -> None:
+    tts = MockTTS()
+    await make_turn(Recorder(), tts=tts).run(b"a", "s", [])
+    assert tts.calls == ["That sounds lovely!", "What did you buy at the market? Tell me about it."]
+
+    unbatched = MockTTS()
+    await make_turn(Recorder(), tts=unbatched, options=TurnOptions(batch_tts=False)).run(b"a", "s", [])
+    assert len(unbatched.calls) == 3
+
+
+async def test_tts_batches_respect_char_limit() -> None:
+    long = "That is a really interesting first sentence. " + " ".join(f"Sentence number {i} is here." for i in range(12))
+    tts = MockTTS()
+    await make_turn(Recorder(), tts=tts, llm=MockReplyLLM(long)).run(b"a", "s", [])
+    assert tts.calls[0] == "That is a really interesting first sentence."
+    assert all(len(c) <= 200 for c in tts.calls)
+    assert len(tts.calls) < 13
