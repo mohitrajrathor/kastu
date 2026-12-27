@@ -1,8 +1,29 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { VoiceSession } from '../components/VoiceSession'
+import type { HandsFreeOptions } from '../lib/vad'
 import type { Topic, User } from '../types'
 import { MockMediaRecorder, MockWebSocket, mockMicrophone, mockSpeechSynthesis, type MockUtterance } from './mocks'
+
+const vadMock = vi.hoisted(() => ({
+  opts: null as null | HandsFreeOptions,
+  start: vi.fn(async () => undefined),
+  pause: vi.fn(async () => undefined),
+  destroy: vi.fn(async () => undefined),
+  setPause: vi.fn(),
+  setStrict: vi.fn(),
+}))
+vi.mock('../lib/vad', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../lib/vad')>()
+  return {
+    ...actual,
+    isHandsFreeSupported: () => true,
+    createHandsFreeVad: async (opts: HandsFreeOptions) => {
+      vadMock.opts = opts
+      return vadMock
+    },
+  }
+})
 
 const mockUser: User = { userId: 'u-123', email: 'learner@example.com' }
 const mockTopic: Topic = {
@@ -44,7 +65,7 @@ describe('VoiceSession', () => {
     expect(screen.getByText('Beginner practice')).toBeInTheDocument()
     expect(screen.getByText('End Session')).toBeInTheDocument()
     expect(screen.getByLabelText('Start speaking')).toBeEnabled()
-    expect(screen.getByText(/Your turn — hold Space or tap the mic/)).toBeInTheDocument()
+    expect(screen.getByText(/Your turn: hold Space or tap the mic/)).toBeInTheDocument()
 
     expect(ws.url).toBe('ws://localhost:3000/ws/u-123?token=test-token')
     expect(ws.binaryType).toBe('arraybuffer')
@@ -107,7 +128,7 @@ describe('VoiceSession', () => {
     const { ws } = renderSession()
 
     act(() => ws.receive({ type: 'voice_state', state: 'SPEAKING' }))
-    expect(screen.getByText('kastu is speaking — talk anytime to interrupt')).toBeInTheDocument()
+    expect(screen.getByText('kastu is speaking. Talk to interrupt')).toBeInTheDocument()
 
     await act(async () => {
       fireEvent.click(screen.getByLabelText('Start speaking'))
@@ -155,8 +176,10 @@ describe('VoiceSession', () => {
     expect(screen.getByText('replied in 820 ms')).toBeInTheDocument()
   })
 
-  it('shows grammar suggestions as cards', () => {
+  it('shows corrections live: highlighted in the bubble, inline, and in the feedback panel', () => {
     const { ws } = renderSession()
+    act(() => ws.receive({ type: 'transcript', text: 'Yesterday I goed to the market', isPartial: false }))
+    expect(screen.getAllByText('Checking your sentence…').length).toBeGreaterThan(0)
     act(() =>
       ws.receive({
         type: 'suggestion',
@@ -165,8 +188,23 @@ describe('VoiceSession', () => {
         ],
       }),
     )
-    expect(screen.getByText('I went')).toBeInTheDocument()
+    // inline under the bubble + large card in the panel
+    expect(screen.getAllByText('I went').length).toBe(2)
     expect(screen.getByText('verb tense')).toBeInTheDocument()
+    expect(screen.getByText('Go is irregular.')).toBeInTheDocument()
+    // the exact words are marked in the learner's own sentence
+    const marks = document.querySelectorAll('mark')
+    expect([...marks].map((m) => m.textContent)).toContain('I goed')
+    expect(screen.getByText('1 tip')).toBeInTheDocument()
+    expect(screen.queryByText('Checking your sentence…')).toBeNull()
+  })
+
+  it('confirms a sentence with no mistakes', () => {
+    const { ws } = renderSession()
+    act(() => ws.receive({ type: 'transcript', text: 'I went to the market yesterday', isPartial: false }))
+    act(() => ws.receive({ type: 'suggestion', corrections: [] }))
+    expect(screen.getByText('Sounds natural')).toBeInTheDocument()
+    expect(screen.getByText('That sounded natural.')).toBeInTheDocument()
   })
 
   it('maps server error codes to friendly messages', () => {
@@ -181,9 +219,9 @@ describe('VoiceSession', () => {
   it('returns to IDLE after audio_end', () => {
     const { ws } = renderSession()
     act(() => ws.receive({ type: 'voice_state', state: 'SPEAKING' }))
-    expect(screen.getByText('kastu is speaking — talk anytime to interrupt')).toBeInTheDocument()
+    expect(screen.getByText('kastu is speaking. Talk to interrupt')).toBeInTheDocument()
     act(() => ws.receive({ type: 'audio_end' }))
-    expect(screen.getByText('Your turn — hold Space or tap the mic')).toBeInTheDocument()
+    expect(screen.getByText('Your turn: hold Space or tap the mic')).toBeInTheDocument()
   })
 
   it('sends a ping keepalive every 25 seconds', () => {
@@ -241,5 +279,63 @@ describe('VoiceSession', () => {
     unmount()
     expect(mic.track.stop).toHaveBeenCalled()
     expect(ws.close).toHaveBeenCalled()
+  })
+
+  describe('hands-free mode', () => {
+    beforeEach(() => {
+      vadMock.opts = null
+      vadMock.start.mockClear()
+      vadMock.pause.mockClear()
+      vadMock.destroy.mockClear()
+    })
+
+    async function enableHandsFree() {
+      mockMicrophone()
+      const utils = renderSession()
+      await act(async () => {
+        fireEvent.click(screen.getByRole('radio', { name: /Hands-free/ }))
+      })
+      await waitFor(() => expect(vadMock.opts).not.toBeNull())
+      await waitFor(() => expect(vadMock.start).toHaveBeenCalled())
+      return utils
+    }
+
+    it('detects a turn by itself and sends the audio + utterance_end', async () => {
+      const { ws } = await enableHandsFree()
+      expect(screen.getAllByText('Listening. Just start talking').length).toBeGreaterThan(0)
+
+      act(() => vadMock.opts!.onSpeechStart())
+      expect(screen.getAllByText('Hearing you…').length).toBeGreaterThan(0)
+
+      const wav = new ArrayBuffer(3200)
+      act(() => vadMock.opts!.onSpeechEnd(wav, 1500))
+      expect(ws.send.mock.calls.map(([d]) => d)).toContain(wav)
+      expect(ws.jsonSent().map((m) => m.type)).toContain('utterance_end')
+      expect(screen.getByText('kastu is thinking…')).toBeInTheDocument()
+      expect(JSON.parse(localStorage.getItem('kastu_voice_prefs') ?? '{}').mode).toBe('handsfree')
+    })
+
+    it('pauses listening while kastu speaks so it does not hear itself', async () => {
+      const { ws } = await enableHandsFree()
+      act(() => ws.receive({ type: 'voice_state', state: 'SPEAKING' }))
+      await waitFor(() => expect(vadMock.pause).toHaveBeenCalled())
+      expect(screen.getAllByText('kastu’s turn').length).toBeGreaterThan(0)
+
+      // speech picked up anyway (echo) is dropped, not sent
+      act(() => vadMock.opts!.onSpeechStart())
+      act(() => vadMock.opts!.onSpeechEnd(new ArrayBuffer(3200), 1500))
+      expect(ws.jsonSent().map((m) => m.type)).not.toContain('utterance_end')
+    })
+
+    it('can be paused, and switching back to push-to-talk tears the model down', async () => {
+      await enableHandsFree()
+      fireEvent.click(screen.getByLabelText('Pause listening'))
+      expect(screen.getAllByText('Listening paused').length).toBeGreaterThan(0)
+      await act(async () => {
+        fireEvent.click(screen.getByRole('radio', { name: /Push-to-talk/ }))
+      })
+      expect(vadMock.destroy).toHaveBeenCalled()
+      expect(screen.getByLabelText('Start speaking')).toBeInTheDocument()
+    })
   })
 })

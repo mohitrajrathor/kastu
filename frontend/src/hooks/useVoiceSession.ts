@@ -11,18 +11,50 @@ import { getToken } from '../lib/api'
 import { buildWsUrl } from '../lib/config'
 import { AudioPlayer, pickRecorderMimeType } from '../lib/audio'
 import { friendlyErrorMessage, normalizeMetrics } from '../lib/messages'
+import { createHandsFreeVad, isHandsFreeSupported, type HandsFreeVad, type PauseLength } from '../lib/vad'
 
 export type ConnectionStatus = 'connecting' | 'open' | 'reconnecting' | 'failed'
+
+/** ptt: hold Space / tap the mic. handsfree: a voice-activity model detects turns. */
+export type InputMode = 'ptt' | 'handsfree'
+
+/**
+ * off       hands-free selected but not started yet (needs a click to unlock audio)
+ * loading   downloading / starting the VAD model
+ * listening waiting for the learner to speak
+ * hearing   learner is speaking; the turn ends after a pause
+ * waiting   kastu is thinking or talking, so the mic is paused (no self-echo)
+ * muted     learner paused hands-free listening
+ * error     model couldn't start in this browser
+ */
+export type HandsFreeStatus = 'off' | 'loading' | 'listening' | 'hearing' | 'waiting' | 'muted' | 'error'
+
+const PREFS_KEY = 'kastu_voice_prefs'
+interface VoicePrefs {
+  mode: InputMode
+  pause: PauseLength
+  allowInterrupt: boolean
+}
+function loadPrefs(): VoicePrefs {
+  const fallback: VoicePrefs = { mode: 'ptt', pause: 'medium', allowInterrupt: false }
+  try {
+    const raw = JSON.parse(localStorage.getItem(PREFS_KEY) ?? 'null') as Partial<VoicePrefs> | null
+    if (!raw) return fallback
+    return {
+      mode: raw.mode === 'handsfree' ? 'handsfree' : 'ptt',
+      pause: raw.pause === 'short' || raw.pause === 'long' ? raw.pause : 'medium',
+      allowInterrupt: raw.allowInterrupt === true,
+    }
+  } catch {
+    return fallback
+  }
+}
 
 export interface Notice {
   tone: 'error' | 'info'
   text: string
   /** connection problems offer a retry button */
   retry?: boolean
-}
-
-export interface QueuedCorrection extends GrammarCorrection {
-  key: string
 }
 
 export interface SessionSummary {
@@ -87,7 +119,6 @@ export function useVoiceSession({ userId, topicId }: UseVoiceSessionOptions) {
   const [connection, setConnection] = useState<ConnectionStatus>('connecting')
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [liveTranscript, setLiveTranscript] = useState('')
-  const [grammarQueue, setGrammarQueue] = useState<QueuedCorrection[]>([])
   const [allCorrections, setAllCorrections] = useState<GrammarCorrection[]>([])
   const [notice, setNotice] = useState<Notice | null>(null)
   const [summary, setSummary] = useState<SessionSummary | null>(null)
@@ -96,6 +127,12 @@ export function useVoiceSession({ userId, topicId }: UseVoiceSessionOptions) {
   const [micAnalyser, setMicAnalyser] = useState<AnalyserNode | null>(null)
   const [connectEpoch, setConnectEpoch] = useState(0)
   const [sessionId] = useState(() => nextId('sess'))
+  const [prefs, setPrefs] = useState<VoicePrefs>(loadPrefs)
+  const [hfLoading, setHfLoading] = useState(false)
+  const [hfError, setHfError] = useState(false)
+  const [hfReady, setHfReady] = useState(false)
+  const [hfMuted, setHfMuted] = useState(false)
+  const [hfHearing, setHfHearing] = useState(false)
 
   const wsRef = useRef<WebSocket | null>(null)
   const playerRef = useRef<AudioPlayer | null>(null)
@@ -115,6 +152,14 @@ export function useVoiceSession({ userId, topicId }: UseVoiceSessionOptions) {
   const endingRef = useRef(false)
   const startedAtRef = useRef(0)
   const userTurnsRef = useRef(0)
+  const lastUserMsgIdRef = useRef<string | null>(null)
+  const vadRef = useRef<HandsFreeVad | null>(null)
+  const vadStartingRef = useRef(false)
+  const hearingRef = useRef(false)
+  /** speech that began while kastu was busy and barge-in is off: don't send it */
+  const dropSegmentRef = useRef(false)
+  /** latest prefs for VAD callbacks; kept in sync by updatePrefs */
+  const prefsRef = useRef(prefs)
 
   const updateServerState = useCallback((s: VoiceState) => {
     serverStateRef.current = s
@@ -189,7 +234,7 @@ export function useVoiceSession({ userId, topicId }: UseVoiceSessionOptions) {
       switch (msg.type) {
         case 'voice_state':
           // the client owns LISTENING (it knows when the mic is open)
-          if (!wantRecordingRef.current) updateServerState(msg.state)
+          if (!wantRecordingRef.current && !hearingRef.current) updateServerState(msg.state)
           break
         case 'transcript':
           if (msg.isPartial) {
@@ -199,9 +244,11 @@ export function useVoiceSession({ userId, topicId }: UseVoiceSessionOptions) {
             const text = msg.text.trim()
             if (text) {
               userTurnsRef.current += 1
+              const id = nextId('user')
+              lastUserMsgIdRef.current = id
               setMessages((prev) => [
                 ...prev,
-                { id: nextId('user'), sender: 'user', text, timestamp: nowLabel() },
+                { id, sender: 'user', text, timestamp: nowLabel(), checking: true },
               ])
             }
           }
@@ -255,14 +302,25 @@ export function useVoiceSession({ userId, topicId }: UseVoiceSessionOptions) {
             if (!wantRecordingRef.current) updateServerState('IDLE')
           }
           break
-        case 'suggestion':
-          if (Array.isArray(msg.corrections) && msg.corrections.length > 0) {
-            const queued = msg.corrections.map((c) => ({ ...c, key: nextId('tip') }))
-            setGrammarQueue((prev) => [...prev, ...queued].slice(-3))
-            setAllCorrections((prev) => [...prev, ...msg.corrections])
+        case 'suggestion': {
+          const corrections = Array.isArray(msg.corrections) ? msg.corrections : []
+          const userId = lastUserMsgIdRef.current
+          if (userId) {
+            setMessages((prev) =>
+              prev.map((m) => (m.id === userId ? { ...m, corrections, checking: false } : m)),
+            )
           }
+          if (corrections.length > 0) setAllCorrections((prev) => [...prev, ...corrections])
           break
+        }
         case 'turn_metrics': {
+          // grammar may have failed silently server-side; stop the "checking" shimmer
+          const userId = lastUserMsgIdRef.current
+          if (userId) {
+            setMessages((prev) =>
+              prev.map((m) => (m.id === userId && m.checking ? { ...m, checking: false } : m)),
+            )
+          }
           const metrics = normalizeMetrics(msg)
           const id = agentMsgIdRef.current
           if (id) {
@@ -281,6 +339,14 @@ export function useVoiceSession({ userId, topicId }: UseVoiceSessionOptions) {
           })
           break
         case 'error':
+          {
+            const userId = lastUserMsgIdRef.current
+            if (userId) {
+              setMessages((prev) =>
+                prev.map((m) => (m.id === userId && m.checking ? { ...m, checking: false } : m)),
+              )
+            }
+          }
           setNotice({ tone: 'error', text: friendlyErrorMessage(msg.code, msg.message) })
           if (!wantRecordingRef.current && (player?.isDrained ?? true)) updateServerState('IDLE')
           break
@@ -407,6 +473,47 @@ export function useVoiceSession({ userId, topicId }: UseVoiceSessionOptions) {
     setMicAnalyser(null)
   }, [])
 
+  /** One mic stream for the whole session (push-to-talk and hands-free share it). */
+  const acquireMicStream = useCallback(async (): Promise<MediaStream | null> => {
+    const current = streamRef.current
+    if (current && current.getAudioTracks().some((t) => t.readyState !== 'ended')) return current
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+      })
+      streamRef.current = stream
+      return stream
+    } catch (err) {
+      setNotice({ tone: 'error', text: micErrorMessage(err) })
+      return null
+    }
+  }, [])
+
+  /** reset per-turn state right before a new utterance is sent */
+  const beginTurn = useCallback(() => {
+    agentMsgIdRef.current = null
+    pendingMetricsRef.current = null
+    ignoreAudioRef.current = false
+    audioEndedRef.current = false
+  }, [])
+
+  const isAgentBusy = useCallback(() => {
+    const player = playerRef.current
+    return (
+      Boolean(player && !player.isDrained) ||
+      serverStateRef.current === 'SPEAKING' ||
+      serverStateRef.current === 'PROCESSING'
+    )
+  }, [])
+
+  /** the learner talks over kastu: stop playback now and drop the rest of that reply */
+  const bargeIn = useCallback(() => {
+    playerRef.current?.stop()
+    audioEndedRef.current = false
+    ignoreAudioRef.current = true
+    send({ type: 'interrupt' })
+  }, [send])
+
   const stopRecording = useCallback(
     (discard = false) => {
       wantRecordingRef.current = false
@@ -444,29 +551,12 @@ export function useVoiceSession({ userId, topicId }: UseVoiceSessionOptions) {
     player?.ensureContext() // unlock audio output inside the user gesture
 
     // barge-in: the learner starts talking while kastu is replying
-    const agentBusy =
-      (player && !player.isDrained) ||
-      serverStateRef.current === 'SPEAKING' ||
-      serverStateRef.current === 'PROCESSING'
-    if (agentBusy) {
-      player?.stop()
-      audioEndedRef.current = false
-      ignoreAudioRef.current = true
-      send({ type: 'interrupt' })
-    }
+    if (isAgentBusy()) bargeIn()
 
-    let stream = streamRef.current
-    if (!stream || stream.getAudioTracks().every((t) => t.readyState === 'ended')) {
-      try {
-        stream = await navigator.mediaDevices.getUserMedia({
-          audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-        })
-      } catch (err) {
-        wantRecordingRef.current = false
-        setNotice({ tone: 'error', text: micErrorMessage(err) })
-        return
-      }
-      streamRef.current = stream
+    const stream = await acquireMicStream()
+    if (!stream) {
+      wantRecordingRef.current = false
+      return
     }
 
     // released (e.g. Space let go) or session ended while the mic was starting
@@ -504,11 +594,7 @@ export function useVoiceSession({ userId, topicId }: UseVoiceSessionOptions) {
       }
       const sock = wsRef.current
       if (!turn.discard && !tooShort && turn.bytes > 0 && sock && sock.readyState === WebSocket.OPEN) {
-        // a new turn begins: reset per-turn state
-        agentMsgIdRef.current = null
-        pendingMetricsRef.current = null
-        ignoreAudioRef.current = false
-        audioEndedRef.current = false
+        beginTurn()
         sock.send(JSON.stringify({ type: 'utterance_end' } satisfies ClientMessage))
         updateServerState('PROCESSING')
       } else {
@@ -534,12 +620,149 @@ export function useVoiceSession({ userId, topicId }: UseVoiceSessionOptions) {
     setIsRecording(true)
     updateServerState('LISTENING')
     maxUtteranceTimerRef.current = setTimeout(() => stopRecording(), MAX_UTTERANCE_MS)
-  }, [send, stopRecording, updateServerState])
+  }, [acquireMicStream, bargeIn, beginTurn, isAgentBusy, stopRecording, updateServerState])
 
   const toggleRecording = useCallback(() => {
     if (wantRecordingRef.current) stopRecording()
     else void startRecording()
   }, [startRecording, stopRecording])
+
+  // ---- hands-free (voice-activity detection) ----
+  const stopHandsFree = useCallback(() => {
+    const vad = vadRef.current
+    vadRef.current = null
+    hearingRef.current = false
+    dropSegmentRef.current = false
+    setHfReady(false)
+    setHfHearing(false)
+    setHfLoading(false)
+    releaseMicAnalyser()
+    if (vad) void vad.destroy().catch(() => undefined)
+  }, [releaseMicAnalyser])
+
+  const startHandsFree = useCallback(async () => {
+    if (vadRef.current || vadStartingRef.current || endingRef.current) return
+    if (!isHandsFreeSupported()) {
+      setHfError(true)
+      setNotice({ tone: 'error', text: 'Hands-free mode isn’t supported in this browser. Push-to-talk still works.' })
+      return
+    }
+    vadStartingRef.current = true
+    setHfError(false)
+    setHfLoading(true)
+    setHfMuted(false)
+    setNotice((n) => (n?.retry ? n : null))
+    const player = playerRef.current
+    const ctx = player?.ensureContext() ?? null // inside the click: unlocks audio in and out
+    try {
+      const stream = await acquireMicStream()
+      if (!stream) throw new Error('no mic')
+      const vad = await createHandsFreeVad({
+        stream,
+        audioContext: ctx,
+        pause: prefsRef.current.pause,
+        onSpeechStart: () => {
+          if (endingRef.current) return
+          if (isAgentBusy()) {
+            if (!prefsRef.current.allowInterrupt) {
+              dropSegmentRef.current = true
+              return
+            }
+            bargeIn()
+          }
+          dropSegmentRef.current = false
+          hearingRef.current = true
+          setHfHearing(true)
+          updateServerState('LISTENING')
+        },
+        onMisfire: () => {
+          hearingRef.current = false
+          setHfHearing(false)
+          if (serverStateRef.current === 'LISTENING') updateServerState('IDLE')
+        },
+        onSpeechEnd: (wav, durationMs) => {
+          const dropped = dropSegmentRef.current
+          dropSegmentRef.current = false
+          hearingRef.current = false
+          setHfHearing(false)
+          if (dropped || endingRef.current) return
+          const sock = wsRef.current
+          if (durationMs < MIN_UTTERANCE_MS || !sock || sock.readyState !== WebSocket.OPEN) {
+            if (serverStateRef.current === 'LISTENING') updateServerState('IDLE')
+            return
+          }
+          beginTurn()
+          sock.send(wav)
+          sock.send(JSON.stringify({ type: 'utterance_end' } satisfies ClientMessage))
+          updateServerState('PROCESSING')
+        },
+      })
+      if (endingRef.current || prefsRef.current.mode !== 'handsfree') {
+        await vad.destroy()
+        return
+      }
+      vadRef.current = vad
+      const mic = player?.createMicAnalyser(stream) ?? null
+      if (mic) {
+        micDisposeRef.current = mic.dispose
+        setMicAnalyser(mic.analyser)
+      }
+      setHfReady(true)
+    } catch {
+      setHfError(true)
+      setNotice({
+        tone: 'error',
+        text: 'Hands-free listening couldn’t start here. Switch to push-to-talk, or try a recent Chrome or Edge.',
+      })
+    } finally {
+      vadStartingRef.current = false
+      setHfLoading(false)
+    }
+  }, [acquireMicStream, bargeIn, beginTurn, isAgentBusy, updateServerState])
+
+  const updatePrefs = useCallback((patch: Partial<VoicePrefs>) => {
+    const next = { ...prefsRef.current, ...patch }
+    prefsRef.current = next
+    setPrefs(next)
+    try {
+      localStorage.setItem(PREFS_KEY, JSON.stringify(next))
+    } catch {
+      /* private mode */
+    }
+  }, [])
+
+  const setMode = useCallback(
+    (mode: InputMode) => {
+      if (mode === prefsRef.current.mode) return
+      updatePrefs({ mode })
+      if (mode === 'ptt') {
+        stopHandsFree()
+      } else {
+        stopRecording(true)
+        void startHandsFree()
+      }
+    },
+    [startHandsFree, stopHandsFree, stopRecording, updatePrefs],
+  )
+
+  const setPauseLength = useCallback(
+    (pause: PauseLength) => {
+      updatePrefs({ pause })
+      vadRef.current?.setPause(pause)
+    },
+    [updatePrefs],
+  )
+
+  const setAllowInterrupt = useCallback((allowInterrupt: boolean) => updatePrefs({ allowInterrupt }), [updatePrefs])
+
+  /** mic button / Space in hands-free mode: start, or pause/resume listening */
+  const toggleHandsFree = useCallback(() => {
+    if (!vadRef.current) {
+      void startHandsFree()
+      return
+    }
+    setHfMuted((m) => !m)
+  }, [startHandsFree])
 
   const stopMicStream = useCallback(() => {
     streamRef.current?.getTracks().forEach((t) => t.stop())
@@ -550,6 +773,7 @@ export function useVoiceSession({ userId, topicId }: UseVoiceSessionOptions) {
     if (endingRef.current) return
     endingRef.current = true
     setIsEnding(true)
+    stopHandsFree()
     stopRecording(true)
     stopMicStream()
     playerRef.current?.stop()
@@ -558,16 +782,12 @@ export function useVoiceSession({ userId, topicId }: UseVoiceSessionOptions) {
     } else {
       showLocalSummary()
     }
-  }, [send, sessionId, showLocalSummary, stopMicStream, stopRecording])
+  }, [send, sessionId, showLocalSummary, stopHandsFree, stopMicStream, stopRecording])
 
   const retryConnection = useCallback(() => {
     setNotice(null)
     setConnection('connecting')
     setConnectEpoch((e) => e + 1)
-  }, [])
-
-  const dismissCorrection = useCallback((key: string) => {
-    setGrammarQueue((prev) => prev.filter((c) => c.key !== key))
   }, [])
 
   const dismissNotice = useCallback(() => setNotice(null), [])
@@ -586,6 +806,9 @@ export function useVoiceSession({ userId, topicId }: UseVoiceSessionOptions) {
         }
       }
       recorderRef.current = null
+      const vad = vadRef.current
+      vadRef.current = null
+      if (vad) void vad.destroy().catch(() => undefined)
       micDisposeRef.current?.()
       micDisposeRef.current = null
       streamRef.current?.getTracks().forEach((t) => t.stop())
@@ -595,7 +818,7 @@ export function useVoiceSession({ userId, topicId }: UseVoiceSessionOptions) {
     }
   }, [])
 
-  const displayState: VoiceState = isRecording
+  const displayState: VoiceState = isRecording || hfHearing
     ? 'LISTENING'
     : isPlaying
       ? 'SPEAKING'
@@ -603,13 +826,49 @@ export function useVoiceSession({ userId, topicId }: UseVoiceSessionOptions) {
         ? 'IDLE'
         : serverState
 
+  // Pause the VAD while kastu thinks/talks (it would otherwise hear itself through
+  // the speakers). With barge-in allowed, keep listening but demand clearer speech.
+  const agentBusyNow = displayState === 'PROCESSING' || displayState === 'SPEAKING'
+  useEffect(() => {
+    const vad = vadRef.current
+    if (!vad || !hfReady) return
+    if (hfMuted || (agentBusyNow && !prefs.allowInterrupt)) {
+      if (!hearingRef.current) void vad.pause()
+      return
+    }
+    vad.setStrict(agentBusyNow)
+    void vad.start()
+  }, [hfReady, hfMuted, agentBusyNow, prefs.allowInterrupt])
+
+  const handsFreeStatus: HandsFreeStatus = hfLoading
+    ? 'loading'
+    : hfError && !hfReady
+      ? 'error'
+      : !hfReady
+        ? 'off'
+        : hfMuted
+          ? 'muted'
+          : hfHearing
+            ? 'hearing'
+            : agentBusyNow && !prefs.allowInterrupt
+              ? 'waiting'
+              : 'listening'
+
   return {
     displayState,
+    mode: prefs.mode,
+    pauseLength: prefs.pause,
+    allowInterrupt: prefs.allowInterrupt,
+    handsFreeStatus,
+    setMode,
+    setPauseLength,
+    setAllowInterrupt,
+    startHandsFree,
+    toggleHandsFree,
     isRecording,
     connection,
     messages,
     liveTranscript,
-    grammarQueue,
     allCorrections,
     notice,
     summary,
@@ -621,7 +880,6 @@ export function useVoiceSession({ userId, topicId }: UseVoiceSessionOptions) {
     toggleRecording,
     endSession,
     retryConnection,
-    dismissCorrection,
     dismissNotice,
   }
 }
