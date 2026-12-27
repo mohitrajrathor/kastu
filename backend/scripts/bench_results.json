@@ -1,0 +1,327 @@
+{
+  "generatedAt": "2026-12-27T16:21:06Z",
+  "offline": {
+    "storm_keyA_always_429": {
+      "1_key": {
+        "naiveRoundRobinServedPct": 0.0,
+        "keys": 1,
+        "requests": 100,
+        "served": 0,
+        "servedPct": 0.0,
+        "rateLimitedErrors": 100,
+        "http429s": 10,
+        "failoversAbsorbed": 0,
+        "httpCallsPerRequest": 0.1
+      },
+      "2_keys": {
+        "naiveRoundRobinServedPct": 50.0,
+        "keys": 2,
+        "requests": 100,
+        "served": 100,
+        "servedPct": 100.0,
+        "rateLimitedErrors": 0,
+        "http429s": 10,
+        "failoversAbsorbed": 10,
+        "httpCallsPerRequest": 1.1
+      },
+      "params": {
+        "storm": [
+          "A"
+        ],
+        "rpm": 30,
+        "req_per_min": 20,
+        "minutes": 5
+      }
+    },
+    "quota_30rpm_load_50rpm": {
+      "1_key": {
+        "naiveRoundRobinServedPct": 60.0,
+        "keys": 1,
+        "requests": 250,
+        "served": 150,
+        "servedPct": 60.0,
+        "rateLimitedErrors": 100,
+        "http429s": 5,
+        "failoversAbsorbed": 0,
+        "httpCallsPerRequest": 0.62
+      },
+      "2_keys": {
+        "naiveRoundRobinServedPct": 100.0,
+        "keys": 2,
+        "requests": 250,
+        "served": 250,
+        "servedPct": 100.0,
+        "rateLimitedErrors": 0,
+        "http429s": 0,
+        "failoversAbsorbed": 0,
+        "httpCallsPerRequest": 1.0
+      },
+      "params": {
+        "storm": [],
+        "rpm": 30,
+        "req_per_min": 50,
+        "minutes": 5
+      }
+    },
+    "quota_30rpm_load_70rpm": {
+      "1_key": {
+        "naiveRoundRobinServedPct": 42.9,
+        "keys": 1,
+        "requests": 350,
+        "served": 150,
+        "servedPct": 42.9,
+        "rateLimitedErrors": 200,
+        "http429s": 5,
+        "failoversAbsorbed": 0,
+        "httpCallsPerRequest": 0.443
+      },
+      "2_keys": {
+        "naiveRoundRobinServedPct": 85.7,
+        "keys": 2,
+        "requests": 350,
+        "served": 300,
+        "servedPct": 85.7,
+        "rateLimitedErrors": 50,
+        "http429s": 10,
+        "failoversAbsorbed": 5,
+        "httpCallsPerRequest": 0.886
+      },
+      "params": {
+        "storm": [],
+        "rpm": 30,
+        "req_per_min": 70,
+        "minutes": 5
+      }
+    }
+  },
+  "live": {
+    "turnsPerMode": 3,
+    "sampleText": "Yesterday I go to the market and buy many vegetable for my mother.",
+    "sampleTtsMs": 864,
+    "models": {
+      "stt": "whisper-large-v3-turbo",
+      "chat": "qwen/qwen3.8-27b",
+      "grammar": "openai/gpt-oss-120b",
+      "tts": "canopylabs/orpheus-v1-english / hannah"
+    },
+    "modes": {
+      "parallel_grammar+per_sentence_tts": {
+        "summary": {
+          "count": 3,
+          "sttMs": {
+            "p50": 297.0,
+            "p95": 306.0,
+            "n": 3
+          },
+          "llmFirstTokenMs": {
+            "p50": 418.0,
+            "p95": 421.0,
+            "n": 3
+          },
+          "firstAudioMs": {
+            "p50": 1080.0,
+            "p95": 1609.0,
+            "n": 3
+          },
+          "grammarMs": {
+            "p50": 786.0,
+            "p95": 931.0,
+            "n": 3
+          },
+          "totalMs": {
+            "p50": 1080.0,
+            "p95": 1609.0,
+            "n": 3
+          },
+          "keySwitches": {
+            "p50": 1.0,
+            "p95": 1.0,
+            "n": 3
+          }
+        },
+        "clean": 3,
+        "ttsFallbacks": 0,
+        "replyFallbacks": 0,
+        "errors": 0
+      },
+      "sequential_grammar": {
+        "summary": {
+          "count": 3,
+          "sttMs": {
+            "p50": 310.0,
+            "p95": 325.0,
+            "n": 3
+          },
+          "llmFirstTokenMs": {
+            "p50": 1096.0,
+            "p95": 1294.0,
+            "n": 3
+          },
+          "firstAudioMs": {
+            "p50": 1708.0,
+            "p95": 1905.0,
+            "n": 3
+          },
+          "grammarMs": {
+            "p50": 960.0,
+            "p95": 1067.0,
+            "n": 3
+          },
+          "totalMs": {
+            "p50": 1708.0,
+            "p95": 1905.0,
+            "n": 3
+          },
+          "keySwitches": {
+            "p50": 0.0,
+            "p95": 0.0,
+            "n": 3
+          }
+        },
+        "clean": 3,
+        "ttsFallbacks": 0,
+        "replyFallbacks": 0,
+        "errors": 0
+      },
+      "whole_reply_tts": {
+        "summary": {
+          "count": 2,
+          "sttMs": {
+            "p50": 314.0,
+            "p95": 444.0,
+            "n": 2
+          },
+          "llmFirstTokenMs": {
+            "p50": 572.0,
+            "p95": 1035.0,
+            "n": 2
+          },
+          "firstAudioMs": {
+            "p50": 1538.0,
+            "p95": 2115.0,
+            "n": 2
+          },
+          "grammarMs": {
+            "p50": 839.0,
+            "p95": 1159.0,
+            "n": 2
+          },
+          "totalMs": {
+            "p50": 1538.0,
+            "p95": 2115.0,
+            "n": 2
+          },
+          "keySwitches": {
+            "p50": 0.0,
+            "p95": 0.0,
+            "n": 2
+          }
+        },
+        "clean": 2,
+        "ttsFallbacks": 1,
+        "replyFallbacks": 0,
+        "errors": 0
+      }
+    },
+    "keyPool": {
+      "keys": [
+        {
+          "id": "key#1",
+          "requests": 23,
+          "rateLimited": 2,
+          "failovers": 1,
+          "errors": 0,
+          "disabled": false,
+          "coolingModels": {
+            "canopylabs/orpheus-v1-english": 1.9
+          },
+          "quota": {
+            "canopylabs/orpheus-v1-english": {
+              "limitRequests": 100,
+              "remainingRequests": 50,
+              "limitTokens": 1200,
+              "remainingTokens": 1200,
+              "resetAt": "2026-12-28T04:21:53.083131+00:00",
+              "resetTokensAt": "2026-12-27T16:21:53.084131+00:00",
+              "updatedAt": "2026-12-27T16:21:53.083131+00:00"
+            },
+            "qwen/qwen3.8-27b": {
+              "limitRequests": 100,
+              "remainingRequests": 82,
+              "limitTokens": 8000,
+              "remainingTokens": 7803,
+              "resetAt": "2026-12-27T20:40:42.762364+00:00",
+              "resetTokensAt": "2026-12-27T16:21:32.239364+00:00",
+              "updatedAt": "2026-12-27T16:21:30.762364+00:00"
+            },
+            "whisper-large-v3-turbo": {
+              "limitRequests": 100,
+              "remainingRequests": 76,
+              "resetAt": "2026-12-27T22:07:28.767822+00:00",
+              "updatedAt": "2026-12-27T16:21:52.767822+00:00"
+            },
+            "openai/gpt-oss-120b": {
+              "limitRequests": 100,
+              "remainingRequests": 87,
+              "limitTokens": 8000,
+              "remainingTokens": 7690,
+              "resetAt": "2026-12-27T19:29:05.177071+00:00",
+              "resetTokensAt": "2026-12-27T16:21:55.502071+00:00",
+              "updatedAt": "2026-12-27T16:21:53.177071+00:00"
+            }
+          }
+        },
+        {
+          "id": "key#2",
+          "requests": 23,
+          "rateLimited": 2,
+          "failovers": 2,
+          "errors": 0,
+          "disabled": false,
+          "coolingModels": {
+            "canopylabs/orpheus-v1-english": 1.8
+          },
+          "quota": {
+            "whisper-large-v3-turbo": {
+              "limitRequests": 100,
+              "remainingRequests": 65,
+              "resetAt": "2026-12-28T00:45:46.877782+00:00",
+              "updatedAt": "2026-12-27T16:21:46.878782+00:00"
+            },
+            "openai/gpt-oss-120b": {
+              "limitRequests": 100,
+              "remainingRequests": 81,
+              "limitTokens": 8000,
+              "remainingTokens": 7482,
+              "resetAt": "2026-12-27T20:55:06.653024+00:00",
+              "resetTokensAt": "2026-12-27T16:21:34.538024+00:00",
+              "updatedAt": "2026-12-27T16:21:30.653024+00:00"
+            },
+            "canopylabs/orpheus-v1-english": {
+              "limitRequests": 100,
+              "remainingRequests": 82,
+              "limitTokens": 1200,
+              "remainingTokens": 1200,
+              "resetAt": "2026-12-27T20:41:04.991711+00:00",
+              "resetTokensAt": "2026-12-27T16:21:52.992711+00:00",
+              "updatedAt": "2026-12-27T16:21:52.991711+00:00"
+            },
+            "qwen/qwen3.8-27b": {
+              "limitRequests": 100,
+              "remainingRequests": 86,
+              "limitTokens": 8000,
+              "remainingTokens": 7800,
+              "resetAt": "2026-12-27T19:43:28.874846+00:00",
+              "resetTokensAt": "2026-12-27T16:21:54.374846+00:00",
+              "updatedAt": "2026-12-27T16:21:52.874846+00:00"
+            }
+          }
+        }
+      ],
+      "totalRequests": 46,
+      "rateLimitedAbsorbed": 3,
+      "total429s": 4,
+      "rateLimitedErrors": 1
+    }
+  }
+}

@@ -1,100 +1,163 @@
-import { useEffect, useState } from 'react'
-import type { Topic, User } from '../types'
+import { useEffect, useState, type ReactNode } from 'react'
+import { ArrowRight, Briefcase, Coffee, Cpu, Keyboard, MessageCircle, Plane, RefreshCw, type LucideIcon } from 'lucide-react'
+import type { Difficulty, Topic, User } from '../types'
 import { fetchTopics } from '../lib/api'
-import { Compass, Flame, MessageSquare, Sparkles } from 'lucide-react'
+import { displayNameFromEmail, timeOfDayGreeting } from '../lib/messages'
+import { cn } from '../lib/utils'
+import { Mascot } from './Mascot'
 
 interface DashboardProps {
   user: User
   onSelectTopic: (topic: Topic) => void
 }
 
+type TopicsState =
+  | { status: 'loading' }
+  | { status: 'ready'; topics: Topic[] }
+  | { status: 'error' }
+
+const TOPIC_ICONS: Record<string, LucideIcon> = {
+  'daily-life': Coffee,
+  'travel-adventure': Plane,
+  'tech-innovation': Cpu,
+  'workplace-communication': Briefcase,
+}
+
+const DIFFICULTY: Record<Difficulty, { level: number; pill: string }> = {
+  Beginner: { level: 1, pill: 'bg-moss-soft text-moss' },
+  Intermediate: { level: 2, pill: 'bg-gold-soft text-slate' },
+  Advanced: { level: 3, pill: 'bg-ember-soft text-ember-ink' },
+}
+
+function DifficultyBadge({ difficulty }: { difficulty: Difficulty }) {
+  const meta = DIFFICULTY[difficulty] ?? { level: 1, pill: 'bg-sand text-slate' }
+  return (
+    <span className={cn('inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold', meta.pill)}>
+      <span className="flex items-end gap-0.5" aria-hidden="true">
+        {[1, 2, 3].map((n) => (
+          <span
+            key={n}
+            className={cn('w-1 rounded-full bg-current', n <= meta.level ? 'opacity-90' : 'opacity-20')}
+            style={{ height: `${4 + n * 3}px` }}
+          />
+        ))}
+      </span>
+      {difficulty}
+    </span>
+  )
+}
+
+function EmptyState({ title, body, action }: { title: string; body: string; action?: ReactNode }) {
+  return (
+    <div className="card flex flex-col items-center px-6 py-12 text-center">
+      <Mascot pose="thinking" className="mb-4 h-28 w-28" />
+      <h2 className="font-display text-2xl font-semibold text-slate-deep">{title}</h2>
+      <p className="mt-2 max-w-sm text-sm leading-relaxed text-slate-soft">{body}</p>
+      {action && <div className="mt-6">{action}</div>}
+    </div>
+  )
+}
+
 export function Dashboard({ user, onSelectTopic }: DashboardProps) {
-  const [topics, setTopics] = useState<Topic[]>([])
-  const [isLoading, setIsLoading] = useState(true)
+  const [state, setState] = useState<TopicsState>({ status: 'loading' })
+  const [epoch, setEpoch] = useState(0)
 
   useEffect(() => {
+    let cancelled = false
     fetchTopics()
-      .then((data) => setTopics(data))
-      .catch((err) => console.error('Failed to load topics', err))
-      .finally(() => setIsLoading(false))
-  }, [])
-
-  const getDifficultyBadge = (difficulty: string) => {
-    switch (difficulty) {
-      case 'Beginner':
-        return 'bg-[#E6FAF4] text-[#136B5C] border border-[#2DBD8F]/30'
-      case 'Intermediate':
-        return 'bg-[#FEF6E4] text-[#B87D12] border border-[#F5A623]/30'
-      case 'Advanced':
-        return 'bg-[#FDEEE9] text-[#D95F3B] border border-[#D95F3B]/30'
-      default:
-        return 'bg-gray-100 text-gray-700'
+      .then((topics) => {
+        if (!cancelled) setState({ status: 'ready', topics })
+      })
+      .catch(() => {
+        if (!cancelled) setState({ status: 'error' })
+      })
+    return () => {
+      cancelled = true
     }
+  }, [epoch])
+
+  const retry = () => {
+    setState({ status: 'loading' })
+    setEpoch((e) => e + 1)
   }
 
+  const greeting = `${timeOfDayGreeting()}, ${displayNameFromEmail(user.email)}`
+
   return (
-    <div className="max-w-4xl mx-auto py-8 px-4 sm:px-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-bold font-sans tracking-tight text-[#1A1A1A]">
-            Choose a practice topic
-          </h1>
-          <p className="text-sm sm:text-base text-[#5C5C5C] font-body mt-1">
-            Welcome, <span className="font-semibold text-[#1A8C7A]">{user.email}</span>. Pick a subject to converse naturally with kastu.
-          </p>
+    <div className="mx-auto w-full max-w-5xl px-5 py-10 sm:px-8 sm:py-14">
+      <header className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-4">
+          <Mascot pose="wave" className="h-20 w-20 shrink-0 sm:h-24 sm:w-24" />
+          <div>
+            <p className="eyebrow mb-1">{greeting}</p>
+            <h1 className="font-display text-3xl font-semibold text-slate-deep sm:text-4xl">
+              What shall we talk about?
+            </h1>
+            <p className="mt-1 text-sm text-slate-soft">Pick a topic. Speak as much or as little as you like.</p>
+          </div>
         </div>
+        <p className="inline-flex items-center gap-2 self-start rounded-full border border-line bg-white/70 px-3.5 py-2 text-xs font-semibold text-slate sm:self-center">
+          <Keyboard className="h-4 w-4 text-ember-ink" aria-hidden="true" />
+          Hold <kbd className="rounded-md border border-line bg-cream px-1.5 py-0.5 font-sans text-[11px]">Space</kbd> to talk
+        </p>
+      </header>
 
-        <div className="flex items-center gap-2 self-start bg-white border border-[#E0DAD2] px-3.5 py-1.5 rounded-full shadow-xs">
-          <Flame className="w-4 h-4 text-[#E8A020]" />
-          <span className="text-xs font-semibold text-[#1A1A1A]">Daily Practice</span>
-        </div>
-      </div>
-
-      {isLoading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {state.status === 'loading' && (
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2" aria-busy="true" aria-label="Loading topics">
           {[1, 2, 3, 4].map((n) => (
-            <div key={n} className="bg-white rounded-2xl p-6 border border-[#E0DAD2] animate-pulse h-44" />
+            <div key={n} className="card h-52 animate-pulse bg-sand/60" />
           ))}
         </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {topics.map((topic) => (
-            <div
-              key={topic.id}
-              className="bg-white rounded-2xl p-6 border border-[#E0DAD2] hover:border-[#1A8C7A]/50 transition-all flex flex-col justify-between shadow-xs hover:shadow-md group"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${getDifficultyBadge(topic.difficulty)}`}>
-                    {topic.difficulty}
-                  </span>
-                  <MessageSquare className="w-4 h-4 text-[#8C8C8C] group-hover:text-[#1A8C7A] transition-colors" />
-                </div>
-                <h3 className="text-lg font-bold font-sans text-[#1A1A1A] mb-1.5 group-hover:text-[#1A8C7A] transition-colors">
-                  {topic.title}
-                </h3>
-                <p className="text-sm text-[#5C5C5C] font-body line-clamp-2">
-                  {topic.description}
-                </p>
-              </div>
+      )}
 
-              <div className="mt-6 pt-4 border-t border-[#F2EFE9] flex items-center justify-between">
-                <span className="text-xs text-[#8C8C8C] flex items-center gap-1 font-body">
-                  <Compass className="w-3.5 h-3.5" />
-                  Voice Session
-                </span>
+      {state.status === 'error' && (
+        <EmptyState
+          title="The forest is a little quiet"
+          body="We couldn’t load the practice topics just now. Check your connection, then let’s try again."
+          action={
+            <button type="button" onClick={retry} className="btn-secondary px-5 py-2.5 text-sm">
+              <RefreshCw className="h-4 w-4" aria-hidden="true" />
+              Try again
+            </button>
+          }
+        />
+      )}
+
+      {state.status === 'ready' && state.topics.length === 0 && (
+        <EmptyState
+          title="No topics yet"
+          body="New conversation topics are on their way. Check back soon."
+        />
+      )}
+
+      {state.status === 'ready' && state.topics.length > 0 && (
+        <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          {state.topics.map((topic, i) => {
+            const Icon = TOPIC_ICONS[topic.id] ?? MessageCircle
+            return (
+              <li key={topic.id} className="animate-fade-up" style={{ animationDelay: `${i * 70}ms` }}>
                 <button
                   type="button"
                   onClick={() => onSelectTopic(topic)}
-                  className="btn-primary px-4 py-2 rounded-xl text-sm font-sans font-semibold text-white flex items-center gap-1.5"
+                  className="card group flex h-full w-full flex-col p-6 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-ember/50 hover:shadow-lift"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-[#FEF3DC]" />
-                  <span>Start Session</span>
+                  <div className="mb-4 flex items-center justify-between">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-ember-soft text-ember-ink transition-colors group-hover:bg-ember group-hover:text-white">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <DifficultyBadge difficulty={topic.difficulty} />
+                  </div>
+                  <h2 className="font-display text-xl font-semibold text-slate-deep">{topic.title}</h2>
+                  <p className="mt-1.5 flex-1 text-sm leading-relaxed text-slate-soft">{topic.description}</p>
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-ember-ink">
+                    Start conversation
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  </span>
                 </button>
-              </div>
-            </div>
-          ))}
-        </div>
+              </li>
+            )
+          })}
+        </ul>
       )}
     </div>
   )

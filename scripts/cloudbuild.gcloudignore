@@ -1,0 +1,12 @@
+# Upload filter for `gcloud builds submit` (used by scripts/deploy-backend.sh --cloud-build).
+# Mirrors /.dockerignore: only what the Dockerfile needs.
+*
+!Dockerfile
+!.dockerignore
+!backend/
+!backend/pyproject.toml
+!backend/uv.lock
+!backend/app/
+!backend/app/**
+**/__pycache__/
+**/.env
