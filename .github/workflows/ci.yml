@@ -1,0 +1,131 @@
+# CI for kastu: backend (uv: ruff, mypy, pytest), frontend (npm: lint, test, build)
+# and a no-push Docker build of the Cloud Run backend image.
+#
+# Triggers: every PR, pushes to non-main branches, manual runs. Pushes to main
+# are covered by deploy.yml, which calls this workflow via `workflow_call` so the
+# exact same checks gate every production deploy (and main isn't checked twice).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  # When called from deploy.yml, github.workflow is the caller's name, so the
+  # "ci-" prefix keeps the two groups distinct (avoids a self-deadlock).
+  group: ci-${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  # Cancel superseded runs on PRs / feature branches; never cancel a main run.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  backend:
+    name: Backend (ruff, mypy, pytest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      ENVIRONMENT: test
+      STORAGE_BACKEND: memory
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Ruff
+        run: uv run ruff check --output-format=github .
+
+      - name: Mypy
+        run: uv run mypy app
+
+      - name: Pytest
+        run: uv run pytest -q
+
+  frontend:
+    name: Frontend (lint, test, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+      - name: Report bundle size
+        run: |
+          {
+            echo "### Frontend bundle size"
+            echo
+            echo "| File | Raw | Gzip |"
+            echo "| --- | ---: | ---: |"
+            total_raw=0; total_gz=0
+            while IFS= read -r f; do
+              raw=$(stat -c %s "$f")
+              gz=$(gzip -9 -c "$f" | wc -c)
+              total_raw=$((total_raw + raw)); total_gz=$((total_gz + gz))
+              printf "| \`%s\` | %s | %s |\n" "${f#dist/}" "$(numfmt --to=iec --suffix=B "$raw")" "$(numfmt --to=iec --suffix=B "$gz")"
+            done < <(find dist/assets -maxdepth 1 -type f \( -name '*.js' -o -name '*.css' \) | sort)
+            printf '| **Total JS+CSS** | **%s** | **%s** |\n' "$(numfmt --to=iec --suffix=B "$total_raw")" "$(numfmt --to=iec --suffix=B "$total_gz")"
+            echo
+            echo "Whole \`dist/\`: $(du -sh dist | cut -f1)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  docker:
+    name: Docker build (no push)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build backend image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile
+          push: false
+          load: true
+          tags: kastu-backend:ci
+          cache-from: type=gha,scope=backend
+          cache-to: type=gha,mode=max,scope=backend
+
+      - name: Smoke-test container
+        run: |
+          docker run -d --name kastu -p 8080:8080 \
+            -e ENVIRONMENT=test -e STORAGE_BACKEND=memory -e JWT_SECRET=ci-only-not-a-secret-0123456789abcdef \
+            kastu-backend:ci
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8080/api/health; then echo; break; fi
+            [ "$i" = 30 ] && { docker logs kastu; exit 1; }
+            sleep 1
+          done
+          size=$(docker image inspect kastu-backend:ci --format '{{.Size}}')
+          echo "### Backend image: $(numfmt --to=iec --suffix=B "$size")" >> "$GITHUB_STEP_SUMMARY"

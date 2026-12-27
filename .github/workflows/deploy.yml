@@ -1,0 +1,116 @@
+# Production deploy of the kastu BACKEND to Cloud Run (asia-south1).
+#
+#   push to main / manual run
+#     -> ci (the full CI workflow, reused via workflow_call)
+#     -> deploy: WIF auth -> build & push image to Artifact Registry
+#                -> scripts/deploy-backend.sh --image ... (same flags as manual deploys)
+#                -> smoke test /api/health
+#
+# The FRONTEND is not deployed here: Vercel's GitHub integration builds
+# frontend/ (Root Directory = frontend) and promotes main to production at
+# https://kastu.vercel.app automatically; PRs get Vercel preview URLs.
+#
+# Required repository VARIABLES (Settings -> Secrets and variables -> Actions ->
+# Variables; printed / set by scripts/gcp-bootstrap.sh --set-gh-vars):
+#   GCP_PROJECT_ID, GCP_REGION, GCP_WIF_PROVIDER, GCP_DEPLOYER_SA
+# Optional: CORS_ORIGINS (default https://kastu.vercel.app)
+# No JSON keys / repository secrets are needed (Workload Identity Federation).
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    name: CI
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    name: Deploy backend to Cloud Run
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      id-token: write # for Workload Identity Federation
+    environment:
+      name: production
+      url: ${{ steps.deploy.outputs.url }}
+    env:
+      PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+      REGION: ${{ vars.GCP_REGION || 'asia-south1' }}
+      SERVICE: kastu-api
+      CORS_ORIGINS: ${{ vars.CORS_ORIGINS || 'https://kastu.vercel.app' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check configuration
+        run: |
+          missing=0
+          for v in GCP_PROJECT_ID GCP_WIF_PROVIDER GCP_DEPLOYER_SA; do
+            if [ -z "${!v}" ]; then echo "::error::Repository variable $v is not set (run scripts/gcp-bootstrap.sh --set-gh-vars)"; missing=1; fi
+          done
+          exit $missing
+        env:
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+          GCP_WIF_PROVIDER: ${{ vars.GCP_WIF_PROVIDER }}
+          GCP_DEPLOYER_SA: ${{ vars.GCP_DEPLOYER_SA }}
+
+      - name: Authenticate to Google Cloud (WIF)
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOYER_SA }}
+          token_format: access_token
+
+      - uses: google-github-actions/setup-gcloud@v2
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Artifact Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGION }}-docker.pkg.dev
+          username: oauth2accesstoken
+          password: ${{ steps.auth.outputs.access_token }}
+
+      - name: Build and push image
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile
+          platforms: linux/amd64
+          push: true
+          provenance: false
+          tags: |
+            ${{ env.REGION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/kastu/backend:${{ github.sha }}
+            ${{ env.REGION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/kastu/backend:latest
+          cache-from: type=gha,scope=backend
+          cache-to: type=gha,mode=max,scope=backend
+
+      - name: Deploy to Cloud Run (+ smoke test /api/health)
+        id: deploy
+        run: |
+          url="$(scripts/deploy-backend.sh --image "${REGION}-docker.pkg.dev/${PROJECT_ID}/kastu/backend:${GITHUB_SHA}")"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Backend deployed"
+            echo
+            echo "- Service: \`${SERVICE}\` (${REGION})"
+            echo "- URL: $url"
+            echo "- Image: \`${REGION}-docker.pkg.dev/${PROJECT_ID}/kastu/backend:${GITHUB_SHA}\`"
+            echo "- Health: \`$(curl -fsS "$url/api/health")\`"
+            echo
+            echo "Frontend: deployed by Vercel's GitHub integration -> https://kastu.vercel.app"
+          } >> "$GITHUB_STEP_SUMMARY"

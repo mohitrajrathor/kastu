@@ -8,7 +8,11 @@ __pycache__/
 *$py.class
 .pytest_cache/
 .mypy_cache/
+.ruff_cache/
 
 # Node
 node_modules/
 .DS_Store
+
+# Vercel CLI project link (scripts/deploy-frontend.sh)
+.vercel/
