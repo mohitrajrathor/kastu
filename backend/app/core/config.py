@@ -65,6 +65,16 @@ class Settings(BaseSettings):
     dev_user_password: str = "Password123!"
     auto_seed_dev_user: bool = True
 
+    # Admin account (seeded on startup only when ADMIN_PASSWORD is set; never the demo account)
+    admin_email: str = "admin@kastu.ai"
+    admin_password: str = ""
+
+    # Usage tracking / admin dashboard
+    usage_flush_interval_s: float = 60.0  # one Firestore write per interval per instance (if changed)
+    pricing_json: str = ""  # JSON deep-merged over app/core/pricing.py DEFAULT_PRICING
+    admin_days_cache_s: float = 60.0  # cache of persisted usage_daily docs for the overview
+    admin_user_count_cache_s: float = 300.0  # cache of the users count() aggregation
+
     model_config = SettingsConfigDict(
         env_file=(".env", "../.env"),
         env_file_encoding="utf-8",

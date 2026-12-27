@@ -1,21 +1,25 @@
 from __future__ import annotations
 
+import asyncio
+import contextlib
 import logging
 import os
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from typing import Any
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.admin import router as admin_router
 from app.api.auth import router as auth_router
 from app.api.topics import router as topics_router
 from app.api.ws import router as ws_router
 from app.core.config import get_settings
 from app.core.tasks import drain
+from app.services.admin_report import AdminReporter
 from app.services.container import Services, build_services
-from app.services.storage import seed_dev_user
+from app.services.storage import seed_admin_user, seed_dev_user
 
 logger = logging.getLogger(__name__)
 
@@ -35,9 +39,23 @@ def create_app(services: Services | None = None) -> FastAPI:
                 await seed_dev_user(svc.repo, settings.dev_user_email, settings.dev_user_password)
             except Exception as e:
                 logger.warning("Demo user seed skipped: %s", e)
+        if settings.admin_password:
+            try:
+                await seed_admin_user(
+                    svc.repo, settings.admin_email, settings.admin_password, settings.dev_user_email
+                )
+            except Exception as e:
+                logger.warning("Admin user seed skipped: %s", e)
+        flusher = asyncio.create_task(
+            svc.usage.run_flusher(svc.repo, settings.usage_flush_interval_s), name="usage-flusher"
+        )
         logger.info("Kastu backend up: ai=%s storage=%s", svc.mode, svc.repo.name)
         yield
+        flusher.cancel()
+        with contextlib.suppress(asyncio.CancelledError):
+            await flusher
         await drain()
+        await svc.usage.flush_safely(svc.repo)  # don't lose the last <60s of counters
         await svc.aclose()
 
     app = FastAPI(
@@ -53,7 +71,19 @@ def create_app(services: Services | None = None) -> FastAPI:
         allow_methods=["GET", "POST", "OPTIONS"],
         allow_headers=["Authorization", "Content-Type"],
     )
+    app.state.admin_reporter = AdminReporter()
+
+    @app.middleware("http")
+    async def count_requests(
+        request: Request, call_next: Callable[[Request], Awaitable[Response]]
+    ) -> Response:
+        svc: Services | None = getattr(request.app.state, "services", None)
+        if svc is not None and request.method != "OPTIONS":
+            svc.usage.http_request()
+        return await call_next(request)
+
     app.include_router(auth_router)
+    app.include_router(admin_router)
     app.include_router(topics_router)
     app.include_router(ws_router)
 

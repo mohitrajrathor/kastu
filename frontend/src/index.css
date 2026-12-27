@@ -26,6 +26,9 @@
   --color-slate-deep: #232b37;
   --color-slate-soft: #5a6577; /* muted text, 5.4:1 on cream */
   --color-dusk: #6b7fa3;
+  /* dusk stepped to chart strength (OKLCH C >= 0.10); validated as series 2
+     beside ember: CVD dE 20.7, normal dE 27.2, >= 3:1 on card surface */
+  --color-dusk-deep: #4f6fb0;
 
   /* forest */
   --color-moss: #2f5d50;

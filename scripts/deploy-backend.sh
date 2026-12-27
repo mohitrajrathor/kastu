@@ -28,7 +28,7 @@
 #   MIN_INSTANCES [0]  MAX_INSTANCES [3]
 #
 # Secrets (must already exist in Secret Manager -- created by gcp-bootstrap.sh):
-#   GROQ_API_KEYS, JWT_SECRET, DEV_USER_PASSWORD
+#   GROQ_API_KEYS, JWT_SECRET, DEV_USER_PASSWORD, ADMIN_PASSWORD
 #
 # Prints the service URL on success (last line of stdout is the bare URL).
 # =============================================================================
@@ -103,8 +103,8 @@ log "Deploying ${SERVICE} in ${REGION} (project ${PROJECT_ID})"
 log "  image: ${IMAGE}"
 
 # '^##^' switches gcloud's list delimiter so CORS_ORIGINS may contain commas.
-ENV_VARS="^##^ENVIRONMENT=production##STORAGE_BACKEND=firestore##GOOGLE_CLOUD_PROJECT=${PROJECT_ID}##CORS_ORIGINS=${CORS_ORIGINS}##AUTO_SEED_DEV_USER=${AUTO_SEED_DEV_USER}"
-SECRETS="GROQ_API_KEYS=GROQ_API_KEYS:latest,JWT_SECRET=JWT_SECRET:latest,DEV_USER_PASSWORD=DEV_USER_PASSWORD:latest"
+ENV_VARS="^##^ENVIRONMENT=production##STORAGE_BACKEND=firestore##GOOGLE_CLOUD_PROJECT=${PROJECT_ID}##CORS_ORIGINS=${CORS_ORIGINS}##AUTO_SEED_DEV_USER=${AUTO_SEED_DEV_USER}##ADMIN_EMAIL=${ADMIN_EMAIL:-admin@kastu.ai}"
+SECRETS="GROQ_API_KEYS=GROQ_API_KEYS:latest,JWT_SECRET=JWT_SECRET:latest,DEV_USER_PASSWORD=DEV_USER_PASSWORD:latest,ADMIN_PASSWORD=ADMIN_PASSWORD:latest"
 
 gcloud run deploy "$SERVICE" \
   --project="$PROJECT_ID" \

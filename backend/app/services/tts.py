@@ -26,6 +26,7 @@ class GroqTTS:
             "audio/speech",
             self.model,
             {"input": text, "voice": self.voice, "response_format": "wav"},
+            kind="tts",
         )
         if not is_wav(audio):
             raise GroqAPIError(502, "TTS response was not a WAV file")

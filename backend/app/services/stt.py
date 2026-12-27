@@ -28,10 +28,11 @@ class GroqWhisperSTT:
             data={
                 "language": self.language,
                 "prompt": self.prompt,
-                "response_format": "json",
+                "response_format": "verbose_json",  # includes `duration` for usage/cost
                 "temperature": "0",
             },
             files={"file": (filename, audio, mime)},
+            kind="stt",
         )
         return str(data.get("text", "")).strip()
 
