@@ -1,5 +1,5 @@
-import { useEffect } from 'react'
 import { Mic, Square } from 'lucide-react'
+import { cn } from '../lib/utils'
 
 interface MicButtonProps {
   isRecording: boolean
@@ -8,44 +8,38 @@ interface MicButtonProps {
 }
 
 export function MicButton({ isRecording, disabled = false, onClick }: MicButtonProps) {
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      // Toggle recording with spacebar if not focused on an input/textarea
-      if (e.code === 'Space' && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)) {
-        e.preventDefault()
-        if (!disabled) {
-          onClick()
-        }
-      }
-    }
-
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [disabled, onClick])
-
   return (
     <div className="relative inline-flex items-center justify-center">
       {isRecording && (
-        <span
-          className="absolute -inset-3 rounded-full animate-ping opacity-30 bg-[#1A8C7A]"
-          aria-hidden="true"
-        />
+        <>
+          <span aria-hidden="true" className="motion-decor absolute inset-0 rounded-full bg-ember/40 animate-ripple" />
+          <span
+            aria-hidden="true"
+            className="motion-decor absolute inset-0 rounded-full bg-ember/30 animate-ripple"
+            style={{ animationDelay: '0.6s' }}
+          />
+        </>
       )}
       <button
         type="button"
+        data-ptt=""
         disabled={disabled}
         onClick={onClick}
+        aria-pressed={isRecording}
         aria-label={isRecording ? 'Stop speaking' : 'Start speaking'}
-        className={`relative z-10 w-20 h-20 rounded-full flex items-center justify-center transition-all ${
+        className={cn(
+          'relative z-10 flex h-20 w-20 items-center justify-center rounded-full text-white transition-all duration-200',
+          'focus-visible:outline-offset-4',
           isRecording
-            ? 'bg-[#D95F3B] hover:bg-[#C24E2C] text-white shadow-[0_4px_0_0_#9E381B] active:translate-y-1 active:shadow-none'
-            : 'bg-[#1A8C7A] hover:bg-[#1E9E8A] text-white shadow-[0_4px_0_0_#136B5C] active:translate-y-1 active:shadow-none'
-        } ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
+            ? 'bg-slate-deep shadow-[0_0_0_6px_rgb(217_105_43/0.25)] hover:bg-slate'
+            : 'bg-ember-deep shadow-glow hover:-translate-y-0.5 hover:bg-ember-deeper active:translate-y-0',
+          disabled && 'cursor-not-allowed opacity-50 shadow-none hover:translate-y-0',
+        )}
       >
         {isRecording ? (
-          <Square className="w-8 h-8" strokeWidth={2.5} />
+          <Square className="h-7 w-7 fill-current" strokeWidth={2.2} aria-hidden="true" />
         ) : (
-          <Mic className="w-8 h-8" strokeWidth={2.5} />
+          <Mic className="h-8 w-8" strokeWidth={2.2} aria-hidden="true" />
         )}
       </button>
     </div>

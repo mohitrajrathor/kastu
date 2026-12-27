@@ -1,154 +1,164 @@
-import { useState } from 'react'
-import { registerUser, loginUser, setToken } from '../lib/api'
+import { useId, useState, type FormEvent } from 'react'
+import * as Dialog from '@radix-ui/react-dialog'
+import { AlertCircle, Loader2, Lock, Mail, X } from 'lucide-react'
+import { loginUser, registerUser, setToken } from '../lib/api'
+import { DEMO_EMAIL, DEMO_PASSWORD } from '../lib/config'
 import type { User } from '../types'
-import { AlertCircle, Lock, Mail, Sparkles, X } from 'lucide-react'
+import { Mascot } from './Mascot'
+
+export type AuthMode = 'login' | 'register'
 
 interface AuthModalProps {
-  isOpen: boolean
+  initialMode?: AuthMode
   onClose: () => void
   onSuccess: (user: User) => void
 }
 
-export function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps) {
-  const [isLogin, setIsLogin] = useState(true)
-  const [email, setEmail] = useState('dev@kastu.ai')
-  const [password, setPassword] = useState('Password123!')
+export function AuthModal({ initialMode = 'login', onClose, onSuccess }: AuthModalProps) {
+  const [mode, setMode] = useState<AuthMode>(initialMode)
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(false)
+  const emailId = useId()
+  const passwordId = useId()
+  const errorId = useId()
+  const isLogin = mode === 'login'
 
-  if (!isOpen) return null
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setError(null)
     setIsLoading(true)
-
     try {
-      const resp = isLogin
-        ? await loginUser(email, password)
-        : await registerUser(email, password)
-
+      const resp = isLogin ? await loginUser(email, password) : await registerUser(email, password)
       setToken(resp.token)
       onSuccess({ userId: resp.userId, email })
       onClose()
-    } catch (err: any) {
-      setError(err.message || 'Authentication error')
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Authentication error')
     } finally {
       setIsLoading(false)
     }
   }
 
+  const inputClass =
+    'w-full rounded-2xl border border-line bg-white py-3 pl-11 pr-4 text-sm text-slate-deep placeholder:text-slate-soft/70 transition-colors focus:border-ember focus:outline-none focus-visible:outline-2 focus-visible:outline-ember/40'
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
-      <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-[#E0DAD2] relative">
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 text-[#8C8C8C] hover:text-[#1A1A1A] transition-colors p-1"
-          aria-label="Close"
-        >
-          <X className="w-5 h-5" />
-        </button>
-
-        <div className="text-center mb-5">
-          <span className="kastu-wordmark text-3xl font-display">kastu</span>
-          <h2 className="text-xl font-bold font-sans mt-2">
-            {isLogin ? 'Welcome back' : 'Start your journey'}
-          </h2>
-          <p className="text-sm text-[#5C5C5C] font-body mt-1">
-            {isLogin ? 'Sign in to continue your voice practice' : 'Create an account to track your progress'}
-          </p>
-        </div>
-
-        {/* Developer Testing Preset */}
-        <div className="mb-4 p-2.5 bg-[#E6F5F2] border border-[#1A8C7A]/25 rounded-xl flex items-center justify-between text-xs font-body">
-          <div className="text-[#1A8C7A]">
-            <span className="font-semibold">Dev Preset:</span> dev@kastu.ai
-          </div>
-          <button
-            type="button"
-            onClick={() => {
-              setEmail('dev@kastu.ai')
-              setPassword('Password123!')
-            }}
-            className="text-[#1A8C7A] font-bold hover:underline cursor-pointer"
+    <Dialog.Root open onOpenChange={(open) => !open && onClose()}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-slate-deep/45 backdrop-blur-sm animate-fade-in" />
+        <Dialog.Content className="fixed left-1/2 top-1/2 z-50 max-h-[92dvh] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[2rem] border border-line bg-cream p-6 shadow-lift animate-fade-up focus:outline-none sm:p-8">
+          <Dialog.Close
+            className="absolute right-4 top-4 rounded-full p-2 text-slate-soft transition-colors hover:bg-sand hover:text-slate-deep"
+            aria-label="Close"
           >
-            Auto-fill
-          </button>
-        </div>
+            <X className="h-5 w-5" aria-hidden="true" />
+          </Dialog.Close>
 
-        {error && (
-          <div className="mb-4 p-3 bg-[#FDEEE9] border border-[#D95F3B]/30 rounded-xl flex items-center gap-2 text-sm text-[#D95F3B]">
-            <AlertCircle className="w-4 h-4 shrink-0" />
-            <span>{error}</span>
+          <div className="mb-6 text-center">
+            <Mascot pose="wave" className="mx-auto mb-1 h-20 w-20" />
+            <Dialog.Title className="font-display text-2xl font-semibold text-slate-deep">
+              {isLogin ? 'Welcome back' : 'Start your journey'}
+            </Dialog.Title>
+            <Dialog.Description className="mt-1 text-sm text-slate-soft">
+              {isLogin ? 'Sign in to continue your voice practice.' : 'Create a free account to start speaking.'}
+            </Dialog.Description>
           </div>
-        )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-xs font-semibold text-[#5C5C5C] uppercase tracking-wider mb-1.5">
-              Email Address
-            </label>
-            <div className="relative">
-              <Mail className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8C8C8C]" />
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="name@example.com"
-                className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-[#E0DAD2] focus:outline-none focus:border-[#1A8C7A] text-sm font-body bg-[#FAF8F5]"
-              />
+          {error && (
+            <div
+              id={errorId}
+              role="alert"
+              className="mb-4 flex items-start gap-2 rounded-2xl border border-error/25 bg-error-soft p-3 text-sm text-error"
+            >
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{error}</span>
             </div>
-          </div>
+          )}
 
-          <div>
-            <label className="block text-xs font-semibold text-[#5C5C5C] uppercase tracking-wider mb-1.5">
-              Password
-            </label>
-            <div className="relative">
-              <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8C8C8C]" />
-              <input
-                type="password"
-                required
-                minLength={8}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-[#E0DAD2] focus:outline-none focus:border-[#1A8C7A] text-sm font-body bg-[#FAF8F5]"
-              />
+          <form onSubmit={handleSubmit} className="space-y-4" aria-describedby={error ? errorId : undefined}>
+            <div>
+              <label htmlFor={emailId} className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate">
+                Email
+              </label>
+              <div className="relative">
+                <Mail className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-soft" aria-hidden="true" />
+                <input
+                  id={emailId}
+                  type="email"
+                  required
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="name@example.com"
+                  className={inputClass}
+                />
+              </div>
             </div>
-          </div>
 
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="w-full btn-primary py-3 rounded-xl font-sans font-semibold text-white flex items-center justify-center gap-2 mt-2"
-          >
-            {isLoading ? (
-              <span>Loading...</span>
-            ) : (
-              <>
-                <Sparkles className="w-4 h-4 text-[#FEF3DC]" />
+            <div>
+              <label htmlFor={passwordId} className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate">
+                Password
+              </label>
+              <div className="relative">
+                <Lock className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-soft" aria-hidden="true" />
+                <input
+                  id={passwordId}
+                  type="password"
+                  required
+                  minLength={8}
+                  autoComplete={isLogin ? 'current-password' : 'new-password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="At least 8 characters"
+                  className={inputClass}
+                />
+              </div>
+            </div>
+
+            <button type="submit" disabled={isLoading} className="btn-primary mt-2 w-full py-3.5 text-base">
+              {isLoading ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                  <span>{isLogin ? 'Signing in…' : 'Creating account…'}</span>
+                </>
+              ) : (
                 <span>{isLogin ? 'Sign In' : 'Create Account'}</span>
-              </>
-            )}
-          </button>
-        </form>
+              )}
+            </button>
+          </form>
 
-        <div className="mt-5 text-center text-sm text-[#5C5C5C]">
-          {isLogin ? "Don't have an account? " : "Already have an account? "}
-          <button
-            type="button"
-            onClick={() => {
-              setIsLogin(!isLogin)
-              setError(null)
-            }}
-            className="font-semibold text-[#1A8C7A] hover:underline"
-          >
-            {isLogin ? 'Register now' : 'Sign in'}
-          </button>
-        </div>
-      </div>
-    </div>
+          {isLogin && (
+            <button
+              type="button"
+              onClick={() => {
+                setEmail(DEMO_EMAIL)
+                setPassword(DEMO_PASSWORD)
+              }}
+              className="mt-3 w-full rounded-full py-2 text-xs font-semibold text-slate-soft transition-colors hover:text-ember-ink"
+            >
+              Fill in the demo account
+            </button>
+          )}
+
+          <p className="mt-4 text-center text-sm text-slate-soft">
+            {isLogin ? 'New to kastu? ' : 'Already have an account? '}
+            <button
+              type="button"
+              onClick={() => {
+                setMode(isLogin ? 'register' : 'login')
+                setError(null)
+              }}
+              className="font-bold text-ember-ink underline-offset-4 hover:underline"
+            >
+              {isLogin ? 'Create an account' : 'Sign in'}
+            </button>
+          </p>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   )
 }
+
+export default AuthModal
