@@ -1,0 +1,100 @@
+{
+  "generatedAt": "2026-12-27T15:31:23Z",
+  "offline": {
+    "storm_keyA_always_429": {
+      "1_key": {
+        "naiveRoundRobinServedPct": 0.0,
+        "keys": 1,
+        "requests": 100,
+        "served": 0,
+        "servedPct": 0.0,
+        "rateLimitedErrors": 100,
+        "http429s": 10,
+        "failoversAbsorbed": 0,
+        "httpCallsPerRequest": 0.1
+      },
+      "2_keys": {
+        "naiveRoundRobinServedPct": 50.0,
+        "keys": 2,
+        "requests": 100,
+        "served": 100,
+        "servedPct": 100.0,
+        "rateLimitedErrors": 0,
+        "http429s": 10,
+        "failoversAbsorbed": 10,
+        "httpCallsPerRequest": 1.1
+      },
+      "params": {
+        "storm": [
+          "A"
+        ],
+        "rpm": 30,
+        "req_per_min": 20,
+        "minutes": 5
+      }
+    },
+    "quota_30rpm_load_50rpm": {
+      "1_key": {
+        "naiveRoundRobinServedPct": 60.0,
+        "keys": 1,
+        "requests": 250,
+        "served": 150,
+        "servedPct": 60.0,
+        "rateLimitedErrors": 100,
+        "http429s": 5,
+        "failoversAbsorbed": 0,
+        "httpCallsPerRequest": 0.62
+      },
+      "2_keys": {
+        "naiveRoundRobinServedPct": 100.0,
+        "keys": 2,
+        "requests": 250,
+        "served": 250,
+        "servedPct": 100.0,
+        "rateLimitedErrors": 0,
+        "http429s": 0,
+        "failoversAbsorbed": 0,
+        "httpCallsPerRequest": 1.0
+      },
+      "params": {
+        "storm": [],
+        "rpm": 30,
+        "req_per_min": 50,
+        "minutes": 5
+      }
+    },
+    "quota_30rpm_load_70rpm": {
+      "1_key": {
+        "naiveRoundRobinServedPct": 42.9,
+        "keys": 1,
+        "requests": 350,
+        "served": 150,
+        "servedPct": 42.9,
+        "rateLimitedErrors": 200,
+        "http429s": 5,
+        "failoversAbsorbed": 0,
+        "httpCallsPerRequest": 0.443
+      },
+      "2_keys": {
+        "naiveRoundRobinServedPct": 85.7,
+        "keys": 2,
+        "requests": 350,
+        "served": 300,
+        "servedPct": 85.7,
+        "rateLimitedErrors": 50,
+        "http429s": 10,
+        "failoversAbsorbed": 5,
+        "httpCallsPerRequest": 0.886
+      },
+      "params": {
+        "storm": [],
+        "rpm": 30,
+        "req_per_min": 70,
+        "minutes": 5
+      }
+    }
+  },
+  "live": {
+    "skipped": "GROQ_API_KEYS not set"
+  }
+}

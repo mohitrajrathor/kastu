@@ -1,0 +1,79 @@
+"""Service wiring: real Groq services when keys are configured, mocks otherwise."""
+
+from __future__ import annotations
+
+import logging
+from dataclasses import dataclass, field
+
+from app.core.config import Settings
+from app.services.groq_pool import GroqClient, KeyPool
+from app.services.llm import (
+    GrammarChecker,
+    GroqGrammarChecker,
+    GroqReplyLLM,
+    MockGrammarChecker,
+    MockReplyLLM,
+    ReplyLLM,
+)
+from app.services.metrics import TurnMetricsStore
+from app.services.storage import Repository, build_repository
+from app.services.stt import GroqWhisperSTT, MockSTT, STTService
+from app.services.tts import GroqTTS, MockTTS, TTSService
+
+logger = logging.getLogger(__name__)
+
+
+@dataclass
+class Services:
+    settings: Settings
+    repo: Repository
+    stt: STTService
+    llm: ReplyLLM
+    grammar: GrammarChecker
+    tts: TTSService
+    pool: KeyPool | None = None
+    groq: GroqClient | None = None
+    metrics: TurnMetricsStore = field(default_factory=TurnMetricsStore)
+
+    @property
+    def mode(self) -> str:
+        return "mock" if self.groq is None else "groq"
+
+    async def aclose(self) -> None:
+        if self.groq is not None:
+            await self.groq.aclose()
+        await self.repo.close()
+
+
+def build_groq_services(
+    settings: Settings, client: GroqClient
+) -> tuple[STTService, ReplyLLM, GrammarChecker, TTSService]:
+    return (
+        GroqWhisperSTT(client, settings.groq_stt_model, settings.groq_stt_prompt),
+        GroqReplyLLM(client, settings.groq_chat_model),
+        GroqGrammarChecker(client, settings.groq_grammar_model),
+        GroqTTS(client, settings.groq_tts_model, settings.groq_tts_voice),
+    )
+
+
+def build_services(settings: Settings, repo: Repository | None = None) -> Services:
+    repo = repo or build_repository(settings)
+    if settings.use_mocks:
+        logger.info("Groq disabled (no keys or ENVIRONMENT=test): using mock AI services")
+        return Services(
+            settings=settings,
+            repo=repo,
+            stt=MockSTT(),
+            llm=MockReplyLLM(),
+            grammar=MockGrammarChecker(),
+            tts=MockTTS(),
+        )
+    pool = KeyPool(settings.groq_key_list, default_cooldown=settings.groq_default_cooldown_s)
+    client = GroqClient(
+        pool, settings.groq_base_url, timeout=settings.groq_timeout_s, http2=settings.groq_http2
+    )
+    stt, llm, grammar, tts = build_groq_services(settings, client)
+    logger.info("Groq enabled with %d key(s)", len(pool))
+    return Services(
+        settings=settings, repo=repo, stt=stt, llm=llm, grammar=grammar, tts=tts, pool=pool, groq=client
+    )
