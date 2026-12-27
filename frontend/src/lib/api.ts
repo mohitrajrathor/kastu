@@ -1,57 +1,77 @@
-import type { User, Topic } from '../types'
+import type { AuthResponse, Topic, User } from '../types'
+import { API_URL } from './config'
 
-const BASE_URL = import.meta.env.VITE_API_URL || ''
+const TOKEN_KEY = 'kastu_token'
 
 export function getToken(): string | null {
-  return localStorage.getItem('kastu_token')
+  try {
+    return localStorage.getItem(TOKEN_KEY)
+  } catch {
+    return null
+  }
 }
 
 export function setToken(token: string) {
-  localStorage.setItem('kastu_token', token)
+  localStorage.setItem(TOKEN_KEY, token)
 }
 
 export function clearToken() {
-  localStorage.removeItem('kastu_token')
+  localStorage.removeItem(TOKEN_KEY)
 }
 
-export async function registerUser(email: string, password: string): Promise<{ userId: string; token: string }> {
-  const res = await fetch(`${BASE_URL}/api/auth/register`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, password })
-  })
-  if (!res.ok) {
-    const errorData = await res.json().catch(() => ({}))
-    throw new Error(errorData.detail || 'Registration failed')
+async function readError(res: Response, fallback: string): Promise<Error> {
+  const data: unknown = await res.json().catch(() => null)
+  if (data && typeof data === 'object' && 'detail' in data) {
+    const detail = (data as { detail: unknown }).detail
+    if (typeof detail === 'string') return new Error(detail)
   }
-  return res.json()
+  return new Error(fallback)
 }
 
-export async function loginUser(email: string, password: string): Promise<{ userId: string; token: string }> {
-  const res = await fetch(`${BASE_URL}/api/auth/login`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, password })
-  })
-  if (!res.ok) {
-    const errorData = await res.json().catch(() => ({}))
-    throw new Error(errorData.detail || 'Invalid credentials')
+async function postAuth(path: string, email: string, password: string, fallback: string): Promise<AuthResponse> {
+  let res: Response
+  try {
+    res = await fetch(`${API_URL}${path}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password }),
+    })
+  } catch {
+    throw new Error("We couldn't reach kastu. Check your connection and try again.")
   }
-  return res.json()
+  if (!res.ok) throw await readError(res, fallback)
+  return (await res.json()) as AuthResponse
+}
+
+export function registerUser(email: string, password: string): Promise<AuthResponse> {
+  return postAuth('/api/auth/register', email, password, 'Registration failed')
+}
+
+export function loginUser(email: string, password: string): Promise<AuthResponse> {
+  return postAuth('/api/auth/login', email, password, 'Invalid email or password')
 }
 
 export async function fetchCurrentUser(): Promise<User> {
   const token = getToken()
   if (!token) throw new Error('No token found')
-  const res = await fetch(`${BASE_URL}/api/auth/me`, {
-    headers: { Authorization: `Bearer ${token}` }
+  const res = await fetch(`${API_URL}/api/auth/me`, {
+    headers: { Authorization: `Bearer ${token}` },
   })
   if (!res.ok) throw new Error('Unauthorized')
-  return res.json()
+  return (await res.json()) as User
+}
+
+export async function logoutUser(): Promise<void> {
+  const token = getToken()
+  if (!token) return
+  await fetch(`${API_URL}/api/auth/logout`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` },
+  }).catch(() => undefined)
 }
 
 export async function fetchTopics(): Promise<Topic[]> {
-  const res = await fetch(`${BASE_URL}/api/topics`)
+  const res = await fetch(`${API_URL}/api/topics`)
   if (!res.ok) throw new Error('Failed to load topics')
-  return res.json()
+  return (await res.json()) as Topic[]
 }

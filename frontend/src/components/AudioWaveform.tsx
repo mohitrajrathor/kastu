@@ -1,131 +1,113 @@
 import { useEffect, useRef } from 'react'
+import { cn } from '../lib/utils'
+
+export type WaveMode = 'idle' | 'listening' | 'thinking' | 'speaking'
 
 interface AudioWaveformProps {
-  isRecording: boolean
-  isAgentSpeaking?: boolean
-  stream: MediaStream | null
-  barCount?: number
+  mode: WaveMode
+  /** mic analyser while listening, agent-output analyser while speaking */
+  analyser: AnalyserNode | null
+  className?: string
 }
 
-export function AudioWaveform({
-  isRecording,
-  isAgentSpeaking = false,
-  stream,
-  barCount = 24
-}: AudioWaveformProps) {
+const COLORS: Record<WaveMode, [string, string]> = {
+  idle: ['#CDBFA9', '#E4D8C6'],
+  listening: ['#3D4A5C', '#6B7FA3'],
+  thinking: ['#6B7FA3', '#A9B5CC'],
+  speaking: ['#D9692B', '#E9B44C'],
+}
+
+/**
+ * A "birdsong" visualiser: three soft, overlapping sine phrases whose
+ * amplitude follows the live audio level.
+ */
+export function AudioWaveform({ mode, analyser, className }: AudioWaveformProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
-  const animationFrameId = useRef<number | null>(null)
 
   useEffect(() => {
     const canvas = canvasRef.current
-    if (!canvas) return
-    const ctx = canvas.getContext('2d')
-    if (!ctx) return
+    const ctx = canvas?.getContext('2d')
+    if (!canvas || !ctx) return
 
-    // 1. Microphone recording active: Visualize live audio stream
-    if (isRecording && stream) {
-      let audioContext: AudioContext | null = null
-      try {
-        const AudioCtx = window.AudioContext || (window as any).webkitAudioContext
-        audioContext = new AudioCtx()
-        const analyser = audioContext.createAnalyser()
-        analyser.fftSize = 64
-        const source = audioContext.createMediaStreamSource(stream)
-        source.connect(analyser)
+    const reduceMotion =
+      typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const data = analyser ? new Uint8Array(analyser.frequencyBinCount) : null
+    const [c1, c2] = COLORS[mode]
+    let raf = 0
+    let t = 0
+    let level = mode === 'idle' ? 0.05 : 0.15
 
-        const bufferLength = analyser.frequencyBinCount
-        const dataArray = new Uint8Array(bufferLength)
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect()
+      const dpr = Math.min(2, window.devicePixelRatio || 1)
+      canvas.width = Math.max(1, Math.round(rect.width * dpr))
+      canvas.height = Math.max(1, Math.round(rect.height * dpr))
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    }
+    resize()
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null
+    ro?.observe(canvas)
 
-        const render = () => {
-          if (!canvas || !ctx) return
-          analyser.getByteFrequencyData(dataArray)
-          ctx.clearRect(0, 0, canvas.width, canvas.height)
+    const draw = () => {
+      const w = canvas.clientWidth || 320
+      const h = canvas.clientHeight || 72
 
-          const barWidth = canvas.width / barCount
-          for (let i = 0; i < barCount; i++) {
-            const index = Math.floor((i / barCount) * bufferLength)
-            const value = dataArray[index] || 10
-            const barHeight = Math.max(4, (value / 255) * (canvas.height - 8))
-            const x = i * barWidth + 2
-            const y = (canvas.height - barHeight) / 2
+      let target = 0.05
+      if (analyser && data && (mode === 'listening' || mode === 'speaking')) {
+        analyser.getByteFrequencyData(data)
+        const n = Math.max(1, Math.floor(data.length * 0.6))
+        let sum = 0
+        for (let i = 0; i < n; i++) sum += data[i]
+        target = Math.min(1, (sum / n / 255) * 2.4)
+      }
+      // speech-synthesis fallback isn't routed through Web Audio: keep the song moving
+      if (mode === 'speaking' && target < 0.04) target = 0.38 + 0.22 * Math.sin(t * 2.3)
+      if (mode === 'listening' && target < 0.06) target = 0.06
+      if (mode === 'thinking') target = 0.14 + 0.06 * Math.sin(t * 3)
+      level += (target - level) * 0.16
 
-            const gradient = ctx.createLinearGradient(0, y, 0, y + barHeight)
-            gradient.addColorStop(0, '#1A8C7A')
-            gradient.addColorStop(1, '#2DBD8F')
+      ctx.clearRect(0, 0, w, h)
+      const gradient = ctx.createLinearGradient(0, 0, w, 0)
+      gradient.addColorStop(0, c2)
+      gradient.addColorStop(0.5, c1)
+      gradient.addColorStop(1, c2)
 
-            ctx.fillStyle = gradient
-            ctx.beginPath()
-            ctx.roundRect(x, y, barWidth - 4, barHeight, 4)
-            ctx.fill()
-          }
-          animationFrameId.current = requestAnimationFrame(render)
+      for (let layer = 0; layer < 3; layer++) {
+        ctx.beginPath()
+        const freq = 1.6 + layer * 0.85
+        const speed = 1.4 + layer * 0.55
+        const amp = level * (h / 2 - 4) * (1 - layer * 0.28)
+        for (let x = 0; x <= w; x += 2) {
+          const nx = x / w
+          const envelope = Math.pow(Math.sin(Math.PI * nx), 1.6)
+          const y = h / 2 + Math.sin(nx * freq * Math.PI * 2 + t * speed + layer * 1.3) * envelope * amp
+          if (x === 0) ctx.moveTo(x, y)
+          else ctx.lineTo(x, y)
         }
-        render()
-      } catch (e) {
-        console.error('AudioContext error', e)
+        ctx.strokeStyle = gradient
+        ctx.globalAlpha = 1 - layer * 0.3
+        ctx.lineWidth = 2.6 - layer * 0.6
+        ctx.lineCap = 'round'
+        ctx.stroke()
       }
+      ctx.globalAlpha = 1
 
-      return () => {
-        if (animationFrameId.current) cancelAnimationFrame(animationFrameId.current)
-        if (audioContext && audioContext.state !== 'closed') audioContext.close().catch(() => {})
-      }
+      t += mode === 'idle' ? 0.012 : 0.03
+      if (!reduceMotion) raf = requestAnimationFrame(draw)
     }
-
-    // 2. Agent Speaking active: Visualize smooth animated gold/teal wave
-    if (isAgentSpeaking) {
-      let phase = 0
-      const renderAgentWave = () => {
-        if (!canvas || !ctx) return
-        ctx.clearRect(0, 0, canvas.width, canvas.height)
-        phase += 0.08
-
-        const barWidth = canvas.width / barCount
-        for (let i = 0; i < barCount; i++) {
-          const sinVal = Math.sin(phase + (i * 0.4))
-          const barHeight = Math.max(6, Math.abs(sinVal) * (canvas.height - 16) + 8)
-          const x = i * barWidth + 2
-          const y = (canvas.height - barHeight) / 2
-
-          const gradient = ctx.createLinearGradient(0, y, 0, y + barHeight)
-          gradient.addColorStop(0, '#E8A020') // Kasturi Gold
-          gradient.addColorStop(1, '#1A8C7A') // Kasturi Teal
-
-          ctx.fillStyle = gradient
-          ctx.beginPath()
-          ctx.roundRect(x, y, barWidth - 4, barHeight, 4)
-          ctx.fill()
-        }
-        animationFrameId.current = requestAnimationFrame(renderAgentWave)
-      }
-      renderAgentWave()
-
-      return () => {
-        if (animationFrameId.current) cancelAnimationFrame(animationFrameId.current)
-      }
-    }
-
-    // 3. Idle Baseline
-    ctx.clearRect(0, 0, canvas.width, canvas.height)
-    ctx.fillStyle = '#E0DAD2'
-    const barWidth = canvas.width / barCount
-    for (let i = 0; i < barCount; i++) {
-      ctx.fillRect(i * barWidth + 2, canvas.height / 2 - 2, barWidth - 4, 4)
-    }
+    draw()
 
     return () => {
-      if (animationFrameId.current) cancelAnimationFrame(animationFrameId.current)
+      cancelAnimationFrame(raf)
+      ro?.disconnect()
     }
-  }, [isRecording, isAgentSpeaking, stream, barCount])
+  }, [mode, analyser])
 
   return (
-    <div className="w-full flex items-center justify-center py-4">
-      <canvas
-        ref={canvasRef}
-        width={320}
-        height={64}
-        className="w-full max-w-xs h-16 rounded-xl bg-white/60 border border-[#E0DAD2]/50 shadow-inner"
-        aria-label="Audio waveform visualization"
-      />
-    </div>
+    <canvas
+      ref={canvasRef}
+      className={cn('h-[72px] w-full max-w-sm', className)}
+      aria-hidden="true"
+    />
   )
 }

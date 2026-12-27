@@ -1,11 +1,18 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
-import type { Topic, User, VoiceState, ChatMessage, GrammarCorrection } from '../types'
-import { getToken } from '../lib/api'
-import { AudioWaveform } from './AudioWaveform'
-import { MicButton } from './MicButton'
+import { lazy, Suspense, useEffect, useEffectEvent, useRef, type UIEvent } from 'react'
+import { AlertCircle, ArrowLeft, Info, Lightbulb, RefreshCw, Timer, WifiOff, X } from 'lucide-react'
+import type { ChatMessage, Topic, User, VoiceState } from '../types'
+import { useVoiceSession, type ConnectionStatus, type Notice } from '../hooks/useVoiceSession'
+import { formatMs, perceivedLatency } from '../lib/messages'
+import { poseForVoiceState } from '../lib/mascot'
+import { cn } from '../lib/utils'
+import { AudioWaveform, type WaveMode } from './AudioWaveform'
+import { Emoji } from './Emoji'
 import { GrammarCard } from './GrammarCard'
-import { SessionSummaryModal } from './SessionSummaryModal'
-import { AlertCircle, ArrowLeft, Bot, RefreshCw, Sparkles, Volume2 } from 'lucide-react'
+import { Mascot } from './Mascot'
+import { MicButton } from './MicButton'
+import { ThrushMark } from './ThrushMark'
+
+const SessionSummaryModal = lazy(() => import('./SessionSummaryModal'))
 
 interface VoiceSessionProps {
   user: User
@@ -13,420 +20,398 @@ interface VoiceSessionProps {
   onEndSession: () => void
 }
 
-interface SummaryData {
-  durationSeconds: number
-  turnCount: number
+const STATE_COPY: Record<VoiceState, { label: string; announce: string }> = {
+  IDLE: { label: 'Your turn — hold Space or tap the mic', announce: 'Ready. Your turn to speak.' },
+  LISTENING: { label: 'Listening…', announce: 'Listening.' },
+  PROCESSING: { label: 'kastu is thinking…', announce: 'kastu is thinking.' },
+  SPEAKING: { label: 'kastu is speaking — talk anytime to interrupt', announce: 'kastu is speaking.' },
+}
+
+const CONNECTION_COPY: Partial<Record<ConnectionStatus, string>> = {
+  connecting: 'Connecting to kastu…',
+  reconnecting: 'Reconnecting…',
+  failed: 'Not connected',
+}
+
+function waveModeFor(state: VoiceState): WaveMode {
+  switch (state) {
+    case 'LISTENING':
+      return 'listening'
+    case 'PROCESSING':
+      return 'thinking'
+    case 'SPEAKING':
+      return 'speaking'
+    default:
+      return 'idle'
+  }
+}
+
+/** Space-bar push-to-talk should not hijack typing or activating other controls. */
+function isOtherInteractiveTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false
+  if (target.closest('[data-ptt]')) return false
+  if (target.isContentEditable) return true
+  return Boolean(target.closest('input, textarea, select, button, a[href], [role="button"], [role="dialog"]'))
+}
+
+function MetricsChip({ message }: { message: ChatMessage }) {
+  if (!message.metrics) return null
+  const m = message.metrics
+  const detail = [
+    `speech-to-text ${formatMs(m.sttMs)}`,
+    `first words ${formatMs(m.llmFirstTokenMs)}`,
+    `first audio ${formatMs(m.firstAudioMs)}`,
+    `grammar ${formatMs(m.grammarMs)}`,
+    `total ${formatMs(m.totalMs)}`,
+  ].join(' · ')
+  return (
+    <span
+      title={detail}
+      className="inline-flex items-center gap-1 rounded-full bg-sand px-2 py-0.5 text-[11px] font-semibold text-slate-soft"
+    >
+      <Timer className="h-3 w-3" aria-hidden="true" />
+      replied in {formatMs(perceivedLatency(m))}
+    </span>
+  )
+}
+
+function NoticeBanner({ notice, onDismiss, onRetry }: { notice: Notice; onDismiss: () => void; onRetry: () => void }) {
+  const isError = notice.tone === 'error'
+  const Icon = notice.retry ? WifiOff : isError ? AlertCircle : Info
+  return (
+    <div
+      role={isError ? 'alert' : 'status'}
+      className={cn(
+        'mb-4 flex items-start gap-3 rounded-2xl border p-3.5 text-sm animate-fade-up',
+        isError ? 'border-error/25 bg-error-soft text-error' : 'border-dusk/30 bg-white/80 text-slate',
+      )}
+    >
+      <Icon className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+      <p className="flex-1 leading-relaxed">{notice.text}</p>
+      {notice.retry && (
+        <button type="button" onClick={onRetry} className="btn-secondary shrink-0 px-3 py-1 text-xs">
+          <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+          Try again
+        </button>
+      )}
+      <button
+        type="button"
+        onClick={onDismiss}
+        className="-m-1 shrink-0 rounded-full p-1 opacity-70 transition-opacity hover:opacity-100"
+        aria-label="Dismiss message"
+      >
+        <X className="h-4 w-4" aria-hidden="true" />
+      </button>
+    </div>
+  )
 }
 
 export function VoiceSession({ user, topic, onEndSession }: VoiceSessionProps) {
-  const [voiceState, setVoiceState] = useState<VoiceState>('IDLE')
-  const [isRecording, setIsRecording] = useState(false)
-  const [stream, setStream] = useState<MediaStream | null>(null)
-  const [liveTranscript, setLiveTranscript] = useState('')
-  const [isPartial, setIsPartial] = useState(false)
-  const [messages, setMessages] = useState<ChatMessage[]>([])
-  const [micError, setMicError] = useState<string | null>(null)
-  const [grammarQueue, setGrammarQueue] = useState<GrammarCorrection[]>([])
-  const [allCorrections, setAllCorrections] = useState<GrammarCorrection[]>([])
+  const session = useVoiceSession({ userId: user.userId, topicId: topic.id })
+  const {
+    displayState,
+    isRecording,
+    connection,
+    messages,
+    liveTranscript,
+    grammarQueue,
+    allCorrections,
+    notice,
+    summary,
+    isEnding,
+    agentAnalyser,
+    micAnalyser,
+    startRecording,
+    stopRecording,
+    toggleRecording,
+    endSession,
+    retryConnection,
+    dismissCorrection,
+    dismissNotice,
+  } = session
 
-  const [summaryData, setSummaryData] = useState<SummaryData | null>(null)
-  const [isSummaryOpen, setIsSummaryOpen] = useState(false)
-  const [isReconnecting, setIsReconnecting] = useState(false)
+  const scrollRef = useRef<HTMLDivElement | null>(null)
+  const stickToBottomRef = useRef(true)
+  const spaceHeldRef = useRef(false)
 
-  const wsRef = useRef<WebSocket | null>(null)
-  const mediaRecorderRef = useRef<MediaRecorder | null>(null)
-  const sessionIdRef = useRef<string>(`sess-${Date.now()}`)
-  const audioQueueRef = useRef<Blob[]>([])
-  const isPlayingAudioRef = useRef<boolean>(false)
-  const isIntentionalCloseRef = useRef<boolean>(false)
-  const reconnectAttemptsRef = useRef<number>(0)
-  const reconnectTimeoutRef = useRef<any>(null)
-
-  const playNextAudioChunk = () => {
-    if (isPlayingAudioRef.current || audioQueueRef.current.length === 0) return
-    const blob = audioQueueRef.current.shift()
-    if (!blob) return
-
-    isPlayingAudioRef.current = true
-    const audioUrl = URL.createObjectURL(blob)
-    const audio = new Audio(audioUrl)
-
-    audio.onended = () => {
-      URL.revokeObjectURL(audioUrl)
-      isPlayingAudioRef.current = false
-      if (audioQueueRef.current.length > 0) {
-        playNextAudioChunk()
-      } else {
-        setVoiceState('IDLE')
-      }
-    }
-
-    audio.onerror = () => {
-      URL.revokeObjectURL(audioUrl)
-      isPlayingAudioRef.current = false
-      if (audioQueueRef.current.length > 0) {
-        playNextAudioChunk()
-      } else {
-        setVoiceState('IDLE')
-      }
-    }
-
-    audio.play().catch(() => {
-      isPlayingAudioRef.current = false
-      if (audioQueueRef.current.length > 0) {
-        playNextAudioChunk()
-      }
-    })
-  }
-
-  const connectWebSocket = useCallback(() => {
-    const token = getToken()
-    if (!token) return
-
-    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
-    const host = window.location.host
-    const wsUrl = `${protocol}//${host}/ws/${user.userId}?token=${token}`
-
-    const ws = new WebSocket(wsUrl)
-    ws.binaryType = 'blob'
-    wsRef.current = ws
-
-    ws.onopen = () => {
-      setIsReconnecting(false)
-      reconnectAttemptsRef.current = 0
-      ws.send(JSON.stringify({
-        type: 'session_start',
-        topic: topic.id,
-        sessionId: sessionIdRef.current
-      }))
-    }
-
-    ws.onmessage = (event) => {
-      if (event.data instanceof Blob) {
-        audioQueueRef.current.push(event.data)
-        playNextAudioChunk()
-        return
-      }
-
-      if (typeof event.data === 'string') {
-        try {
-          const data = JSON.parse(event.data)
-          if (data.type === 'voice_state') {
-            setVoiceState(data.state)
-          } else if (data.type === 'transcript') {
-            setLiveTranscript(data.text)
-            setIsPartial(data.isPartial)
-            if (!data.isPartial && data.text.trim()) {
-              setMessages((prev) => [
-                ...prev,
-                {
-                  id: `user-${Date.now()}`,
-                  sender: 'user',
-                  text: data.text,
-                  timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-                }
-              ])
-              setLiveTranscript('')
-            }
-          } else if (data.type === 'agent_text') {
-            setMessages((prev) => [
-              ...prev,
-              {
-                id: `agent-${Date.now()}`,
-                sender: 'agent',
-                text: data.text,
-                timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-              }
-            ])
-          } else if (data.type === 'suggestion') {
-            if (Array.isArray(data.corrections) && data.corrections.length > 0) {
-              setGrammarQueue((prev) => [...prev, ...data.corrections].slice(-3))
-              setAllCorrections((prev) => [...prev, ...data.corrections])
-            }
-          } else if (data.type === 'session_summary') {
-            setSummaryData({
-              durationSeconds: data.durationSeconds || 60,
-              turnCount: data.turnCount || 1
-            })
-            setIsSummaryOpen(true)
-          }
-        } catch (e) {
-          console.error('Failed to parse WS message', e)
-        }
-      }
-    }
-
-    ws.onclose = () => {
-      if (!isIntentionalCloseRef.current) {
-        // Attempt reconnection up to 3 times
-        if (reconnectAttemptsRef.current < 3) {
-          setIsReconnecting(true)
-          const delay = Math.pow(2, reconnectAttemptsRef.current) * 1000
-          reconnectAttemptsRef.current += 1
-          reconnectTimeoutRef.current = setTimeout(() => {
-            connectWebSocket()
-          }, delay)
-        } else {
-          setIsReconnecting(false)
-          setMicError('Connection dropped. Please check your network and restart the session.')
-        }
-      }
-    }
-
-    ws.onerror = (e) => {
-      console.error('WebSocket error', e)
-    }
-  }, [user.userId, topic.id])
-
+  // ---- auto-scroll (unless the learner scrolled up to read) ----
   useEffect(() => {
-    isIntentionalCloseRef.current = false
-    connectWebSocket()
+    const el = scrollRef.current
+    if (el && stickToBottomRef.current) el.scrollTop = el.scrollHeight
+  }, [messages, liveTranscript, displayState])
 
+  const handleScroll = (e: UIEvent<HTMLDivElement>) => {
+    const el = e.currentTarget
+    stickToBottomRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 120
+  }
+
+  // ---- Space bar push-to-talk: hold to speak, release to send ----
+  const onKeyDown = useEffectEvent((e: KeyboardEvent) => {
+    if (e.code !== 'Space' || summary || isEnding) return
+    if (isOtherInteractiveTarget(e.target)) return
+    e.preventDefault()
+    if (e.repeat || spaceHeldRef.current) return
+    spaceHeldRef.current = true
+    stickToBottomRef.current = true
+    void startRecording()
+  })
+  const onKeyUp = useEffectEvent((e: KeyboardEvent) => {
+    if (e.code !== 'Space' || !spaceHeldRef.current) return
+    e.preventDefault()
+    spaceHeldRef.current = false
+    stopRecording()
+  })
+  const onBlur = useEffectEvent(() => {
+    if (spaceHeldRef.current) {
+      spaceHeldRef.current = false
+      stopRecording()
+    }
+  })
+  useEffect(() => {
+    const down = (e: KeyboardEvent) => onKeyDown(e)
+    const up = (e: KeyboardEvent) => onKeyUp(e)
+    const blur = () => onBlur()
+    window.addEventListener('keydown', down)
+    window.addEventListener('keyup', up)
+    window.addEventListener('blur', blur)
     return () => {
-      isIntentionalCloseRef.current = true
-      if (reconnectTimeoutRef.current) clearTimeout(reconnectTimeoutRef.current)
-      if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
-        wsRef.current.close()
-      }
+      window.removeEventListener('keydown', down)
+      window.removeEventListener('keyup', up)
+      window.removeEventListener('blur', blur)
     }
-  }, [connectWebSocket])
+  }, [])
 
-  const toggleRecording = async () => {
-    if (isRecording) {
-      if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
-        mediaRecorderRef.current.stop()
-      }
-      if (stream) {
-        stream.getTracks().forEach((track) => track.stop())
-        setStream(null)
-      }
-      setIsRecording(false)
-      setVoiceState('PROCESSING')
-    } else {
-      setMicError(null)
-      try {
-        const audioStream = await navigator.mediaDevices.getUserMedia({
-          audio: {
-            channelCount: 1,
-            sampleRate: 16000,
-            echoCancellation: true,
-            noiseSuppression: true
-          }
-        })
-        setStream(audioStream)
-        setIsRecording(true)
-        setVoiceState('LISTENING')
-
-        const mediaRecorder = new MediaRecorder(audioStream)
-        mediaRecorderRef.current = mediaRecorder
-
-        mediaRecorder.ondataavailable = (e) => {
-          if (e.data.size > 0 && wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
-            e.data.arrayBuffer().then((buffer) => {
-              wsRef.current?.send(buffer)
-            })
-          }
-        }
-
-        mediaRecorder.start(250)
-      } catch (err: any) {
-        setMicError('Microphone permission denied or device not found.')
-        setIsRecording(false)
-      }
-    }
-  }
-
-  const handleEndSession = () => {
-    isIntentionalCloseRef.current = true
-    if (isRecording) {
-      if (stream) stream.getTracks().forEach((t) => t.stop())
-      setIsRecording(false)
-    }
-    if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
-      wsRef.current.send(JSON.stringify({
-        type: 'session_end',
-        sessionId: sessionIdRef.current
-      }))
-    } else {
-      setSummaryData({ durationSeconds: 30, turnCount: messages.filter((m) => m.sender === 'user').length })
-      setIsSummaryOpen(true)
-    }
-  }
-
-  const handleDismissCard = (index: number) => {
-    setGrammarQueue((prev) => prev.filter((_, i) => i !== index))
-  }
-
-  const getStateBadge = () => {
-    if (isReconnecting) {
-      return { text: 'Reconnecting...', color: 'bg-[#FEF6E4] text-[#B87D12] border-[#F5A623]/30 animate-pulse' }
-    }
-    switch (voiceState) {
-      case 'LISTENING':
-        return { text: 'Listening to you...', color: 'bg-[#E6F5F2] text-[#1A8C7A] border-[#1A8C7A]/30' }
-      case 'PROCESSING':
-        return { text: 'Agent Thinking...', color: 'bg-[#FEF6E4] text-[#B87D12] border-[#F5A623]/30 animate-pulse' }
-      case 'SPEAKING':
-        return { text: 'kastu speaking...', color: 'bg-[#E6FAF4] text-[#2DBD8F] border-[#2DBD8F]/30 animate-pulse' }
-      default:
-        return { text: 'Ready (Press Mic or Spacebar)', color: 'bg-white text-[#5C5C5C] border-[#E0DAD2]' }
-    }
-  }
-
-  const badge = getStateBadge()
+  const isConnected = connection === 'open'
+  const connectionLabel = CONNECTION_COPY[connection]
+  const stateCopy = STATE_COPY[displayState]
+  const statusLabel = !isConnected && connectionLabel ? connectionLabel : stateCopy.label
+  const announcement = !isConnected && connectionLabel ? connectionLabel : stateCopy.announce
+  const waveAnalyser = displayState === 'LISTENING' ? micAnalyser : displayState === 'SPEAKING' ? agentAnalyser : null
+  const lastMessage = messages[messages.length - 1]
+  const showThinking =
+    displayState === 'PROCESSING' && !liveTranscript && !(lastMessage?.sender === 'agent' && lastMessage.streaming)
 
   return (
-    <div className="flex-1 flex flex-col max-w-5xl w-full mx-auto p-4 sm:p-6">
-      {/* Session Top Bar */}
-      <div className="flex items-center justify-between pb-4 border-b border-[#E0DAD2] mb-6">
-        <div className="flex items-center gap-3">
+    <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-5 sm:px-6 sm:py-6">
+      {/* Top bar */}
+      <div className="mb-5 flex items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           <button
             type="button"
-            onClick={handleEndSession}
-            className="p-2 rounded-xl hover:bg-gray-100 text-[#5C5C5C] transition-colors"
+            onClick={endSession}
+            className="rounded-full p-2 text-slate transition-colors hover:bg-sand"
             aria-label="Back to topics"
           >
-            <ArrowLeft className="w-5 h-5" />
+            <ArrowLeft className="h-5 w-5" aria-hidden="true" />
           </button>
-          <div>
-            <h2 className="text-lg font-bold font-sans text-[#1A1A1A] leading-tight">
+          <div className="min-w-0">
+            <h1 className="truncate font-display text-xl font-semibold leading-tight text-slate-deep sm:text-2xl">
               {topic.title}
-            </h2>
-            <span className="text-xs text-[#8C8C8C] font-body">{topic.difficulty} Practice</span>
+            </h1>
+            <p className="flex items-center gap-2 text-xs font-semibold text-slate-soft">
+              <span>{topic.difficulty} practice</span>
+              <span aria-hidden="true">·</span>
+              <span className="inline-flex items-center gap-1.5">
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'h-2 w-2 rounded-full',
+                    connection === 'open' && 'bg-moss',
+                    (connection === 'connecting' || connection === 'reconnecting') && 'animate-pulse bg-gold',
+                    connection === 'failed' && 'bg-error',
+                  )}
+                />
+                {connection === 'open' ? 'Connected' : connectionLabel}
+              </span>
+            </p>
           </div>
         </div>
-
-        <div className="flex items-center gap-3">
-          {isReconnecting && (
-            <span className="text-xs text-[#E8A020] flex items-center gap-1">
-              <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-              Reconnecting
-            </span>
-          )}
-          <button
-            type="button"
-            onClick={handleEndSession}
-            className="px-4 py-2 rounded-xl border border-[#D95F3B]/30 text-[#D95F3B] hover:bg-[#FDEEE9] text-xs font-semibold font-sans transition-colors cursor-pointer"
-          >
-            End Session
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={endSession}
+          disabled={isEnding}
+          className="btn-secondary shrink-0 px-4 py-2 text-sm hover:border-error hover:text-error"
+        >
+          End Session
+        </button>
       </div>
 
-      {micError && (
-        <div className="mb-6 p-4 bg-[#FDEEE9] border border-[#D95F3B]/30 rounded-2xl flex items-start gap-3 text-sm text-[#D95F3B]">
-          <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
-          <span>{micError}</span>
-        </div>
-      )}
+      <div className="sr-only" aria-live="polite" aria-atomic="true">
+        {announcement}
+      </div>
 
-      {/* Main Content Area: Conversation + Grammar Queue */}
-      <div className="flex-1 grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-        {/* Conversation Column */}
-        <div className="lg:col-span-2 flex flex-col overflow-hidden bg-white/50 rounded-2xl border border-[#E0DAD2] p-4 min-h-[360px]">
-          <div className="flex-1 overflow-y-auto space-y-4 pr-1">
-            {messages.length === 0 && !liveTranscript && (
-              <div className="h-64 flex flex-col items-center justify-center text-center text-[#8C8C8C]">
-                <Bot className="w-10 h-10 mb-2 opacity-50" />
-                <p className="text-sm font-body">Tap the microphone to speak. kastu will reply and guide you.</p>
+      {notice && <NoticeBanner notice={notice} onDismiss={dismissNotice} onRetry={retryConnection} />}
+
+      <div className="grid flex-1 grid-cols-1 gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:grid-rows-[auto_1fr]">
+        {/* Stage: mascot, waveform, mic */}
+        <section
+          aria-label="Voice controls"
+          className="card relative flex flex-col items-center overflow-hidden px-5 pt-6 pb-6 text-center"
+        >
+          <div className="dawn-sky pointer-events-none absolute inset-x-0 top-0 h-2/3 opacity-80" aria-hidden="true" />
+          <div className="relative">
+            <div
+              aria-hidden="true"
+              className={cn(
+                'absolute inset-[6%] rounded-full bg-[radial-gradient(circle,rgb(233_180_76/0.5)_0%,transparent_68%)] transition-opacity duration-500',
+                displayState === 'SPEAKING' ? 'opacity-100' : 'opacity-50',
+              )}
+            />
+            <Mascot
+              pose={poseForVoiceState(displayState)}
+              preloadAll
+              alt={`kastu mascot, ${stateCopy.announce.replace(/\.$/, '').toLowerCase()}`}
+              className="relative h-36 w-36 sm:h-48 sm:w-48"
+            />
+          </div>
+
+          <p
+            className={cn(
+              'relative mt-3 rounded-full border px-4 py-1.5 text-xs font-bold transition-colors',
+              displayState === 'LISTENING' && 'border-dusk/40 bg-white text-slate',
+              displayState === 'SPEAKING' && 'border-ember/30 bg-ember-soft text-ember-ink',
+              displayState === 'PROCESSING' && 'border-line bg-white text-slate',
+              displayState === 'IDLE' && 'border-line bg-white/80 text-slate-soft',
+            )}
+          >
+            {statusLabel}
+          </p>
+
+          <AudioWaveform mode={waveModeFor(displayState)} analyser={waveAnalyser} className="relative my-3" />
+
+          <MicButton isRecording={isRecording} disabled={!isConnected || isEnding} onClick={toggleRecording} />
+          <p className="mt-4 text-xs text-slate-soft">
+            {isRecording ? (
+              <>Release <kbd className="rounded border border-line bg-cream px-1 font-sans">Space</kbd> or tap to send</>
+            ) : (
+              <>Hold <kbd className="rounded border border-line bg-cream px-1 font-sans">Space</kbd> or tap the mic to speak</>
+            )}
+          </p>
+        </section>
+
+        {/* Conversation */}
+        <section
+          aria-label="Conversation"
+          className="card flex min-h-[320px] flex-col overflow-hidden lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[calc(100dvh-13rem)] lg:min-h-[480px]"
+        >
+          <h2 className="border-b border-line px-5 py-3 text-xs font-bold uppercase tracking-wider text-slate">Conversation</h2>
+          <div
+            ref={scrollRef}
+            onScroll={handleScroll}
+            className="max-h-[55dvh] flex-1 space-y-4 overflow-y-auto scroll-smooth px-4 py-5 sm:px-5 lg:max-h-none"
+            role="log"
+            aria-live="polite"
+            aria-relevant="additions"
+          >
+            {messages.length === 0 && !liveTranscript && !showThinking && (
+              <div className="flex h-full min-h-[220px] flex-col items-center justify-center text-center">
+                <Emoji name="mic" icon={ThrushMarkIcon} className="mb-3 h-12 w-12" />
+                <p className="font-display text-lg font-semibold text-slate-deep">Say hello to begin</p>
+                <p className="mt-1 max-w-xs text-sm text-slate-soft">
+                  Try “Hi kastu, can we talk about {topic.title.split(' ')[0].toLowerCase()}?”
+                </p>
               </div>
             )}
 
-            {messages.map((m) => (
-              <div
-                key={m.id}
-                className={`flex flex-col ${m.sender === 'user' ? 'items-end' : 'items-start'}`}
-              >
-                <div
-                  className={`max-w-md rounded-2xl px-4 py-3 text-sm font-body shadow-xs ${
-                    m.sender === 'user'
-                      ? 'bg-[#1A8C7A] text-white rounded-br-xs'
-                      : 'bg-white text-[#1A1A1A] border border-[#E0DAD2] rounded-bl-xs'
-                  }`}
-                >
-                  {m.sender === 'agent' && (
-                    <div className="flex items-center gap-1.5 text-xs text-[#1A8C7A] font-semibold mb-1">
-                      <Volume2 className="w-3.5 h-3.5" />
-                      <span>kastu voice</span>
-                    </div>
-                  )}
-                  {m.text}
+            {messages.map((m) =>
+              m.sender === 'user' ? (
+                <div key={m.id} className="flex flex-col items-end animate-fade-up">
+                  <div className="max-w-[85%] rounded-3xl rounded-br-md bg-slate px-4 py-3 text-sm leading-relaxed text-cream shadow-soft">
+                    <span className="sr-only">You: </span>
+                    {m.text}
+                  </div>
+                  <span className="mt-1 px-1 text-[11px] text-slate-soft">{m.timestamp}</span>
                 </div>
-                <span className="text-[10px] text-[#8C8C8C] mt-1 px-1">{m.timestamp}</span>
-              </div>
-            ))}
+              ) : (
+                <div key={m.id} className="flex items-end gap-2 animate-fade-up">
+                  <span className="mb-6 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line bg-ember-soft">
+                    <ThrushMark className="h-6 w-6" />
+                  </span>
+                  <div className="flex min-w-0 max-w-[85%] flex-col items-start">
+                    <div className="rounded-3xl rounded-bl-md border border-line bg-white px-4 py-3 text-sm leading-relaxed text-slate-deep shadow-soft">
+                      <span className="sr-only">kastu: </span>
+                      {m.text}
+                      {m.streaming && <TypingDots className="ml-1.5 inline-flex" />}
+                    </div>
+                    <span className="mt-1 flex flex-wrap items-center gap-2 px-1 text-[11px] text-slate-soft">
+                      {m.timestamp}
+                      <MetricsChip message={m} />
+                    </span>
+                  </div>
+                </div>
+              ),
+            )}
 
             {liveTranscript && (
               <div className="flex flex-col items-end">
-                <div className="max-w-md rounded-2xl px-4 py-3 text-sm font-body bg-[#1A8C7A]/80 text-white rounded-br-xs border-2 border-dashed border-[#E8A020] animate-pulse">
-                  {liveTranscript} {isPartial && '...'}
+                <div className="max-w-[85%] rounded-3xl rounded-br-md border-2 border-dashed border-dusk/50 bg-white px-4 py-3 text-sm italic text-slate">
+                  {liveTranscript}…
                 </div>
-                <span className="text-[10px] text-[#E8A020] font-semibold mt-1 px-1">Transcribing...</span>
+                <span className="mt-1 px-1 text-[11px] font-semibold text-slate-soft">Transcribing…</span>
+              </div>
+            )}
+
+            {showThinking && (
+              <div className="flex items-end gap-2" aria-label="kastu is thinking">
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line bg-ember-soft">
+                  <ThrushMark className="h-6 w-6" />
+                </span>
+                <div className="rounded-3xl rounded-bl-md border border-line bg-white px-4 py-3.5">
+                  <TypingDots />
+                </div>
               </div>
             )}
           </div>
-        </div>
+        </section>
 
-        {/* Grammar Queue Column */}
-        <div className="flex flex-col">
-          <div className="flex items-center gap-2 mb-3">
-            <Sparkles className="w-4 h-4 text-[#E8A020]" />
-            <h3 className="text-sm font-bold font-sans text-[#1A1A1A]">Grammar Suggestions</h3>
-          </div>
-
-          <div className="space-y-3">
-            {!isRecording && grammarQueue.length > 0 ? (
-              grammarQueue.map((correction, idx) => (
-                <GrammarCard
-                  key={`${correction.original}-${idx}`}
-                  correction={correction}
-                  onDismiss={() => handleDismissCard(idx)}
-                />
-              ))
+        {/* Grammar tips */}
+        <section aria-labelledby="tips-heading" className="flex flex-col">
+          <h2 id="tips-heading" className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate">
+            <Lightbulb className="h-4 w-4 text-ember-ink" aria-hidden="true" />
+            Gentle tips
+          </h2>
+          <div className="space-y-3" aria-live="polite">
+            {grammarQueue.length > 0 ? (
+              grammarQueue.map((c) => <GrammarCard key={c.key} correction={c} onDismiss={() => dismissCorrection(c.key)} />)
             ) : (
-              <div className="rounded-2xl border border-dashed border-[#E0DAD2] p-6 text-center text-xs text-[#8C8C8C] font-body bg-white/30">
+              <p className="rounded-3xl border border-dashed border-line bg-white/50 p-5 text-center text-sm text-slate-soft">
                 {isRecording
-                  ? 'Listening... Suggestions appear after you finish speaking.'
-                  : 'No suggestions yet. Speak naturally and helpful corrections will appear here!'}
-              </div>
+                  ? 'Keep going — tips appear after you finish speaking.'
+                  : 'No tips yet. Speak naturally; helpful corrections will settle here.'}
+              </p>
             )}
           </div>
-        </div>
+        </section>
       </div>
 
-      {/* Voice Controls & Waveform */}
-      <div className="bg-white rounded-2xl p-6 border border-[#E0DAD2] shadow-sm flex flex-col items-center justify-center">
-        <div className={`px-4 py-1.5 rounded-full border text-xs font-semibold mb-3 ${badge.color}`}>
-          {badge.text}
-        </div>
-
-        <AudioWaveform
-          isRecording={isRecording}
-          isAgentSpeaking={voiceState === 'SPEAKING'}
-          stream={stream}
-        />
-
-        <div className="mt-2">
-          <MicButton isRecording={isRecording} onClick={toggleRecording} />
-        </div>
-        <p className="text-xs text-[#8C8C8C] font-body mt-3">
-          Press Spacebar or click to {isRecording ? 'finish speaking' : 'speak'}
-        </p>
-      </div>
-
-      {/* Session Summary Modal */}
-      {summaryData && (
-        <SessionSummaryModal
-          isOpen={isSummaryOpen}
-          durationSeconds={summaryData.durationSeconds}
-          turnCount={summaryData.turnCount}
-          corrections={allCorrections}
-          onClose={() => {
-            setIsSummaryOpen(false)
-            onEndSession()
-          }}
-        />
+      {summary && (
+        <Suspense fallback={null}>
+          <SessionSummaryModal
+            isOpen
+            durationSeconds={summary.durationSeconds}
+            turnCount={summary.turnCount}
+            corrections={allCorrections}
+            onClose={onEndSession}
+          />
+        </Suspense>
       )}
     </div>
   )
 }
+
+function TypingDots({ className }: { className?: string }) {
+  return (
+    <span className={cn('items-center gap-1', className ?? 'inline-flex')} aria-hidden="true">
+      {[0, 1, 2].map((i) => (
+        <span key={i} className="h-1.5 w-1.5 rounded-full bg-dusk animate-dot" style={{ animationDelay: `${i * 0.15}s` }} />
+      ))}
+    </span>
+  )
+}
+
+/** lucide-compatible wrapper so the thrush mark can be an Emoji fallback. */
+function ThrushMarkIcon({ className }: { className?: string }) {
+  return <ThrushMark className={className} />
+}
+
+export default VoiceSession

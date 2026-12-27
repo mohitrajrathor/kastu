@@ -1,5 +1,6 @@
+import { ArrowRight, Lightbulb, X } from 'lucide-react'
 import type { GrammarCorrection } from '../types'
-import { CheckCircle2, Sparkles, X } from 'lucide-react'
+import { Emoji } from './Emoji'
 
 interface GrammarCardProps {
   correction: GrammarCorrection
@@ -7,46 +8,47 @@ interface GrammarCardProps {
 }
 
 export function GrammarCard({ correction, onDismiss }: GrammarCardProps) {
+  const label = correction.error_type.replaceAll('_', ' ')
   return (
-    <div
-      className="bg-white rounded-2xl p-4 border border-[#E0DAD2] shadow-md transition-all hover:shadow-lg relative overflow-hidden"
-      role="region"
-      aria-label="Grammar suggestion"
+    <article
+      className="card relative overflow-hidden p-4 pl-5 animate-slide-in"
+      aria-label={`Grammar tip: ${label}`}
     >
-      <div className="flex items-start justify-between gap-3 mb-2">
-        <div className="flex items-center gap-1.5">
-          <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FEF6E4] text-[#B87D12] border border-[#F5A623]/30">
-            {correction.error_type.replace('_', ' ')}
-          </span>
-          <span className="text-xs text-[#8C8C8C] flex items-center gap-1">
-            <Sparkles className="w-3 h-3 text-[#E8A020]" />
-            Suggestion
+      <span aria-hidden="true" className="absolute inset-y-3 left-0 w-1 rounded-r-full bg-linear-to-b from-gold to-ember" />
+      <div className="mb-2 flex items-start justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <Emoji name="tip" icon={Lightbulb} className="h-6 w-6" iconClassName="text-ember-ink" />
+          <span className="rounded-full bg-gold-soft px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-slate">
+            {label}
           </span>
         </div>
-
         <button
           type="button"
           onClick={onDismiss}
-          className="text-[#8C8C8C] hover:text-[#1A1A1A] p-1 rounded-lg hover:bg-gray-100 transition-colors"
+          className="-mr-1 -mt-1 rounded-full p-1.5 text-slate-soft transition-colors hover:bg-sand hover:text-slate-deep"
           aria-label="Dismiss suggestion"
         >
-          <X className="w-4 h-4" />
+          <X className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
 
-      <div className="space-y-1.5 my-2">
-        <div className="text-sm text-[#8C8C8C] line-through">
-          {correction.original}
-        </div>
-        <div className="text-sm font-semibold text-[#136B5C] flex items-center gap-1.5">
-          <CheckCircle2 className="w-4 h-4 text-[#2DBD8F] shrink-0" />
+      <div className="space-y-1.5">
+        <p className="text-sm text-slate-soft line-through decoration-error/50">
+          <span className="sr-only">You said: </span>
+          <span>{correction.original}</span>
+        </p>
+        <p className="flex items-start gap-1.5 text-sm font-semibold text-moss">
+          <ArrowRight className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span className="sr-only">Try: </span>
           <span>{correction.corrected}</span>
-        </div>
+        </p>
       </div>
 
-      <p className="text-xs text-[#5C5C5C] font-body mt-2 pt-2 border-t border-[#F2EFE9]">
-        {correction.explanation}
-      </p>
-    </div>
+      {correction.explanation && (
+        <p className="mt-3 border-t border-line pt-2.5 text-xs leading-relaxed text-slate-soft">
+          {correction.explanation}
+        </p>
+      )}
+    </article>
   )
 }

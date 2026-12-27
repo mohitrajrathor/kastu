@@ -1,5 +1,9 @@
-import { CheckCircle2, Clock, MessageSquare, Sparkles, Trophy } from 'lucide-react'
+import * as Dialog from '@radix-ui/react-dialog'
+import { ArrowRight, Clock, Lightbulb, MessageCircle, Sparkles } from 'lucide-react'
 import type { GrammarCorrection } from '../types'
+import { formatDuration } from '../lib/messages'
+import { Mascot } from './Mascot'
+import { Emoji } from './Emoji'
 
 interface SessionSummaryModalProps {
   isOpen: boolean
@@ -9,82 +13,80 @@ interface SessionSummaryModalProps {
   onClose: () => void
 }
 
+function encouragement(turns: number, tips: number): string {
+  if (turns === 0) return 'Every song starts with a single note. Come back whenever you’re ready to speak.'
+  if (tips === 0) return 'Smooth and clear — no corrections needed this time. Lovely work.'
+  return 'You kept the conversation going. Here are a few phrases to carry with you.'
+}
+
 export function SessionSummaryModal({
   isOpen,
   durationSeconds,
   turnCount,
   corrections,
-  onClose
+  onClose,
 }: SessionSummaryModalProps) {
-  if (!isOpen) return null
-
-  const minutes = Math.floor(durationSeconds / 60)
-  const seconds = durationSeconds % 60
-  const timeFormatted = minutes > 0 ? `${minutes}m ${seconds}s` : `${seconds}s`
+  const stats = [
+    { label: 'Duration', value: formatDuration(durationSeconds), emoji: 'star' as const, icon: Clock },
+    { label: 'Turns', value: String(turnCount), emoji: 'streak' as const, icon: MessageCircle },
+    { label: 'Tips', value: String(corrections.length), emoji: 'great' as const, icon: Sparkles },
+  ]
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
-      <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-[#E0DAD2] text-center">
-        {/* Trophy Header */}
-        <div className="w-16 h-16 rounded-full bg-[#FEF6E4] text-[#B87D12] mx-auto flex items-center justify-center mb-4 shadow-sm border border-[#F5A623]/30">
-          <Trophy className="w-8 h-8 text-[#E8A020]" />
-        </div>
+    <Dialog.Root open={isOpen} onOpenChange={(open) => !open && onClose()}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-slate-deep/45 backdrop-blur-sm animate-fade-in" />
+        <Dialog.Content
+          className="fixed left-1/2 top-1/2 z-50 max-h-[92dvh] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[2rem] border border-line bg-cream p-6 text-center shadow-lift animate-fade-up focus:outline-none sm:p-8"
+        >
+          <div className="dawn-sky pointer-events-none absolute inset-x-0 top-0 h-40 rounded-t-[2rem]" aria-hidden="true" />
+          <div className="relative">
+            <Mascot pose="celebrate" className="mx-auto -mt-2 mb-2 h-32 w-32" />
+            <Dialog.Title className="font-display text-3xl font-semibold text-slate-deep">Session Completed!</Dialog.Title>
+            <Dialog.Description className="mx-auto mt-2 mb-6 max-w-xs text-sm leading-relaxed text-slate-soft">
+              {encouragement(turnCount, corrections.length)}
+            </Dialog.Description>
 
-        <h2 className="text-2xl font-bold font-sans text-[#1A1A1A]">
-          Session Completed!
-        </h2>
-        <p className="text-sm text-[#5C5C5C] font-body mt-1 mb-6">
-          Great job speaking today. Practice makes progress!
-        </p>
-
-        {/* Stats Grid */}
-        <div className="grid grid-cols-3 gap-3 mb-6">
-          <div className="p-3.5 bg-[#FAF8F5] rounded-2xl border border-[#E0DAD2]">
-            <Clock className="w-4 h-4 text-[#1A8C7A] mx-auto mb-1" />
-            <div className="text-lg font-bold font-display text-[#1A1A1A]">{timeFormatted}</div>
-            <div className="text-[10px] uppercase font-semibold text-[#8C8C8C]">Duration</div>
-          </div>
-
-          <div className="p-3.5 bg-[#FAF8F5] rounded-2xl border border-[#E0DAD2]">
-            <MessageSquare className="w-4 h-4 text-[#1A8C7A] mx-auto mb-1" />
-            <div className="text-lg font-bold font-display text-[#1A1A1A]">{turnCount}</div>
-            <div className="text-[10px] uppercase font-semibold text-[#8C8C8C]">Turns</div>
-          </div>
-
-          <div className="p-3.5 bg-[#FAF8F5] rounded-2xl border border-[#E0DAD2]">
-            <Sparkles className="w-4 h-4 text-[#E8A020] mx-auto mb-1" />
-            <div className="text-lg font-bold font-display text-[#1A1A1A]">{corrections.length}</div>
-            <div className="text-[10px] uppercase font-semibold text-[#8C8C8C]">Tips Given</div>
-          </div>
-        </div>
-
-        {/* Grammar highlights if any */}
-        {corrections.length > 0 && (
-          <div className="text-left mb-6 p-4 bg-[#FAF8F5] rounded-2xl border border-[#E0DAD2]">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#5C5C5C] mb-2 flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#1A8C7A]" />
-              Key Self-Corrections
-            </h4>
-            <div className="space-y-2 max-h-36 overflow-y-auto pr-1">
-              {corrections.map((c, i) => (
-                <div key={i} className="text-xs font-body">
-                  <span className="text-[#8C8C8C] line-through mr-1">{c.original}</span>
-                  <span className="font-semibold text-[#136B5C]">→ {c.corrected}</span>
+            <dl className="mb-6 grid grid-cols-3 gap-3">
+              {stats.map((s) => (
+                <div key={s.label} className="flex flex-col items-center rounded-2xl border border-line bg-white/80 p-3">
+                  <dt className="order-2 text-[11px] font-bold uppercase tracking-wider text-slate-soft">{s.label}</dt>
+                  <dd className="order-1 flex flex-col items-center">
+                    <Emoji name={s.emoji} icon={s.icon} className="mb-1 h-6 w-6" iconClassName="text-ember-ink" />
+                    <span className="font-display text-xl font-semibold text-slate-deep">{s.value}</span>
+                  </dd>
                 </div>
               ))}
-            </div>
-          </div>
-        )}
+            </dl>
 
-        {/* Action Button */}
-        <button
-          type="button"
-          onClick={onClose}
-          className="w-full btn-primary py-3.5 rounded-xl font-sans font-semibold text-white flex items-center justify-center gap-2"
-        >
-          <span>Back to Topics</span>
-        </button>
-      </div>
-    </div>
+            {corrections.length > 0 && (
+              <section className="mb-6 rounded-2xl border border-line bg-white/80 p-4 text-left" aria-labelledby="recap-heading">
+                <h3 id="recap-heading" className="mb-3 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate">
+                  <Lightbulb className="h-3.5 w-3.5 text-ember-ink" aria-hidden="true" />
+                  Phrases to remember
+                </h3>
+                <ul className="max-h-44 space-y-2.5 overflow-y-auto pr-1">
+                  {corrections.map((c, i) => (
+                    <li key={`${c.original}-${i}`} className="text-sm leading-snug">
+                      <span className="block text-slate-soft line-through decoration-error/50">{c.original}</span>
+                      <span className="flex items-start gap-1 font-semibold text-moss">
+                        <ArrowRight className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <span>{c.corrected}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            <button type="button" onClick={onClose} className="btn-primary w-full py-3.5 text-base">
+              Back to Topics
+            </button>
+          </div>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   )
 }
+
+export default SessionSummaryModal
