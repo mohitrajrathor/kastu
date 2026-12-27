@@ -199,6 +199,35 @@ describe('VoiceSession', () => {
     expect(screen.queryByText('Checking your sentence…')).toBeNull()
   })
 
+  it('keeps only the current turn highlighted and dims finished turns above it', async () => {
+    mockMicrophone()
+    const { ws } = renderSession()
+    const turn = async (said: string, reply: string) => {
+      await act(async () => {
+        fireEvent.keyDown(window, { code: 'Space', key: ' ' })
+      })
+      await screen.findByLabelText('Stop speaking')
+      await act(async () => {
+        await wait(400)
+        fireEvent.keyUp(window, { code: 'Space', key: ' ' })
+      })
+      act(() => {
+        ws.receive({ type: 'transcript', text: said, isPartial: false })
+        ws.receive({ type: 'agent_text', text: reply, isFinal: true })
+        ws.receive({ type: 'audio_end' })
+      })
+    }
+    await turn('First thing I said', 'First reply.')
+    await turn('Second thing I said', 'Second reply.')
+
+    const isEarlier = (text: string) => Boolean(screen.getByText(text).closest('[data-earlier]'))
+    expect(isEarlier('First thing I said')).toBe(true)
+    expect(isEarlier('First reply.')).toBe(true)
+    expect(isEarlier('Second thing I said')).toBe(false)
+    expect(isEarlier('Second reply.')).toBe(false)
+    expect(screen.getByText('Now')).toBeInTheDocument()
+  })
+
   it('confirms a sentence with no mistakes', () => {
     const { ws } = renderSession()
     act(() => ws.receive({ type: 'transcript', text: 'I went to the market yesterday', isPartial: false }))
