@@ -598,7 +598,7 @@ export function VoiceSession({ user, topic, onEndSession }: VoiceSessionProps) {
                 <Emoji name="mic" icon={ThrushMarkIcon} className="mb-3 h-12 w-12" />
                 <p className="font-display text-lg font-semibold text-slate-deep">Say hello to begin</p>
                 <p className="mt-1 max-w-xs text-sm text-slate-soft">
-                  Try “Hi kastu, can we talk about {topic.title.split(' ')[0].toLowerCase()}?”
+                  Try “Hi kastu, can we talk about {topic.title.split(' & ')[0].toLowerCase()}?”
                 </p>
               </div>
             )}
