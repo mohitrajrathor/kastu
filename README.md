@@ -8,7 +8,9 @@
 
 Open the site and press **Live demo**. No sign-up. Then either switch on **Hands-free** and just talk, or hold Space while you speak. Use Chrome or Edge with a microphone.
 
-![kastu landing page](screenshots/landing.jpg)
+[![kastu catching a tense mistake live and replying in 827 ms](screenshots/demo.gif)](screenshots/demo.mp4)
+
+**[Watch the 44-second demo with sound](screenshots/demo.mp4).** It's three hands-free turns on the live site: two with mistakes and one without. The replies, corrections and "replied in" times are real production output, recorded in one take and cut only to remove the gaps between turns. The learner's voice is Groq's Orpheus TTS reading sentences I wrote with deliberate mistakes, fed into Chrome as a fake microphone.
 
 ---
 
