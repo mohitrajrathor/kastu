@@ -156,6 +156,7 @@ Usage is counted in memory and written to Firestore at most once a minute per in
 - **Groq retired the Llama models mid-build.** Every reply silently fell back to the canned answer. The bench made it obvious (`llmFirstTokenMs` was empty), and since then it counts fallback turns separately instead of averaging them in as "fast".
 - **TTS quota is tiny.** 100 requests a day per key. That's why the first sentence is spoken alone and the rest is batched, why there are two keys, and why the dashboard shows remaining quota.
 - **One account hadn't accepted the Orpheus terms**, so every TTS call on that key failed with a 400. The pool now parks a key for a model it can't use and fails over, instead of erroring.
+- **The chat used to grow off the bottom of the screen.** Every turn pushed the mic and the feedback further down. The session is now a fixed-height grid where only the conversation scrolls, older turns fade back, and the current one is highlighted. The layout script above is how I caught the cases I'd missed: a cramped 3-column layout at 1024 px, the log not re-pinning after a resize, and the controls overlapping on a 360 px phone.
 - **Docker pushed three manifests per image** (provenance attestations), which made cleanup fail. Builds now run with `--provenance=false`, and Artifact Registry keeps only the 3 newest images so storage doesn't quietly cost money.
 
 ---
@@ -181,8 +182,14 @@ Locally, storage defaults to in-memory. A demo account (`dev@kastu.ai` / `Passwo
 
 ```bash
 cd backend  && uv run ruff check . && uv run mypy app && uv run pytest   # 73 tests
-cd frontend && npm run lint && npm run test && npm run build             # 46 tests
+cd frontend && npm run lint && npm run test && npm run build             # 47 tests
 cd backend  && uv run python scripts/bench.py --offline-only             # key-rotation sim
+```
+
+The session is meant to fit on one screen however long the conversation gets, which unit tests can't really check. `frontend/scripts/layout_check.py` drives 20 real turns against the local mock stack, then resizes from 1920×1080 down to a 360×640 phone. At each size it fails if the page scrolls, if the newest message, the mic or the feedback panel is off-screen, if an older turn isn't dimmed, or if controls overlap. It saves a screenshot of every size so you can check them by eye:
+
+```bash
+uv run --with playwright python frontend/scripts/layout_check.py 20 ptt   # or: 8 hf (hands-free)
 ```
 
 ## Deploy your own

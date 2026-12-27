@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { LayoutDashboard, LogOut } from 'lucide-react'
 import type { Topic, User } from './types'
 import { clearToken, fetchCurrentUser, fetchTopics, getToken, loginUser, logoutUser, setToken } from './lib/api'
+import { cn } from './lib/utils'
 import { DEMO_EMAIL, DEMO_PASSWORD } from './lib/config'
 import { navigate, usePathname } from './lib/router'
 import { Dashboard } from './components/Dashboard'
@@ -87,8 +88,17 @@ export function App() {
     }
   }
 
+  const inSession = Boolean(user && selectedTopic && !isAdminRoute && !isCheckingAuth)
+
   return (
-    <div className="flex min-h-dvh flex-col text-slate-deep">
+    // A live session is an app screen, not a page: lock it to the viewport and let
+    // only the panels inside scroll. Everything else (landing, dashboard) scrolls normally.
+    <div
+      className={cn(
+        'flex flex-col text-slate-deep',
+        inSession ? 'h-dvh overflow-hidden' : 'min-h-dvh',
+      )}
+    >
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:font-bold focus:shadow-lift"
@@ -96,7 +106,7 @@ export function App() {
         Skip to content
       </a>
 
-      <header className="sticky top-0 z-40 border-b border-line/70 bg-cream/80 backdrop-blur-md">
+      <header className="sticky top-0 z-40 shrink-0 border-b border-line/70 bg-cream/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 sm:px-8">
           <button
             type="button"
@@ -172,7 +182,7 @@ export function App() {
         </div>
       </header>
 
-      <main id="main" className="flex flex-1 flex-col">
+      <main id="main" className={cn('flex flex-1 flex-col', inSession && 'min-h-0')}>
         {isCheckingAuth ? (
           <SoftLoader label="Waking up kastu…" />
         ) : isAdminRoute ? (

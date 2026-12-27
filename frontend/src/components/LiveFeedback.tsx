@@ -102,7 +102,7 @@ export function LiveFeedbackPanel({ messages, className }: { messages: ChatMessa
         className,
       )}
     >
-      <header className="flex items-center justify-between gap-3 bg-linear-to-r from-ember-soft via-gold-soft to-white px-5 py-3.5">
+      <header className="flex shrink-0 items-center justify-between gap-3 bg-linear-to-r from-ember-soft via-gold-soft to-white px-4 py-2.5 sm:px-5 md:py-3.5">
         <h2 id="feedback-heading" className="flex items-center gap-2 font-display text-lg font-semibold text-slate-deep">
           <Emoji name="tip" icon={Lightbulb} className="h-6 w-6" iconClassName="text-ember-ink" />
           Live feedback
@@ -119,7 +119,7 @@ export function LiveFeedbackPanel({ messages, className }: { messages: ChatMessa
         </span>
       </header>
 
-      <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-4 py-4" aria-live="polite">
+      <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-3 py-3 sm:px-4 md:py-4" aria-live="polite">
         {/* latest sentence */}
         {lastUser?.checking ? (
           <div className="rounded-2xl border border-line p-4" role="status">
@@ -177,7 +177,7 @@ export function LiveFeedbackPanel({ messages, className }: { messages: ChatMessa
         )}
 
         {earlier.length > 0 && (
-          <div>
+          <div className="max-md:hidden">
             <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-soft">Earlier this session</p>
             <ul className="space-y-1.5">
               {earlier.flatMap((t) =>
