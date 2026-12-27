@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { LogOut } from 'lucide-react'
 import type { Topic, User } from './types'
-import { clearToken, fetchCurrentUser, getToken, loginUser, logoutUser, setToken } from './lib/api'
+import { clearToken, fetchCurrentUser, fetchTopics, getToken, loginUser, logoutUser, setToken } from './lib/api'
 import { DEMO_EMAIL, DEMO_PASSWORD } from './lib/config'
 import { Dashboard } from './components/Dashboard'
 import { Landing } from './components/Landing'
@@ -52,13 +52,19 @@ export function App() {
     setSelectedTopic(null)
   }
 
+  // Live demo: sign in with the shared demo account and drop straight into a
+  // beginner-friendly session, so a visitor is talking to kastu in one click.
   const handleDemo = async () => {
     setDemoError(null)
     setIsDemoLoading(true)
     try {
       const resp = await loginUser(DEMO_EMAIL, DEMO_PASSWORD)
       setToken(resp.token)
+      const topic = await fetchTopics()
+        .then((topics) => topics.find((t) => t.id === 'daily-life') ?? topics[0] ?? null)
+        .catch(() => null)
       setUser({ userId: resp.userId, email: DEMO_EMAIL })
+      if (topic) setSelectedTopic(topic)
     } catch {
       setDemoError('The demo account isn’t available right now. You can create a free account instead.')
     } finally {
@@ -102,12 +108,25 @@ export function App() {
               <div className="flex items-center gap-2">
                 <button
                   type="button"
+                  onClick={handleDemo}
+                  disabled={isDemoLoading}
+                  className="btn-primary px-4 py-2 text-sm"
+                  aria-label="Start a live demo session"
+                >
+                  <span className="relative flex h-2 w-2" aria-hidden="true">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-75 motion-reduce:animate-none" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-gold" />
+                  </span>
+                  <span>{isDemoLoading ? 'Starting…' : 'Live demo'}</span>
+                </button>
+                <button
+                  type="button"
                   onClick={() => setAuthMode('login')}
                   className="rounded-full px-3.5 py-2 text-sm font-bold text-slate transition-colors hover:text-ember-ink"
                 >
                   Sign in
                 </button>
-                <button type="button" onClick={() => setAuthMode('register')} className="btn-primary hidden px-4 py-2 text-sm sm:inline-flex">
+                <button type="button" onClick={() => setAuthMode('register')} className="btn-secondary hidden px-4 py-2 text-sm sm:inline-flex">
                   Create account
                 </button>
               </div>

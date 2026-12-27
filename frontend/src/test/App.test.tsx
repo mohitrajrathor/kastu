@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import App from '../App'
-import { jsonResponse } from './mocks'
+import { MockWebSocket, jsonResponse } from './mocks'
 
 const TOPICS = [
   {
@@ -24,7 +24,8 @@ describe('App landing and auth', () => {
   it('renders the landing hero with demo, sign-in and create-account actions', () => {
     render(<App />)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Speak English with confidence.')
-    expect(screen.getAllByRole('button', { name: /Try the demo/ }).length).toBeGreaterThan(0)
+    expect(screen.getByRole('button', { name: 'Start a live demo session' })).toBeInTheDocument()
+    expect(screen.getAllByRole('button', { name: /Start live demo/ }).length).toBe(2)
     expect(screen.getAllByRole('button', { name: 'Sign in' }).length).toBeGreaterThan(0)
     expect(screen.getAllByRole('button', { name: 'Create account' }).length).toBeGreaterThan(0)
     expect(screen.getByText('How it works')).toBeInTheDocument()
@@ -51,7 +52,7 @@ describe('App landing and auth', () => {
     expect(screen.getByRole('button', { name: 'Create Account' })).toBeInTheDocument()
   })
 
-  it('logs into the demo account with one click and shows the dashboard', async () => {
+  it('live demo logs in with one click and opens a voice session', async () => {
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const url = String(input)
       if (url.endsWith('/api/auth/login')) return jsonResponse({ userId: 'u-dev', token: 'tok', expiresIn: 3600 })
@@ -60,11 +61,13 @@ describe('App landing and auth', () => {
     })
     vi.stubGlobal('fetch', fetchMock)
 
-    render(<App />)
-    fireEvent.click(screen.getAllByRole('button', { name: /Try the demo/ })[0])
+    vi.stubGlobal('WebSocket', MockWebSocket)
 
-    expect(await screen.findByText('What shall we talk about?')).toBeInTheDocument()
-    expect(await screen.findByText('Daily Life & Routines')).toBeInTheDocument()
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: 'Start a live demo session' }))
+
+    expect(await screen.findByRole('heading', { name: 'Daily Life & Routines' })).toBeInTheDocument()
+    expect(screen.queryByText('What shall we talk about?')).toBeNull()
     expect(localStorage.getItem('kastu_token')).toBe('tok')
     const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit]
     expect(JSON.parse(String(init.body))).toEqual({ email: 'dev@kastu.ai', password: 'Password123!' })
@@ -73,7 +76,7 @@ describe('App landing and auth', () => {
   it('shows a friendly message when the demo login fails', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({ detail: 'nope' }, 401)))
     render(<App />)
-    fireEvent.click(screen.getAllByRole('button', { name: /Try the demo/ })[0])
+    fireEvent.click(screen.getAllByRole('button', { name: /Start live demo/ })[0])
     await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent(/demo account isn’t available/))
   })
 })

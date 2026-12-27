@@ -1,15 +1,13 @@
 # CI for kastu: backend (uv: ruff, mypy, pytest), frontend (npm: lint, test, build)
 # and a no-push Docker build of the Cloud Run backend image.
 #
-# Triggers: every PR, pushes to non-main branches, manual runs. Pushes to main
+# Triggers: every PR and manual runs (branch pushes would duplicate the PR run). Pushes to main
 # are covered by deploy.yml, which calls this workflow via `workflow_call` so the
 # exact same checks gate every production deploy (and main isn't checked twice).
 name: CI
 
 on:
   pull_request:
-  push:
-    branches-ignore: [main]
   workflow_dispatch:
   workflow_call:
 
