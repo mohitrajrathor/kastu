@@ -1,0 +1,7 @@
+# Vercel CLI upload filter (scripts/deploy-frontend.sh deploys from the repo root
+# with Root Directory = frontend). Only frontend/ sources are needed.
+/*
+!/frontend
+/frontend/node_modules
+/frontend/dist
+/frontend/.vercel

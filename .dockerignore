@@ -1,27 +1,15 @@
-# Git
-.git
-.gitignore
+# Build context is the repo root, but the image only needs backend/pyproject.toml,
+# backend/uv.lock and backend/app. Allow-list those and ignore everything else.
+*
+!backend/pyproject.toml
+!backend/uv.lock
+!backend/app/
 
-# Python / Virtualenv
-__pycache__/
-*.py[cod]
-*$py.class
-backend/.venv/
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-
-# Node / Frontend
-frontend/node_modules/
-frontend/dist/
-.npm/
-
-# Environment files and credentials
-.env
-.env.*
-!.env.example
-
-# IDE / OS files
-.DS_Store
-.vscode/
-.idea/
+# Re-exclude junk inside the allowed paths
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.env
+**/.env.*
