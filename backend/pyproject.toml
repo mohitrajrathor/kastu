@@ -1,32 +1,27 @@
 [project]
 name = "backend"
 version = "0.1.0"
-description = "Add your description here"
+description = "Kastu spoken-English voice agent backend (FastAPI + Groq + Firestore)"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "amazon-transcribe>=0.6.4",
     "bcrypt>=5.0.0",
-    "boto3>=1.43.103",
     "email-validator>=2.3.0",
     "fastapi>=0.141.1",
-    "httpx>=0.28.1",
-    "langchain-aws>=1.7.9",
-    "langchain-core>=1.6.5",
-    "langgraph>=1.2.2",
+    "google-cloud-firestore>=2.34.3",
+    "httpx[http2]>=0.28.1",
     "pydantic>=2.13.5",
     "pydantic-settings>=2.15.0",
     "pyjwt>=2.15.1",
     "uvicorn[standard]>=0.54.0",
-    "websockets>=17.1",
 ]
 
 [dependency-groups]
 dev = [
-    "moto>=5.2.3",
     "mypy>=2.3.1",
     "pytest>=9.1.1",
     "pytest-asyncio>=1.4.0",
+    "ruff>=0.17.8",
 ]
 
 [tool.mypy]
@@ -36,3 +31,14 @@ check_untyped_defs = true
 [tool.pytest.ini_options]
 pythonpath = ["."]
 
+
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "ASYNC"]
+ignore = ["B008", "E501", "ASYNC109"]  # long strings are fine; formatter handles code width
