@@ -32,6 +32,9 @@ class TurnOptions:
     tts_concurrency: int = 2  # sentences synthesized ahead of playback
     history_messages: int = 6
     max_tts_chars: int = 200
+    # Groq TTS free tier is ~100 requests/day/key. Speak the first sentence alone
+    # (fast first audio), then pack the rest into as few <=max_tts_chars calls as possible.
+    batch_tts: bool = True
 
 
 @dataclass
@@ -192,11 +195,24 @@ class Turn:
             chunker = SentenceChunker(max_chars=self.opts.max_tts_chars)
             sentences: list[str] = []
 
+            pending: list[str] = []  # sentences waiting to be packed into one TTS call
+
+            def flush_pending() -> None:
+                if pending:
+                    self._enqueue_tts(queue, " ".join(pending))
+                    pending.clear()
+
             async def on_sentence(s: str) -> None:
                 sentences.append(s)
                 await self.emit({"type": "agent_text", "text": s, "isFinal": False})
-                if self.opts.per_sentence_tts:
+                if not self.opts.per_sentence_tts:
+                    return
+                if not self.opts.batch_tts or len(sentences) == 1:
                     self._enqueue_tts(queue, s)
+                    return
+                if pending and len(" ".join([*pending, s])) > self.opts.max_tts_chars:
+                    flush_pending()
+                pending.append(s)
 
             messages: list[Message] = [{"role": "system", "content": system_prompt}]
             messages += history[-self.opts.history_messages :]
@@ -220,6 +236,7 @@ class Turn:
 
             if not sentences:  # model returned nothing
                 await on_sentence(FALLBACK_REPLY)
+            flush_pending()
             reply = " ".join(sentences)
             if not self.opts.per_sentence_tts:
                 for part in split_long(clean_for_speech(reply), self.opts.max_tts_chars):

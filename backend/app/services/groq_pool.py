@@ -181,6 +181,11 @@ class KeyPool:
         ks.cooldown_until[model] = self._clock() + cooldown
         logger.warning("Groq 429 on %s for model %s; cooling down %.1fs", ks.key_id, model, cooldown)
 
+    def mark_model_blocked(self, ks: KeyState, model: str, code: str) -> None:
+        ks.errors += 1
+        ks.cooldown_until[model] = self._clock() + MODEL_BLOCK_S
+        logger.error("Groq %s on %s for model %s; skipping this key for that model", code, ks.key_id, model)
+
     def mark_unauthorized(self, ks: KeyState) -> None:
         ks.disabled = True
         logger.error("Groq 401 on %s; key disabled", ks.key_id)
@@ -211,6 +216,18 @@ class KeyPool:
 
 
 # --------------------------------------------------------------------------- client
+
+
+KEY_MODEL_BLOCKED_CODES = {"model_terms_required", "model_not_found", "model_permission_blocked"}
+MODEL_BLOCK_S = 3600.0  # re-check hourly, e.g. after terms are accepted
+
+
+def _error_code(resp: httpx.Response) -> str:
+    try:
+        err = resp.json().get("error")
+        return str(err.get("code", "")) if isinstance(err, dict) else ""
+    except (ValueError, AttributeError):
+        return ""
 
 
 def _error_message(resp: httpx.Response) -> str:
@@ -297,6 +314,12 @@ class GroqClient:
                 continue
             if resp.status_code == 401:
                 self.pool.mark_unauthorized(ks)
+                prev = ks
+                continue
+            if resp.status_code in (400, 403, 404) and _error_code(resp) in KEY_MODEL_BLOCKED_CODES:
+                # This key's account can't use this model (terms not accepted, no access).
+                # Other keys may be fine, so park the pair and fail over.
+                self.pool.mark_model_blocked(ks, model, _error_code(resp))
                 prev = ks
                 continue
             ks.errors += 1

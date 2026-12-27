@@ -50,8 +50,10 @@ def build_groq_services(
 ) -> tuple[STTService, ReplyLLM, GrammarChecker, TTSService]:
     return (
         GroqWhisperSTT(client, settings.groq_stt_model, settings.groq_stt_prompt),
-        GroqReplyLLM(client, settings.groq_chat_model),
-        GroqGrammarChecker(client, settings.groq_grammar_model),
+        GroqReplyLLM(client, settings.groq_chat_model, reasoning_effort=settings.groq_chat_reasoning_effort),
+        GroqGrammarChecker(
+            client, settings.groq_grammar_model, reasoning_effort=settings.groq_grammar_reasoning_effort
+        ),
         GroqTTS(client, settings.groq_tts_model, settings.groq_tts_voice),
     )
 

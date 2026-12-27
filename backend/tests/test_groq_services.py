@@ -47,11 +47,11 @@ async def test_reply_llm_streams_deltas() -> None:
 
     def handler(request: httpx.Request) -> httpx.Response:
         body = json.loads(request.content)
-        assert body["model"] == "llama-3.1-8b-instant" and body["stream"] is True
+        assert body["model"] == "qwen/qwen3.8-27b" and body["stream"] is True
         return httpx.Response(200, content=sse.encode(), headers={"content-type": "text/event-stream"})
 
     c = client_for(handler)
-    llm = GroqReplyLLM(c, "llama-3.1-8b-instant")
+    llm = GroqReplyLLM(c, "qwen/qwen3.8-27b")
     out = [d async for d in llm.stream_reply([{"role": "user", "content": "hi"}])]
     await c.aclose()
     assert "".join(out) == "Hi there!"
@@ -70,11 +70,11 @@ async def test_grammar_json_mode() -> None:
     def handler(request: httpx.Request) -> httpx.Response:
         body = json.loads(request.content)
         assert body["response_format"] == {"type": "json_object"}
-        assert body["model"] == "llama-3.3-70b-versatile"
+        assert body["model"] == "openai/gpt-oss-120b"
         return httpx.Response(200, json={"choices": [{"message": {"content": content}}]})
 
     c = client_for(handler)
-    res = await GroqGrammarChecker(c, "llama-3.3-70b-versatile").check("I goes to office daily")
+    res = await GroqGrammarChecker(c, "openai/gpt-oss-120b").check("I goes to office daily")
     await c.aclose()
     assert [r.corrected for r in res] == ["I go"]
 
@@ -99,3 +99,30 @@ async def test_tts_returns_wav_and_rejects_non_wav() -> None:
     with pytest.raises(GroqAPIError):
         await tts.synthesize("bad")
     await c.aclose()
+
+
+async def test_reasoning_effort_is_sent_only_when_configured() -> None:
+    seen: list[dict[str, object]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(json.loads(request.content))
+        return httpx.Response(200, json={"choices": [{"message": {"content": '{"corrections": []}'}}]})
+
+    c = client_for(handler)
+    await GroqGrammarChecker(c, "openai/gpt-oss-120b", reasoning_effort="low").check("I goes to office")
+    await GroqGrammarChecker(c, "openai/gpt-oss-120b").check("I goes to office")
+    await c.aclose()
+    assert seen[0]["reasoning_effort"] == "low"
+    assert "reasoning_effort" not in seen[1]
+
+
+def test_overlapping_corrections_keep_the_widest() -> None:
+    raw = {
+        "corrections": [
+            {"original": "I am working here since five years", "corrected": "I have been working here for five years"},
+            {"original": "since five years", "corrected": "for five years"},
+            {"original": "many vegetable", "corrected": "many vegetables"},
+        ]
+    }
+    out = parse_corrections(raw)
+    assert [c.original for c in out] == ["I am working here since five years", "many vegetable"]

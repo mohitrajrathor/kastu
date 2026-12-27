@@ -48,6 +48,6 @@ The script prints a markdown report and writes `scripts/bench_results.json`.
 ## Groq models (defaults, all env-configurable)
 
 - STT: `whisper-large-v3-turbo` (`language=en`, with an Indian-English prompt hint)
-- Reply: `llama-3.1-8b-instant` (streamed)
-- Grammar: `llama-3.3-70b-versatile` (JSON mode)
+- Reply: `qwen/qwen3.8-27b` (streamed, reasoning off)
+- Grammar: `openai/gpt-oss-120b` (JSON mode, low reasoning)
 - TTS: `canopylabs/orpheus-v1-english`, voice `hannah`, WAV output. Input is limited to 200 chars and the model is a preview model.
