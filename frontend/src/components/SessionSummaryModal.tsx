@@ -11,6 +11,7 @@ interface SessionSummaryModalProps {
   turnCount: number
   corrections: GrammarCorrection[]
   onClose: () => void
+  closeLabel?: string
 }
 
 function encouragement(turns: number, tips: number): string {
@@ -25,6 +26,7 @@ export function SessionSummaryModal({
   turnCount,
   corrections,
   onClose,
+  closeLabel = 'Back to Topics',
 }: SessionSummaryModalProps) {
   const stats = [
     { label: 'Duration', value: formatDuration(durationSeconds), emoji: 'star' as const, icon: Clock },
@@ -80,7 +82,7 @@ export function SessionSummaryModal({
             )}
 
             <button type="button" onClick={onClose} className="btn-primary w-full py-3.5 text-base">
-              Back to Topics
+              {closeLabel}
             </button>
           </div>
         </Dialog.Content>

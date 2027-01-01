@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import type { VocabSuggestion, VoiceMode } from '../types/learning'
 import type {
   ChatMessage,
   ClientMessage,
@@ -60,6 +61,31 @@ export interface Notice {
 export interface SessionSummary {
   durationSeconds: number
   turnCount: number
+  /** the id sent in session_start; the practice `voice` step posts it back */
+  sessionId: string
+}
+
+/** Server clock for time-bound sessions; `at` is when the client received it. */
+export interface SessionTimer {
+  elapsedSec: number
+  limitSec: number
+  at: number
+}
+
+export interface SessionEnding {
+  reason: 'time_up' | 'free_limit' | string
+}
+
+/** Codes after which reconnecting would just fail again. */
+const BLOCKING_ERROR_CODES = new Set(['PRO_REQUIRED', 'NOT_FOUND', 'BAD_REQUEST'])
+
+/** lowercase, no punctuation, single spaces: used to match self-corrections */
+export function normalizePhrase(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s']/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
 }
 
 const PING_INTERVAL_MS = 25_000
@@ -109,10 +135,14 @@ function parseServerMessage(raw: string): ServerMessage | null {
 
 interface UseVoiceSessionOptions {
   userId: string
-  topicId: string
+  topicId?: string
+  mode?: VoiceMode
+  practiceId?: string
+  scenarioId?: string
+  attemptId?: string
 }
 
-export function useVoiceSession({ userId, topicId }: UseVoiceSessionOptions) {
+export function useVoiceSession({ userId, topicId, mode: sessionMode = 'free', practiceId, scenarioId, attemptId }: UseVoiceSessionOptions) {
   const [serverState, setServerState] = useState<VoiceState>('IDLE')
   const [isRecording, setIsRecording] = useState(false)
   const [isPlaying, setIsPlaying] = useState(false)
@@ -133,6 +163,11 @@ export function useVoiceSession({ userId, topicId }: UseVoiceSessionOptions) {
   const [hfReady, setHfReady] = useState(false)
   const [hfMuted, setHfMuted] = useState(false)
   const [hfHearing, setHfHearing] = useState(false)
+  const [timer, setTimer] = useState<SessionTimer | null>(null)
+  const [ending, setEnding] = useState<SessionEnding | null>(null)
+  const [vocabUsed, setVocabUsed] = useState<string[]>([])
+  const [selfCorrectedCount, setSelfCorrectedCount] = useState(0)
+  const [proRequired, setProRequired] = useState(false)
 
   const wsRef = useRef<WebSocket | null>(null)
   const playerRef = useRef<AudioPlayer | null>(null)
@@ -160,6 +195,12 @@ export function useVoiceSession({ userId, topicId }: UseVoiceSessionOptions) {
   const dropSegmentRef = useRef(false)
   /** latest prefs for VAD callbacks; kept in sync by updatePrefs */
   const prefsRef = useRef(prefs)
+  /** the server is wrapping up (session_ending): no new learner turns */
+  const serverEndingRef = useRef(false)
+  /** a PRO_REQUIRED / NOT_FOUND style error: don't reconnect */
+  const blockedRef = useRef(false)
+  /** stops hands-free / recording (set once those callbacks exist) */
+  const closeInputRef = useRef<(releaseStream: boolean) => void>(() => undefined)
 
   const updateServerState = useCallback((s: VoiceState) => {
     serverStateRef.current = s
@@ -184,9 +225,10 @@ export function useVoiceSession({ userId, topicId }: UseVoiceSessionOptions) {
         prev ?? {
           durationSeconds: Math.round((Date.now() - started) / 1000),
           turnCount: userTurnsRef.current,
+          sessionId,
         },
     )
-  }, [])
+  }, [sessionId])
 
   // ---- audio player (one AudioContext for the whole session) ----
   useEffect(() => {
@@ -304,10 +346,11 @@ export function useVoiceSession({ userId, topicId }: UseVoiceSessionOptions) {
           break
         case 'suggestion': {
           const corrections = Array.isArray(msg.corrections) ? msg.corrections : []
+          const suggestions: VocabSuggestion[] = Array.isArray(msg.suggestions) ? msg.suggestions.slice(0, 2) : []
           const userId = lastUserMsgIdRef.current
           if (userId) {
             setMessages((prev) =>
-              prev.map((m) => (m.id === userId ? { ...m, corrections, checking: false } : m)),
+              prev.map((m) => (m.id === userId ? { ...m, corrections, suggestions, checking: false } : m)),
             )
           }
           if (corrections.length > 0) setAllCorrections((prev) => [...prev, ...corrections])
@@ -333,11 +376,56 @@ export function useVoiceSession({ userId, topicId }: UseVoiceSessionOptions) {
         case 'session_summary':
           if (summaryTimerRef.current) clearTimeout(summaryTimerRef.current)
           summaryTimerRef.current = null
+          // the server may end a time-bound session by itself: don't reconnect after it closes
+          endingRef.current = true
+          setIsEnding(true)
+          closeInputRef.current(true)
           setSummary({
             durationSeconds: Math.max(0, Number(msg.durationSeconds) || 0),
             turnCount: Math.max(0, Number(msg.turnCount) || userTurnsRef.current),
+            sessionId,
           })
           break
+        case 'session_timer': {
+          const limitSec = Number(msg.limitSec)
+          if (Number.isFinite(limitSec) && limitSec > 0) {
+            setTimer({ elapsedSec: Math.max(0, Number(msg.elapsedSec) || 0), limitSec, at: Date.now() })
+          }
+          break
+        }
+        case 'session_ending':
+          serverEndingRef.current = true
+          closeInputRef.current(false)
+          setEnding({ reason: msg.reason || 'time_up' })
+          break
+        case 'vocab_used': {
+          const word = String(msg.word ?? '').trim().toLowerCase()
+          if (word) setVocabUsed((prev) => (prev.includes(word) ? prev : [...prev, word]))
+          break
+        }
+        case 'self_corrected': {
+          const original = normalizePhrase(String(msg.original ?? ''))
+          const corrected = normalizePhrase(String(msg.corrected ?? ''))
+          setSelfCorrectedCount((n) => n + 1)
+          setMessages((prev) => {
+            for (let i = prev.length - 1; i >= 0; i--) {
+              const m = prev[i]
+              if (m.sender !== 'user' || !m.corrections?.length) continue
+              const idx = m.corrections.findIndex(
+                (c) =>
+                  !c.selfCorrected &&
+                  normalizePhrase(c.corrected) === corrected &&
+                  (!original || normalizePhrase(c.original) === original),
+              )
+              if (idx < 0) continue
+              const next = [...prev]
+              next[i] = { ...m, corrections: m.corrections.map((c, j) => (j === idx ? { ...c, selfCorrected: true } : c)) }
+              return next
+            }
+            return prev
+          })
+          break
+        }
         case 'error':
           {
             const userId = lastUserMsgIdRef.current
@@ -347,7 +435,9 @@ export function useVoiceSession({ userId, topicId }: UseVoiceSessionOptions) {
               )
             }
           }
-          setNotice({ tone: 'error', text: friendlyErrorMessage(msg.code, msg.message) })
+          if (BLOCKING_ERROR_CODES.has(msg.code)) blockedRef.current = true
+          if (msg.code === 'PRO_REQUIRED') setProRequired(true)
+          else setNotice({ tone: 'error', text: friendlyErrorMessage(msg.code, msg.message) })
           if (!wantRecordingRef.current && (player?.isDrained ?? true)) updateServerState('IDLE')
           break
         case 'pong':
@@ -394,7 +484,11 @@ export function useVoiceSession({ userId, topicId }: UseVoiceSessionOptions) {
         attempts = 0
         setConnection('open')
         setNotice((n) => (n?.retry ? null : n))
-        ws.send(JSON.stringify({ type: 'session_start', topic: topicId, sessionId } satisfies ClientMessage))
+        const start: ClientMessage =
+          sessionMode === 'free'
+            ? { type: 'session_start', topic: topicId, sessionId }
+            : { type: 'session_start', topic: topicId, sessionId, mode: sessionMode, practiceId, scenarioId, attemptId }
+        ws.send(JSON.stringify(start))
         if (pingTimer) clearInterval(pingTimer)
         pingTimer = setInterval(() => {
           if (ws.readyState === WebSocket.OPEN) {
@@ -419,8 +513,12 @@ export function useVoiceSession({ userId, topicId }: UseVoiceSessionOptions) {
         pingTimer = null
         if (wsRef.current === ws) wsRef.current = null
         if (disposed) return
-        if (endingRef.current) {
+        if (endingRef.current || serverEndingRef.current) {
           showLocalSummary()
+          return
+        }
+        if (blockedRef.current) {
+          setConnection('failed')
           return
         }
         // an utterance in flight can't be delivered any more
@@ -464,7 +562,7 @@ export function useVoiceSession({ userId, topicId }: UseVoiceSessionOptions) {
       }
       if (wsRef.current === socket) wsRef.current = null
     }
-  }, [userId, topicId, sessionId, connectEpoch, updateServerState, showLocalSummary])
+  }, [userId, topicId, sessionMode, practiceId, scenarioId, attemptId, sessionId, connectEpoch, updateServerState, showLocalSummary])
 
   // ---- microphone ----
   const releaseMicAnalyser = useCallback(() => {
@@ -531,7 +629,7 @@ export function useVoiceSession({ userId, topicId }: UseVoiceSessionOptions) {
   )
 
   const startRecording = useCallback(async () => {
-    if (wantRecordingRef.current || endingRef.current) return
+    if (wantRecordingRef.current || endingRef.current || serverEndingRef.current) return
     const ws = wsRef.current
     if (!ws || ws.readyState !== WebSocket.OPEN) {
       setNotice({ tone: 'info', text: 'Still connecting to kastu — one moment…' })
@@ -685,7 +783,7 @@ export function useVoiceSession({ userId, topicId }: UseVoiceSessionOptions) {
           dropSegmentRef.current = false
           hearingRef.current = false
           setHfHearing(false)
-          if (dropped || endingRef.current) return
+          if (dropped || endingRef.current || serverEndingRef.current) return
           const sock = wsRef.current
           if (durationMs < MIN_UTTERANCE_MS || !sock || sock.readyState !== WebSocket.OPEN) {
             if (serverStateRef.current === 'LISTENING') updateServerState('IDLE')
@@ -784,7 +882,18 @@ export function useVoiceSession({ userId, topicId }: UseVoiceSessionOptions) {
     }
   }, [send, sessionId, showLocalSummary, stopHandsFree, stopMicStream, stopRecording])
 
+  // The server wraps up a time-bound session by itself: close the mic.
+  useEffect(() => {
+    closeInputRef.current = (releaseStream: boolean) => {
+      stopHandsFree()
+      stopRecording(true)
+      if (releaseStream) stopMicStream()
+    }
+  }, [stopHandsFree, stopRecording, stopMicStream])
+
   const retryConnection = useCallback(() => {
+    blockedRef.current = false
+    setProRequired(false)
     setNotice(null)
     setConnection('connecting')
     setConnectEpoch((e) => e + 1)
@@ -881,5 +990,11 @@ export function useVoiceSession({ userId, topicId }: UseVoiceSessionOptions) {
     endSession,
     retryConnection,
     dismissNotice,
+    sessionId,
+    timer,
+    ending,
+    vocabUsed,
+    selfCorrectedCount,
+    proRequired,
   }
 }

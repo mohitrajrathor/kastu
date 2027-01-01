@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { AlertTriangle, ArrowLeft, LogIn, Radio, RefreshCw, ShieldAlert } from 'lucide-react'
 import type { User } from '../types'
 import type { AdminOverview } from '../types/admin'
@@ -19,6 +19,8 @@ import {
   TopicsCard,
   Trends,
 } from './sections'
+
+const LearningTab = lazy(() => import('./LearningTab'))
 
 const RANGES = [7, 14, 30] as const
 type RangeDays = (typeof RANGES)[number]
@@ -194,7 +196,7 @@ function AdminDashboard({ user, onSignIn }: { user: User; onSignIn: () => void }
   const data = state.status === 'ready' ? state.data : state.status === 'error' ? state.data : undefined
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-5 pb-20 pt-8 sm:px-8">
+    <div className="mx-auto w-full max-w-6xl px-5 pb-20 pt-6 sm:px-8">
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="eyebrow">Admin</p>
@@ -332,5 +334,65 @@ export default function AdminPage({ user, onSignIn }: AdminPageProps) {
     )
   }
   if (user.role !== 'admin') return <Forbidden email={user.email} />
-  return <AdminDashboard key={user.userId} user={user} onSignIn={onSignIn} />
+  return <AdminTabs key={user.userId} user={user} onSignIn={onSignIn} />
+}
+
+type AdminTab = 'usage' | 'learning'
+const TABS: { id: AdminTab; label: string }[] = [
+  { id: 'usage', label: 'Usage & health' },
+  { id: 'learning', label: 'Learning' },
+]
+
+function AdminTabs({ user, onSignIn }: { user: User; onSignIn: () => void }) {
+  const [tab, setTab] = useState<AdminTab>('usage')
+  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
+    e.preventDefault()
+    const i = TABS.findIndex((t) => t.id === tab)
+    const next = TABS[(i + (e.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length]
+    setTab(next.id)
+    document.getElementById(`admin-tab-${next.id}`)?.focus()
+  }
+  return (
+    <>
+      <div className="mx-auto w-full max-w-6xl px-5 pt-6 sm:px-8">
+        <div role="tablist" aria-label="Admin sections" onKeyDown={onKey} className="inline-flex rounded-full border border-line bg-white/80 p-1">
+          {TABS.map((t) => (
+            <button
+              key={t.id}
+              id={`admin-tab-${t.id}`}
+              type="button"
+              role="tab"
+              aria-selected={tab === t.id}
+              aria-controls={`admin-panel-${t.id}`}
+              tabIndex={tab === t.id ? 0 : -1}
+              onClick={() => setTab(t.id)}
+              className={cn(
+                'rounded-full px-4 py-1.5 text-xs font-bold transition-colors',
+                tab === t.id ? 'bg-slate-deep text-white' : 'text-slate hover:bg-sand',
+              )}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div role="tabpanel" id={`admin-panel-${tab}`} aria-labelledby={`admin-tab-${tab}`}>
+        {tab === 'usage' ? (
+          <AdminDashboard user={user} onSignIn={onSignIn} />
+        ) : (
+          <div className="mx-auto w-full max-w-6xl px-5 pb-20 pt-6 sm:px-8">
+            <div className="mb-6">
+              <p className="eyebrow">Admin</p>
+              <h1 className="font-display text-3xl font-semibold tracking-tight text-slate-deep sm:text-4xl">Learning</h1>
+              <p className="mt-1 text-sm text-slate-soft">Practice funnel, learner plans and difficulty recalibration.</p>
+            </div>
+            <Suspense fallback={<div className="h-40 animate-pulse rounded-3xl bg-sand/80" role="status" aria-label="Loading" />}>
+              <LearningTab />
+            </Suspense>
+          </div>
+        )}
+      </div>
+    </>
+  )
 }
