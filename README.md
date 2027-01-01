@@ -122,6 +122,23 @@ Some details that took more than one try:
 - **Key rotation.** `GROQ_API_KEYS` takes several keys. A 429 only cools down that key *for that model* (using Groq's `retry-after` / `x-ratelimit-reset-*` headers) and the request is retried on the next key immediately. A 401 disables the key. If a key's account can't use a model, that key is skipped for that model only.
 - **Graceful degradation.** If TTS fails, the browser reads the sentence aloud with `speechSynthesis` (an Indian-English voice if one is installed). If the LLM fails, you get a short "could you say that again?" instead of silence.
 
+## The daily practice app
+
+Free conversation is a good warm-up, but learners kept asking what to talk *about*. So kastu now has a short daily routine built around one article, about fifteen minutes end to end.
+
+- **Level check-in.** Ten timed vocabulary questions that get harder or easier as you answer, a short article you summarise in your own words, and a 90-second chat. It places you on a 1 to 5 scale (Starter to Advanced, roughly A2 to C2) and picks articles at that level.
+- **Article feed.** Current affairs, management, tips and short case studies written for Indian learners, each tagged with a difficulty and a reading time. Every card has a **Practice** button.
+- **Eight steps per article:** key words (mark the ones you're still learning), useful phrases, read, comprehension questions, a written summary with feedback, a talk with the tutor about the article, a quiz built partly from your own conversation, and a one-minute Word Sprint. Steps unlock in order, and you can skip the talk or the game.
+- **The tutor in practice mode** speaks first, asks about the article one question at a time, and tries to get you to use that day's words. A timer wraps the talk up with a closing line instead of cutting you off. Corrections still go to the screen, and the newest one stays hidden for a moment so you get a chance to fix it yourself. The tutor keeps a short memory of your last few sessions.
+- **Review.** Words, phrases and your own corrected sentences go into a spaced-repetition deck (SM-2). Space flips a card, 1 to 4 grades it.
+- **Scenarios and lessons.** Role-plays for real moments (an interview panel, a civil services board, a stand-up, rescheduling a doctor's appointment, small talk at a wedding), plus short lessons on introductions, opinions, appointments and similar everyday situations.
+- **Games and community.** Word Sprint and Phrase Match with daily, weekly and all-time leaderboards, a weekly shared challenge, and a feed of streak milestones and personal bests. Anyone can turn off "show me in the community".
+- **Progress.** Streak, minutes and words spoken, mistakes per 100 words over 30 days, mistake types, vocabulary mastered, quiz accuracy, reading speed and writing scores.
+- **Share with Claude or ChatGPT.** Settings gives you a private link to a small read-only MCP server (`/mcp/<token>`, Streamable HTTP). Add it as a custom connector and the assistant can read your progress, recent mistakes and vocabulary and give you advice. You can revoke the link at any time.
+- **Free and Pro.** Everything above is free. Free accounts get 3 minutes a day of tutor time in practice talks and scenarios, and Pro gets full 8-minute practice talks and 5-minute scenarios. There are no payments yet: new accounts can start a 7-day trial, and an admin can set plans by hand.
+
+**Where the content comes from.** The word list follows the topics and roots of the first chapters of a well-known vocabulary book, and the lessons follow the everyday situations in a spoken-English course book. Every definition, example, article and exercise is written from scratch. I checked all of it against both books for shared 7-word runs. The only matches were a handful of stock questions like "What are you up to these days?", which is the point of a phrase lesson. Each word, lesson and article carries a 1 to 5 difficulty tag. As people answer, kastu records accuracy and time per item, and the admin **Learning** tab suggests a new tag when real results disagree with the authored one. Applying it stores an override in Firestore; the JSON files are never rewritten.
+
 ## Admin dashboard
 
 `/admin` (admin account only; the public demo account can never be admin) shows what a voice app actually costs and where it's fragile:
@@ -133,6 +150,7 @@ Some details that took more than one try:
 - remaining Groq quota per key and model, read from rate-limit headers, with reset countdowns
 - 429s absorbed by key rotation, TTS fallbacks, canned replies
 - popular topics and the most common grammar slips
+- a **Learning** tab: the practice funnel step by step, learner search with a plan editor, and difficulty recalibration
 
 ![admin dashboard](screenshots/admin.jpg)
 
@@ -183,15 +201,16 @@ Locally, storage defaults to in-memory. A demo account (`dev@kastu.ai` / `Passwo
 ### Tests
 
 ```bash
-cd backend  && uv run ruff check . && uv run mypy app && uv run pytest   # 73 tests
-cd frontend && npm run lint && npm run test && npm run build             # 47 tests
+cd backend  && uv run ruff check . && uv run mypy app && uv run pytest   # 139 tests
+cd frontend && npm run lint && npm run test && npm run build             # 117 tests
 cd backend  && uv run python scripts/bench.py --offline-only             # key-rotation sim
 ```
 
 The session is meant to fit on one screen however long the conversation gets, which unit tests can't really check. `frontend/scripts/layout_check.py` drives 20 real turns against the local mock stack, then resizes from 1920×1080 down to a 360×640 phone. At each size it fails if the page scrolls, if the newest message, the mic or the feedback panel is off-screen, if an older turn isn't dimmed, or if controls overlap. It saves a screenshot of every size so you can check them by eye:
 
 ```bash
-uv run --with playwright python frontend/scripts/layout_check.py 20 ptt   # or: 8 hf (hands-free)
+uv run --with playwright python frontend/scripts/layout_check.py 20 ptt        # or: 8 hf (hands-free)
+uv run --with playwright python frontend/scripts/layout_check.py 8 practice     # the talk step of a daily practice
 ```
 
 ## Deploy your own
@@ -210,5 +229,6 @@ After that, merging to `main` redeploys the backend through GitHub Actions, and 
 
 - A semantic end-of-turn model on top of the VAD, so "I went to the… umm…" isn't treated as finished.
 - Stream audio into STT while the user is still talking, to cut another ~200 ms.
-- A progress view for learners: which mistakes keep coming back across sessions.
+- Recalibrate difficulty automatically once enough people have answered, instead of waiting for an admin to apply it.
+- The Android app, and reading text from a photo (OCR) so learners can practise on their own material.
 - A paid TTS fallback with a daily budget cap, for when both free keys run out.
