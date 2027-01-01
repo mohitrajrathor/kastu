@@ -448,7 +448,6 @@ export function VoiceSession({
     proRequired,
   } = session
   const isFree = sessionMode === 'free'
-  const tutorFirst = !isFree
   // self-correction first: practice and scenario modes hide the fix for the newest sentence
   const selfCorrectFirst = sessionMode === 'practice' || sessionMode === 'scenario'
   const [revealed, setRevealed] = useState<ReadonlySet<string>>(() => new Set())
@@ -826,19 +825,8 @@ export function VoiceSession({
             {messages.length === 0 && !liveTranscript && !showThinking && (
               <div className="flex h-full min-h-[8rem] flex-col items-center justify-center text-center">
                 <Emoji name="mic" icon={ThrushMarkIcon} className="mb-3 h-12 w-12" />
-                {tutorFirst ? (
-                  <>
-                    <p className="font-display text-lg font-semibold text-slate-deep">kastu will start</p>
-                    <p className="mt-1 max-w-xs text-sm text-slate-soft">Listen to the first question, then answer when it’s your turn.</p>
-                  </>
-                ) : (
-                  <>
-                    <p className="font-display text-lg font-semibold text-slate-deep">Say hello to begin</p>
-                    <p className="mt-1 max-w-xs text-sm text-slate-soft">
-                      Try “Hi kastu, can we talk about {(topic?.title ?? 'your day').split(' & ')[0].toLowerCase()}?”
-                    </p>
-                  </>
-                )}
+                <p className="font-display text-lg font-semibold text-slate-deep">kastu will start</p>
+                <p className="mt-1 max-w-xs text-sm text-slate-soft">Listen to the first question, then answer when it’s your turn.</p>
               </div>
             )}
 

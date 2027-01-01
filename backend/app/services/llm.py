@@ -11,6 +11,7 @@ from typing import Any, Protocol
 
 from pydantic import BaseModel
 
+from app.services import persona
 from app.services.groq_pool import GroqClient
 
 logger = logging.getLogger(__name__)
@@ -44,16 +45,23 @@ Message = dict[str, str]
 FALLBACK_REPLY = "Sorry, I'm a little busy right now. Could you say that once more?"
 
 
-def build_reply_system_prompt(topic_title: str, prompt_context: str) -> str:
-    return (
-        "You are Kastu, a warm, patient spoken-English practice partner for learners in India.\n"
-        f"Conversation topic: {topic_title}. {prompt_context}\n"
-        "Rules:\n"
-        "- Reply in 1 to 3 short sentences (under 50 words) of natural, simple spoken English.\n"
-        "- Usually end with one open question that keeps the learner talking about the topic.\n"
-        "- Plain text only: no lists, markdown, emojis, brackets or stage directions.\n"
-        "- Never point out grammar mistakes; corrections are shown to the learner separately.\n"
-        "- If the learner goes off-topic or says something inappropriate, gently steer back to the topic."
+def build_reply_system_prompt(
+    topic_title: str,
+    prompt_context: str,
+    name: str = "",
+    level: int | None = None,
+    memory: list[Any] | None = None,
+) -> str:
+    """Free talk: Kastu as a teacher-companion on one topic."""
+    return "\n\n".join(
+        [
+            persona.IDENTITY,
+            f"Conversation topic: {topic_title}. {prompt_context}\n"
+            "If the learner wants to talk about something else, follow them; steer back gently only if "
+            "it becomes inappropriate.",
+            persona.learner_block(name, level, memory),
+            persona.teacher_rules(),
+        ]
     )
 
 

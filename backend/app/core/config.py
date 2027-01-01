@@ -77,6 +77,7 @@ class Settings(BaseSettings):
 
     # Learning app: content, plans and voice-session limits
     content_dir: str = ""  # default: app/content/data
+    free_talk_opening: bool = True  # kastu greets first in free talk (one extra LLM + TTS call)
     free_voice_seconds_per_day: int = 180  # free "taste" of the practice / scenario tutor
     practice_voice_seconds: int = 480  # Pro practice tutor session length
     scenario_voice_seconds: int = 300

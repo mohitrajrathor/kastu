@@ -40,6 +40,7 @@ from app.services.profiles import (
     update_profile,
 )
 from app.services.stats import bump_daily, tutor_seconds_today
+from app.services.storage import DEV_USER_ID
 from app.services.turn import Turn, TurnOptions
 from app.services.usage import field_part
 
@@ -106,6 +107,11 @@ class VoiceConnection:
         self.settings = services.settings
         self.email = str((claims or {}).get("email", ""))
         self.role = str((claims or {}).get("role", "user"))
+        # the shared public demo account: no cross-session memory (visitors would hear each other's)
+        self.is_demo = (
+            user_id == DEV_USER_ID or self.email.lower() == services.settings.dev_user_email.lower()
+        )
+        self.free_prompt: str | None = None
         self._send_lock = asyncio.Lock()
 
         self.session_id = str(uuid.uuid4())
@@ -279,7 +285,10 @@ class VoiceConnection:
         self._reset_mode(setup)
         self.services.usage.session_started(self.user_id, self.topic.id if setup is None else mode)
         if setup is None:
+            opening = await self._prepare_free()
             await self.emit({"type": "voice_state", "state": "IDLE"})
+            if opening is not None and data.get("greet", True) is not False:
+                self.turn_task = asyncio.create_task(self._run_opening(opening))
             return
         await self.emit(
             {
@@ -293,6 +302,29 @@ class VoiceConnection:
         await self.emit({"type": "session_timer", "elapsedSec": 0, "limitSec": setup.limit_sec})
         self.timer_task = asyncio.create_task(self._timer(setup.limit_sec))
         self.turn_task = asyncio.create_task(self._run_opening(setup))
+
+    async def _prepare_free(self) -> ModeSetup | None:
+        """Free talk: a prompt that knows the learner, and (if enabled) an ice-breaking greeting."""
+        name, level, memory = "", None, []
+        try:
+            profile = await get_profile(self.services.docs, self.user_id, self.email)
+            name = "" if self.is_demo else str(profile.get("displayName") or "")
+            level = profile.get("level")
+            memory = [] if self.is_demo else list(profile.get("memory") or [])
+        except Exception:
+            logger.exception("Profile lookup failed for free talk (user=%s)", self.user_id)
+        self.free_prompt = build_reply_system_prompt(
+            self.topic.title, self.topic.promptContext, name=name, level=level, memory=memory
+        )
+        if not self.settings.free_talk_opening:
+            return None
+        return ModeSetup(
+            mode="free",
+            system_prompt=self.free_prompt,
+            limit_sec=0,
+            opening_instruction=vm.OPENING_FREE,
+            title=self.topic.title,
+        )
 
     async def _prepare(self, mode: str, data: dict[str, Any]) -> ModeSetup:
         s = self.services
@@ -490,7 +522,7 @@ class VoiceConnection:
     def _system_prompt(self) -> str:
         if self.setup is not None:
             return self.setup.system_prompt
-        return build_reply_system_prompt(self.topic.title, self.topic.promptContext)
+        return self.free_prompt or build_reply_system_prompt(self.topic.title, self.topic.promptContext)
 
     async def _run_turn(self, turn: Turn, audio: bytes, t0: float, prev: asyncio.Task[None] | None) -> None:
         if prev is not None and not prev.done():
@@ -583,7 +615,7 @@ class VoiceConnection:
                     await self._persist_learning(snap)
                 except Exception:
                     logger.exception("Learning persistence failed (user=%s)", self.user_id)
-                if snap.mode in vm.TUTOR_MODES and snap.turn_count:
+                if self._wants_memory(snap):
                     spawn(self._persist_memory(snap), name="persist-memory")
         await self.emit(summary)
 
@@ -629,7 +661,7 @@ class VoiceConnection:
     def _spawn_learning(self, snap: SessionSnapshot) -> None:
         async def run() -> None:
             await self._persist_learning(snap)
-            if snap.mode in vm.TUTOR_MODES and snap.turn_count:
+            if self._wants_memory(snap):
                 await self._persist_memory(snap)
 
         spawn(run(), name="persist-learning")
@@ -710,6 +742,9 @@ class VoiceConnection:
             },
             merge=True,
         )
+
+    def _wants_memory(self, snap: SessionSnapshot) -> bool:
+        return snap.mode in vm.MEMORY_MODES and snap.turn_count > 0 and not self.is_demo
 
     async def _persist_memory(self, snap: SessionSnapshot) -> None:
         mistakes = [f"{c.original} -> {c.corrected}" for c in snap.corrections]

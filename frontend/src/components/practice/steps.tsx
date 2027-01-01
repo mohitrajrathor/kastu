@@ -634,7 +634,7 @@ export function VoiceStep({
     <StepCard
       eyebrow="Step 6 · Talk"
       title="Talk it through with kastu"
-      intro="kastu asks about the article, one question at a time. It won’t correct you out loud; tips appear on screen. Try to use today’s words."
+      intro="kastu asks about the article, one question at a time. If you slip up, it gives you one quick tip and carries on; more tips appear on screen. Try to use today’s words."
       footer={
         <>
           {voiceError && (

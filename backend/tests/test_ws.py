@@ -54,7 +54,9 @@ def test_rejects_missing_or_wrong_token(client: TestClient, user_token: tuple[st
 def test_full_turn_protocol(client: TestClient, services: Services, user_token: tuple[str, str]) -> None:
     uid, token = user_token
     with client.websocket_connect(f"/ws/{uid}?token={token}") as ws:
-        ws.send_json({"type": "session_start", "topic": "travel-adventure", "sessionId": "s-1"})
+        ws.send_json(
+            {"type": "session_start", "topic": "travel-adventure", "sessionId": "s-1", "greet": False}
+        )
         assert recv(ws) == {"type": "voice_state", "state": "IDLE"}
 
         ws.send_json({"type": "ping"})

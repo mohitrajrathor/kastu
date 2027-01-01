@@ -18,10 +18,10 @@ Open the site and press **Live demo**. No sign-up. Then either switch on **Hands
 
 Plenty of learners in India read and write English well but freeze when they have to speak it. Practising with a person feels high-stakes, and most apps either correct you mid-sentence or make you type.
 
-kastu splits the two jobs:
+kastu talks to you like a patient teacher and keeps the detail on screen:
 
-- **The voice** keeps the conversation going. It replies in one to three short sentences and usually asks you something back. It never stops to correct you.
-- **The screen** shows what you could have said better ("I am working here since five years" → "I have been working here for five years") about a second after you finish the sentence. The words you got wrong are underlined in your own message, the fix sits right under it, and a **Live feedback** panel keeps the latest corrections large with a one-line reason.
+- **The voice** breaks the ice. It greets you first, remembers what you talked about last time, and makes things easier if you go quiet. It replies in one to three short sentences and usually asks you something back. When you make a mistake that matters, it reacts to what you said, gives one quick tip with the whole sentence said correctly ("Quick one: say 'I have been working here for five years'"), and carries on. It praises you when you fix a mistake yourself, it doesn't repeat a tip you've just had, and it teaches a word when you ask what it means.
+- **The screen** shows everything you could have said better ("I am working here since five years" → "I have been working here for five years") about a second after you finish the sentence. The words you got wrong are underlined in your own message, the fix sits right under it, and a **Live feedback** panel keeps the latest corrections large with a one-line reason.
 
 You can take turns two ways. **Hands-free**: a small voice-activity model in the browser notices when you start and stop talking. **Push-to-talk**: hold Space or the mic. The whole session fits on one screen, so the feedback never ends up below the fold.
 
@@ -129,7 +129,7 @@ Free conversation is a good warm-up, but learners kept asking what to talk *abou
 - **Level check-in.** Ten timed vocabulary questions that get harder or easier as you answer, a short article you summarise in your own words, and a 90-second chat. It places you on a 1 to 5 scale (Starter to Advanced, roughly A2 to C2) and picks articles at that level.
 - **Article feed.** Current affairs, management, tips and short case studies written for Indian learners, each tagged with a difficulty and a reading time. Every card has a **Practice** button.
 - **Eight steps per article:** key words (mark the ones you're still learning), useful phrases, read, comprehension questions, a written summary with feedback, a talk with the tutor about the article, a quiz built partly from your own conversation, and a one-minute Word Sprint. Steps unlock in order, and you can skip the talk or the game.
-- **The tutor in practice mode** speaks first, asks about the article one question at a time, and tries to get you to use that day's words. A timer wraps the talk up with a closing line instead of cutting you off. Corrections still go to the screen, and the newest one stays hidden for a moment so you get a chance to fix it yourself. The tutor keeps a short memory of your last few sessions.
+- **The tutor in practice mode** speaks first, asks about the article one question at a time, and tries to get you to use that day's words. A timer wraps the talk up with a closing line instead of cutting you off. It gives one spoken tip when a mistake matters, the full list goes to the screen, and the newest fix stays hidden for a moment so you get a chance to correct yourself. The tutor keeps a short memory of your last few sessions.
 - **Review.** Words, phrases and your own corrected sentences go into a spaced-repetition deck (SM-2). Space flips a card, 1 to 4 grades it.
 - **Scenarios and lessons.** Role-plays for real moments (an interview panel, a civil services board, a stand-up, rescheduling a doctor's appointment, small talk at a wedding), plus short lessons on introductions, opinions, appointments and similar everyday situations.
 - **Games and community.** Word Sprint and Phrase Match with daily, weekly and all-time leaderboards, a weekly shared challenge, and a feed of streak milestones and personal bests. Anyone can turn off "show me in the community".

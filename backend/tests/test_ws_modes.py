@@ -112,7 +112,7 @@ def test_practice_mode_full_flow(services: Services) -> None:
             assert "How UPI changed the way India pays" in first_call[0]["content"]
             assert (
                 "ubiquitous" in first_call[0]["content"]
-                and "Never point out grammar" in first_call[0]["content"]
+                and "Correcting while you talk" in first_call[0]["content"]
             )
             assert first_call[-1]["role"] == "user" and first_call[-1]["content"] == vm.OPENING_PRACTICE
 
@@ -305,7 +305,7 @@ def test_assessment_mode_stores_speaking_result(services: Services) -> None:
 
 def test_free_mode_is_unchanged(client: TestClient, services: Services) -> None:
     with client.websocket_connect(ws_url()) as ws:
-        ws.send_json({"type": "session_start", "topic": "daily-life", "sessionId": "f-1"})
+        ws.send_json({"type": "session_start", "topic": "daily-life", "sessionId": "f-1", "greet": False})
         assert recv(ws) == {"type": "voice_state", "state": "IDLE"}
         services.stt.text = "I go to office daily"  # type: ignore[attr-defined]
         evs = say(ws)
@@ -334,3 +334,66 @@ def test_word_pattern(word: str, text: str, hit: bool) -> None:
 def test_contains_phrase() -> None:
     assert vm.contains_phrase("Sorry, yesterday I WENT there.", "Yesterday I went")
     assert not vm.contains_phrase("I wentworth", "I went")
+
+
+def test_free_talk_greets_first_and_remembers(services: Services) -> None:
+    from app.services.profiles import get_profile, update_profile
+
+    with TestClient(create_app(services)) as client:
+        client.portal.call(get_profile, services.docs, UID, "asha.k@example.com")  # type: ignore[attr-defined]
+        note = {"text": "Asha is preparing for a bank interview."}
+        client.portal.call(  # type: ignore[attr-defined]
+            update_profile, services.docs, UID, {"displayName": "Asha", "level": 2, "memory": [note]}
+        )
+        with client.websocket_connect(ws_url()) as ws:
+            ws.send_json({"type": "session_start", "topic": "daily-life", "sessionId": "f-2"})
+            evs = opening(ws)
+            t = types(evs)
+            assert t[:2] == ["voice_state", "voice_state"] and "transcript" not in t  # IDLE, PROCESSING
+            assert "agent_text" in t and t[-1] == "voice_state"
+            system, *_, first = services.llm.calls[0]  # type: ignore[attr-defined]
+            assert first == {"role": "user", "content": vm.OPENING_FREE}
+            prompt = system["content"]
+            assert "Asha" in prompt and "Elementary" in prompt and "bank interview" in prompt
+            assert "Correcting while you talk" in prompt and "Breaking the ice" in prompt
+            services.stt.text = "I go to office daily"  # type: ignore[attr-defined]
+            say(ws)
+            assert services.llm.calls[1][0]["content"] == prompt  # type: ignore[attr-defined]
+            ws.send_json({"type": "session_end"})
+            until(ws, is_type("session_summary"))
+        for _ in range(50):  # memory is written in the background
+            if len(services.docs.data["profiles"][UID].get("memory", [])) == 2:  # type: ignore[attr-defined]
+                break
+            client.portal.call(__import__("anyio").sleep, 0.02)  # type: ignore[attr-defined]
+        assert len(services.docs.data["profiles"][UID]["memory"]) == 2  # type: ignore[attr-defined]
+
+
+def test_demo_account_gets_no_memory(services: Services) -> None:
+    from app.core.security import create_access_token
+    from app.services.profiles import get_profile, update_profile
+    from app.services.storage import DEV_USER_ID
+
+    with TestClient(create_app(services)) as client:
+        client.portal.call(get_profile, services.docs, DEV_USER_ID, "dev@kastu.ai")  # type: ignore[attr-defined]
+        secret = {"text": "A previous visitor talked about their divorce."}
+        client.portal.call(update_profile, services.docs, DEV_USER_ID, {"memory": [secret]})  # type: ignore[attr-defined]
+        tok = create_access_token({"sub": DEV_USER_ID, "email": "dev@kastu.ai"})
+        with client.websocket_connect(f"/ws/{DEV_USER_ID}?token={tok}") as ws:
+            ws.send_json({"type": "session_start", "topic": "daily-life", "sessionId": "d-1"})
+            opening(ws)
+            prompt = services.llm.calls[0][0]["content"]  # type: ignore[attr-defined]
+            assert "divorce" not in prompt and "Breaking the ice" in prompt
+            say(ws)
+            ws.send_json({"type": "session_end"})
+            until(ws, is_type("session_summary"))
+        client.portal.call(__import__("anyio").sleep, 0.2)  # type: ignore[attr-defined]
+        assert services.docs.data["profiles"][DEV_USER_ID]["memory"] == [secret]  # type: ignore[attr-defined]
+
+
+def test_free_talk_opening_can_be_turned_off(services: Services) -> None:
+    services.settings.free_talk_opening = False
+    with TestClient(create_app(services)) as client, client.websocket_connect(ws_url()) as ws:
+        ws.send_json({"type": "session_start", "topic": "daily-life", "sessionId": "f-3"})
+        assert recv(ws) == {"type": "voice_state", "state": "IDLE"}
+        ws.send_json({"type": "ping"})
+        assert recv(ws) == {"type": "pong"}  # nothing else was queued
