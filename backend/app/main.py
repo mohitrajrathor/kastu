@@ -13,8 +13,17 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.admin import router as admin_router
 from app.api.auth import router as auth_router
+from app.api.content import router as content_router
+from app.api.games import router as games_router
+from app.api.mcp import router as mcp_router
+from app.api.onboarding import router as onboarding_router
+from app.api.practice import router as practice_router
+from app.api.profile import router as profile_router
+from app.api.progress import router as progress_router
+from app.api.review import router as review_router
 from app.api.topics import router as topics_router
 from app.api.ws import router as ws_router
+from app.content.loader import load_overrides
 from app.core.config import get_settings
 from app.core.tasks import drain
 from app.services.admin_report import AdminReporter
@@ -46,6 +55,10 @@ def create_app(services: Services | None = None) -> FastAPI:
                 )
             except Exception as e:
                 logger.warning("Admin user seed skipped: %s", e)
+        try:
+            await load_overrides(svc.content, svc.docs)
+        except Exception as e:
+            logger.warning("Content difficulty overrides not loaded: %s", e)
         flusher = asyncio.create_task(
             svc.usage.run_flusher(svc.repo, settings.usage_flush_interval_s), name="usage-flusher"
         )
@@ -68,7 +81,7 @@ def create_app(services: Services | None = None) -> FastAPI:
         CORSMiddleware,
         allow_origins=settings.cors_origin_list,
         allow_credentials=True,
-        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_methods=["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
         allow_headers=["Authorization", "Content-Type"],
     )
     app.state.admin_reporter = AdminReporter()
@@ -85,6 +98,14 @@ def create_app(services: Services | None = None) -> FastAPI:
     app.include_router(auth_router)
     app.include_router(admin_router)
     app.include_router(topics_router)
+    app.include_router(profile_router)
+    app.include_router(content_router)
+    app.include_router(onboarding_router)
+    app.include_router(practice_router)
+    app.include_router(review_router)
+    app.include_router(games_router)
+    app.include_router(progress_router)
+    app.include_router(mcp_router)
     app.include_router(ws_router)
 
     @app.get("/api/health")

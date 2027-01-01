@@ -1,13 +1,34 @@
-import { lazy, Suspense, useEffect, useEffectEvent, useRef, type UIEvent } from 'react'
-import { AlertCircle, ArrowLeft, AudioLines, Hand, Info, Loader2, Mic, MicOff, RefreshCw, Settings2, Timer, WifiOff, X } from 'lucide-react'
+import { lazy, Suspense, useEffect, useEffectEvent, useRef, useState, type UIEvent } from 'react'
+import {
+  AlertCircle,
+  ArrowLeft,
+  AudioLines,
+  Check,
+  Crown,
+  Hand,
+  Hourglass,
+  Info,
+  Loader2,
+  Mic,
+  MicOff,
+  RefreshCw,
+  Settings2,
+  Timer,
+  WifiOff,
+  X,
+} from 'lucide-react'
 import type { ChatMessage, Topic, User, VoiceState } from '../types'
+import type { VoiceMode } from '../types/learning'
 import {
   useVoiceSession,
   type ConnectionStatus,
   type HandsFreeStatus,
   type InputMode,
   type Notice,
+  type SessionEnding,
+  type SessionTimer,
 } from '../hooks/useVoiceSession'
+import { handleLinkClick } from '../lib/router'
 import type { PauseLength } from '../lib/vad'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 import { formatMs, perceivedLatency } from '../lib/messages'
@@ -22,10 +43,160 @@ import { ThrushMark } from './ThrushMark'
 
 const SessionSummaryModal = lazy(() => import('./SessionSummaryModal'))
 
+/** What a finished session hands back to the page that opened it. */
+export interface VoiceSessionResult {
+  /** the id sent in session_start (the practice `voice` step's voiceSessionId) */
+  sessionId: string
+  durationSeconds: number
+  turnCount: number
+  vocabUsed: string[]
+  selfCorrected: number
+}
+
 interface VoiceSessionProps {
   user: User
-  topic: Topic
-  onEndSession: () => void
+  /** free-talk topic; optional in the other modes */
+  topic?: Topic
+  /** defaults to `free`, which is exactly the original behaviour */
+  mode?: VoiceMode
+  practiceId?: string
+  scenarioId?: string
+  attemptId?: string
+  title?: string
+  subtitle?: string
+  /** practice mode: the article's words, shown in a "Today's words" strip */
+  targetWords?: string[]
+  /** called when the learner closes the summary, before `onEndSession` */
+  onComplete?: (result: VoiceSessionResult) => void
+  onEndSession?: () => void
+  /** label of the summary's close button */
+  closeLabel?: string
+}
+
+const MODE_SUBTITLE: Record<VoiceMode, string> = {
+  free: 'Free talk',
+  practice: 'Article discussion',
+  scenario: 'Scenario',
+  assessment: 'Speaking check',
+}
+
+function clock(totalSec: number): string {
+  const s = Math.max(0, Math.ceil(totalSec))
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+}
+
+/** Countdown from the server's session_timer, ticking locally between updates. */
+function TimerPill({ timer, frozen }: { timer: SessionTimer; frozen: boolean }) {
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => {
+    if (frozen) return
+    const id = setInterval(() => setNow(Date.now()), 1000)
+    return () => clearInterval(id)
+  }, [frozen])
+  const elapsed = timer.elapsedSec + Math.max(0, (now - timer.at) / 1000)
+  const left = Math.max(0, timer.limitSec - elapsed)
+  const frac = timer.limitSec > 0 ? left / timer.limitSec : 0
+  const tone = left <= 15 ? 'var(--color-error)' : left <= 60 ? 'var(--color-gold)' : 'var(--color-ember)'
+  const r = 9
+  const c = 2 * Math.PI * r
+  return (
+    <span
+      className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line bg-white/85 py-1 pl-1 pr-2.5 text-xs font-bold tabular-nums text-slate-deep"
+      role="timer"
+      aria-label={`${clock(left)} left of ${clock(timer.limitSec)}`}
+    >
+      <svg width="22" height="22" viewBox="0 0 22 22" className="-rotate-90" aria-hidden="true">
+        <circle cx="11" cy="11" r={r} fill="none" stroke="var(--color-line)" strokeWidth="3" />
+        <circle
+          cx="11"
+          cy="11"
+          r={r}
+          fill="none"
+          stroke={tone}
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeDasharray={c}
+          strokeDashoffset={c * (1 - frac)}
+        />
+      </svg>
+      <span aria-hidden="true">{clock(left)}</span>
+    </span>
+  )
+}
+
+function EndingBanner({ ending }: { ending: SessionEnding }) {
+  const free = ending.reason === 'free_limit'
+  return (
+    <div
+      role="status"
+      className="mb-3 flex items-center gap-3 rounded-2xl border border-gold/50 bg-gold-soft p-3 text-sm text-slate-deep animate-fade-up"
+    >
+      <Hourglass className="h-4 w-4 shrink-0 text-ember-ink" aria-hidden="true" />
+      <p className="flex-1 leading-relaxed">
+        {free ? 'That’s your free voice time for today. kastu is wrapping up.' : 'That’s our time. kastu is wrapping up the session.'}
+      </p>
+      {free && (
+        <a href="/pro" onClick={(e) => handleLinkClick(e, '/pro')} className="btn-secondary shrink-0 px-3 py-1 text-xs">
+          <Crown className="h-3.5 w-3.5 text-ember-ink" aria-hidden="true" />
+          See Pro
+        </a>
+      )}
+    </div>
+  )
+}
+
+function UpgradeCard({ onBack }: { onBack: () => void }) {
+  return (
+    <div role="alert" className="card mb-3 flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
+      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gold-soft text-ember-ink">
+        <Crown className="h-5 w-5" aria-hidden="true" />
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="font-display text-lg font-semibold text-slate-deep">You’ve used today’s free voice time</p>
+        <p className="text-sm leading-relaxed text-slate-soft">
+          The voice tutor is part of kastu Pro. Your free minutes come back tomorrow.
+        </p>
+      </div>
+      <div className="flex shrink-0 gap-2">
+        <button type="button" onClick={onBack} className="btn-secondary px-4 py-2 text-sm">
+          Go back
+        </button>
+        <a href="/pro" onClick={(e) => handleLinkClick(e, '/pro')} className="btn-primary px-4 py-2 text-sm">
+          See Pro plans
+        </a>
+      </div>
+    </div>
+  )
+}
+
+function WordsStrip({ words, used }: { words: string[]; used: string[] }) {
+  const usedSet = new Set(used.map((w) => w.toLowerCase()))
+  const count = words.filter((w) => usedSet.has(w.toLowerCase())).length
+  return (
+    <div className="flex shrink-0 items-center gap-2 border-b border-line px-3 py-2 sm:px-5" aria-label="Today's words">
+      <p className="shrink-0 text-[11px] font-bold uppercase tracking-wider text-slate">
+        Today’s words <span className="text-moss">{count}/{words.length}</span>
+      </p>
+      <ul className="flex min-w-0 flex-1 gap-1.5 overflow-x-auto [scrollbar-width:none]">
+        {words.map((w) => {
+          const on = usedSet.has(w.toLowerCase())
+          return (
+            <li
+              key={w}
+              className={cn(
+                'inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-bold transition-colors',
+                on ? 'border-moss bg-moss text-white' : 'border-line bg-cream text-slate',
+              )}
+              aria-label={on ? `${w}, used` : `${w}, not used yet`}
+            >
+              {on && <Check className="h-3 w-3" aria-hidden="true" />}
+              {w}
+            </li>
+          )
+        })}
+      </ul>
+    </div>
+  )
 }
 
 const STATE_COPY: Record<VoiceState, { label: string; announce: string }> = {
@@ -228,8 +399,21 @@ function HandsFreeButton({
   )
 }
 
-export function VoiceSession({ user, topic, onEndSession }: VoiceSessionProps) {
-  const session = useVoiceSession({ userId: user.userId, topicId: topic.id })
+export function VoiceSession({
+  user,
+  topic,
+  mode: sessionMode = 'free',
+  practiceId,
+  scenarioId,
+  attemptId,
+  title,
+  subtitle,
+  targetWords,
+  onComplete,
+  onEndSession,
+  closeLabel,
+}: VoiceSessionProps) {
+  const session = useVoiceSession({ userId: user.userId, topicId: topic?.id, mode: sessionMode, practiceId, scenarioId, attemptId })
   const {
     displayState,
     mode,
@@ -256,7 +440,33 @@ export function VoiceSession({ user, topic, onEndSession }: VoiceSessionProps) {
     endSession,
     retryConnection,
     dismissNotice,
+    sessionId,
+    timer,
+    ending,
+    vocabUsed,
+    selfCorrectedCount,
+    proRequired,
   } = session
+  const isFree = sessionMode === 'free'
+  // self-correction first: practice and scenario modes hide the fix for the newest sentence
+  const selfCorrectFirst = sessionMode === 'practice' || sessionMode === 'scenario'
+  const [revealed, setRevealed] = useState<ReadonlySet<string>>(() => new Set())
+  const reveal = (id: string) => setRevealed((prev) => new Set(prev).add(id))
+  const heading = title ?? topic?.title ?? 'kastu'
+  const subheading = subtitle ?? (topic ? `${topic.difficulty} practice` : MODE_SUBTITLE[sessionMode])
+
+  const finish = () => {
+    if (summary) {
+      onComplete?.({
+        sessionId: summary.sessionId || sessionId,
+        durationSeconds: summary.durationSeconds,
+        turnCount: summary.turnCount,
+        vocabUsed,
+        selfCorrected: selfCorrectedCount,
+      })
+    }
+    onEndSession?.()
+  }
 
   const scrollRef = useRef<HTMLDivElement | null>(null)
   const stickToBottomRef = useRef(true)
@@ -454,6 +664,8 @@ export function VoiceSession({ user, topic, onEndSession }: VoiceSessionProps) {
       break
     }
   }
+  const latestUser = messages[currentFrom]?.sender === 'user' ? messages[currentFrom] : null
+  const hiddenId = selfCorrectFirst && latestUser && !revealed.has(latestUser.id) ? latestUser.id : null
 
   return (
     <div className="mx-auto flex h-full min-h-0 w-full max-w-[90rem] flex-1 flex-col px-3 pt-2 pb-3 sm:px-5 sm:pt-3">
@@ -462,16 +674,16 @@ export function VoiceSession({ user, topic, onEndSession }: VoiceSessionProps) {
         <div className="flex min-w-0 items-center gap-2">
           <button
             type="button"
-            onClick={endSession}
+            onClick={proRequired ? finish : endSession}
             className="rounded-full p-2 text-slate transition-colors hover:bg-sand"
-            aria-label="Back to topics"
+            aria-label={isFree ? 'Back to topics' : 'Leave the session'}
           >
             <ArrowLeft className="h-5 w-5" aria-hidden="true" />
           </button>
           <div className="min-w-0">
-            <h1 className="truncate font-display text-lg font-semibold leading-tight text-slate-deep sm:text-xl">{topic.title}</h1>
+            <h1 className="truncate font-display text-lg font-semibold leading-tight text-slate-deep sm:text-xl">{heading}</h1>
             <p className="flex items-center gap-2 truncate text-xs font-semibold text-slate-soft">
-              <span>{topic.difficulty} practice</span>
+              <span className="truncate">{subheading}</span>
               <span aria-hidden="true">·</span>
               <span className="inline-flex items-center gap-1.5">
                 <span
@@ -488,20 +700,33 @@ export function VoiceSession({ user, topic, onEndSession }: VoiceSessionProps) {
             </p>
           </div>
         </div>
-        <button
-          type="button"
-          onClick={endSession}
-          disabled={isEnding}
-          className="btn-secondary shrink-0 px-3.5 py-1.5 text-sm hover:border-error hover:text-error sm:px-4 sm:py-2"
-        >
-          End Session
-        </button>
+        <div className="flex shrink-0 items-center gap-2">
+          {timer && <TimerPill timer={timer} frozen={Boolean(ending || summary)} />}
+          <button
+            type="button"
+            onClick={endSession}
+            disabled={isEnding || proRequired}
+            className="btn-secondary shrink-0 px-3.5 py-1.5 text-sm hover:border-error hover:text-error sm:px-4 sm:py-2"
+          >
+            End Session
+          </button>
+        </div>
       </div>
 
       <div className="sr-only" aria-live="polite" aria-atomic="true">
         {announcement}
       </div>
 
+      {proRequired && (
+        <div className="shrink-0">
+          <UpgradeCard onBack={finish} />
+        </div>
+      )}
+      {ending && !summary && (
+        <div className="shrink-0">
+          <EndingBanner ending={ending} />
+        </div>
+      )}
       {notice && (
         <div className="shrink-0">
           <NoticeBanner notice={notice} onDismiss={dismissNotice} onRetry={retryConnection} />
@@ -570,6 +795,9 @@ export function VoiceSession({ user, topic, onEndSession }: VoiceSessionProps) {
         {/* Live feedback: the point of the app, always in view */}
         <LiveFeedbackPanel
           messages={messages}
+          hideFixFor={hiddenId}
+          onReveal={reveal}
+          selfCorrected={selfCorrectedCount}
           className="row-start-1 max-h-[30dvh] md:col-start-2 md:row-start-1 md:max-h-none xl:col-start-3"
         />
 
@@ -581,6 +809,7 @@ export function VoiceSession({ user, topic, onEndSession }: VoiceSessionProps) {
           <h2 className="hidden shrink-0 border-b border-line px-5 py-3 text-xs font-bold uppercase tracking-wider text-slate md:block">
             Conversation
           </h2>
+          {sessionMode === 'practice' && targetWords && targetWords.length > 0 && <WordsStrip words={targetWords} used={vocabUsed} />}
           <div
             ref={scrollRef}
             onScroll={handleScroll}
@@ -596,10 +825,8 @@ export function VoiceSession({ user, topic, onEndSession }: VoiceSessionProps) {
             {messages.length === 0 && !liveTranscript && !showThinking && (
               <div className="flex h-full min-h-[8rem] flex-col items-center justify-center text-center">
                 <Emoji name="mic" icon={ThrushMarkIcon} className="mb-3 h-12 w-12" />
-                <p className="font-display text-lg font-semibold text-slate-deep">Say hello to begin</p>
-                <p className="mt-1 max-w-xs text-sm text-slate-soft">
-                  Try “Hi kastu, can we talk about {topic.title.split(' & ')[0].toLowerCase()}?”
-                </p>
+                <p className="font-display text-lg font-semibold text-slate-deep">kastu will start</p>
+                <p className="mt-1 max-w-xs text-sm text-slate-soft">Listen to the first question, then answer when it’s your turn.</p>
               </div>
             )}
 
@@ -626,7 +853,7 @@ export function VoiceSession({ user, topic, onEndSession }: VoiceSessionProps) {
                       <span className="sr-only">You: </span>
                       <HighlightedText text={m.text} corrections={m.corrections} tone="dark" />
                     </div>
-                    <InlineFeedback message={m} />
+                    <InlineFeedback message={m} hideFix={m.id === hiddenId} onReveal={() => reveal(m.id)} />
                     <span className="mt-1 px-1 text-[11px] text-slate-soft">{m.timestamp}</span>
                   </div>
                 </div>
@@ -687,7 +914,8 @@ export function VoiceSession({ user, topic, onEndSession }: VoiceSessionProps) {
             durationSeconds={summary.durationSeconds}
             turnCount={summary.turnCount}
             corrections={allCorrections}
-            onClose={onEndSession}
+            onClose={finish}
+            closeLabel={closeLabel}
           />
         </Suspense>
       )}

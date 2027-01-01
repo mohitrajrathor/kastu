@@ -11,6 +11,12 @@ export function friendlyErrorMessage(code: string, fallback?: string): string {
       return 'That was a long one! Try speaking in shorter turns, under a minute each.'
     case 'WS_ERROR':
       return 'Something went wrong on our side. Please try that again.'
+    case 'PRO_REQUIRED':
+      return 'You’ve used today’s free voice time. The voice tutor is part of kastu Pro.'
+    case 'NOT_FOUND':
+      return 'We couldn’t find that practice session. Go back and start it again.'
+    case 'BAD_REQUEST':
+      return 'kastu couldn’t start this session. Go back and try again.'
     default:
       return fallback?.trim() || 'Something unexpected happened. Please try again.'
   }

@@ -119,7 +119,10 @@ async def test_reasoning_effort_is_sent_only_when_configured() -> None:
 def test_overlapping_corrections_keep_the_widest() -> None:
     raw = {
         "corrections": [
-            {"original": "I am working here since five years", "corrected": "I have been working here for five years"},
+            {
+                "original": "I am working here since five years",
+                "corrected": "I have been working here for five years",
+            },
             {"original": "since five years", "corrected": "for five years"},
             {"original": "many vegetable", "corrected": "many vegetables"},
         ]

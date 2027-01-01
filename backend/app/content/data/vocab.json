@@ -1,0 +1,6277 @@
+{
+  "source": {
+    "book": "Word Power Made Easy (Norman Lewis)",
+    "chapters": [
+      "1",
+      "3",
+      "4",
+      "5"
+    ],
+    "note": "Word choice inspired by the book; all definitions and examples are original."
+  },
+  "roots": [
+    {
+      "id": "ego",
+      "root": "ego",
+      "meaning": "I, self",
+      "origin": "Latin",
+      "examples": [
+        "ego",
+        "egoist",
+        "egotist",
+        "egocentric",
+        "alter ego"
+      ]
+    },
+    {
+      "id": "alter",
+      "root": "alter",
+      "meaning": "other",
+      "origin": "Latin",
+      "examples": [
+        "altruist",
+        "alternative",
+        "alter",
+        "altercation"
+      ]
+    },
+    {
+      "id": "verto",
+      "root": "verto",
+      "meaning": "to turn",
+      "origin": "Latin",
+      "examples": [
+        "introvert",
+        "extrovert",
+        "ambivert"
+      ]
+    },
+    {
+      "id": "intro",
+      "root": "intro-",
+      "meaning": "inward, inside",
+      "origin": "Latin",
+      "examples": [
+        "introvert",
+        "introversion"
+      ]
+    },
+    {
+      "id": "extro",
+      "root": "extro-",
+      "meaning": "outward, outside",
+      "origin": "Latin",
+      "examples": [
+        "extrovert",
+        "extroversion"
+      ]
+    },
+    {
+      "id": "ambi",
+      "root": "ambi-",
+      "meaning": "both",
+      "origin": "Latin",
+      "examples": [
+        "ambivert",
+        "ambidextrous",
+        "ambidexterity"
+      ]
+    },
+    {
+      "id": "misein",
+      "root": "misein",
+      "meaning": "to hate",
+      "origin": "Greek",
+      "examples": [
+        "misanthrope",
+        "misogynist",
+        "misogamist",
+        "misogyny"
+      ]
+    },
+    {
+      "id": "anthropos",
+      "root": "anthropos",
+      "meaning": "human being, mankind",
+      "origin": "Greek",
+      "examples": [
+        "misanthrope",
+        "anthropology",
+        "philanthropist"
+      ]
+    },
+    {
+      "id": "gyne",
+      "root": "gyne",
+      "meaning": "woman",
+      "origin": "Greek",
+      "examples": [
+        "misogynist",
+        "gynecologist",
+        "polygyny"
+      ]
+    },
+    {
+      "id": "gamos",
+      "root": "gamos",
+      "meaning": "marriage",
+      "origin": "Greek",
+      "examples": [
+        "misogamist",
+        "monogamy",
+        "bigamy",
+        "polygamy"
+      ]
+    },
+    {
+      "id": "asketes",
+      "root": "asketes",
+      "meaning": "monk, hermit",
+      "origin": "Greek",
+      "examples": [
+        "ascetic",
+        "asceticism"
+      ]
+    },
+    {
+      "id": "centrum",
+      "root": "centrum",
+      "meaning": "centre",
+      "origin": "Latin",
+      "examples": [
+        "egocentric",
+        "central"
+      ]
+    },
+    {
+      "id": "mania",
+      "root": "mania",
+      "meaning": "madness, obsession",
+      "origin": "Greek",
+      "examples": [
+        "egomaniac",
+        "egomaniacal"
+      ]
+    },
+    {
+      "id": "dexter",
+      "root": "dexter",
+      "meaning": "right hand; skilful",
+      "origin": "Latin",
+      "examples": [
+        "dexterous",
+        "dexterity",
+        "ambidextrous"
+      ]
+    },
+    {
+      "id": "sinister",
+      "root": "sinister",
+      "meaning": "left hand",
+      "origin": "Latin",
+      "examples": [
+        "sinister",
+        "sinistral"
+      ]
+    },
+    {
+      "id": "gauche",
+      "root": "gauche",
+      "meaning": "left hand",
+      "origin": "French",
+      "examples": [
+        "gauche",
+        "gaucherie"
+      ]
+    },
+    {
+      "id": "droit",
+      "root": "droit",
+      "meaning": "right hand",
+      "origin": "French",
+      "examples": [
+        "adroit",
+        "adroitness"
+      ]
+    },
+    {
+      "id": "monos",
+      "root": "monos",
+      "meaning": "one, alone",
+      "origin": "Greek",
+      "examples": [
+        "monogamy",
+        "monocle"
+      ]
+    },
+    {
+      "id": "bi",
+      "root": "bi-",
+      "meaning": "two",
+      "origin": "Latin",
+      "examples": [
+        "bigamy",
+        "binoculars"
+      ]
+    },
+    {
+      "id": "polys",
+      "root": "polys",
+      "meaning": "many",
+      "origin": "Greek",
+      "examples": [
+        "polygamy",
+        "polyandry",
+        "polygyny"
+      ]
+    },
+    {
+      "id": "andros",
+      "root": "andros",
+      "meaning": "man, male",
+      "origin": "Greek",
+      "examples": [
+        "polyandry",
+        "polyandrous"
+      ]
+    },
+    {
+      "id": "internus",
+      "root": "internus",
+      "meaning": "inside",
+      "origin": "Latin",
+      "examples": [
+        "internist",
+        "intern",
+        "internal"
+      ]
+    },
+    {
+      "id": "obstetrix",
+      "root": "obstetrix",
+      "meaning": "midwife",
+      "origin": "Latin",
+      "examples": [
+        "obstetrician",
+        "obstetrics"
+      ]
+    },
+    {
+      "id": "paidos",
+      "root": "paidos (ped-)",
+      "meaning": "child",
+      "origin": "Greek",
+      "examples": [
+        "pediatrician",
+        "pediatrics",
+        "pedagogy",
+        "pedodontist"
+      ]
+    },
+    {
+      "id": "pedis",
+      "root": "pedis",
+      "meaning": "foot",
+      "origin": "Latin",
+      "examples": [
+        "pedestrian",
+        "pedal",
+        "pedestal"
+      ]
+    },
+    {
+      "id": "agogos",
+      "root": "agogos",
+      "meaning": "leading, leader",
+      "origin": "Greek",
+      "examples": [
+        "pedagogue",
+        "pedagogy",
+        "demagogue"
+      ]
+    },
+    {
+      "id": "demos",
+      "root": "demos",
+      "meaning": "people",
+      "origin": "Greek",
+      "examples": [
+        "demagogue",
+        "demagoguery"
+      ]
+    },
+    {
+      "id": "derma",
+      "root": "derma",
+      "meaning": "skin",
+      "origin": "Greek",
+      "examples": [
+        "dermatologist",
+        "epidermis",
+        "pachyderm",
+        "taxidermist",
+        "dermatitis"
+      ]
+    },
+    {
+      "id": "hypos",
+      "root": "hypo-",
+      "meaning": "under, beneath",
+      "origin": "Greek",
+      "examples": [
+        "hypodermic",
+        "hypothermia"
+      ]
+    },
+    {
+      "id": "ophthalmos",
+      "root": "ophthalmos",
+      "meaning": "eye",
+      "origin": "Greek",
+      "examples": [
+        "ophthalmologist",
+        "ophthalmology"
+      ]
+    },
+    {
+      "id": "oculus",
+      "root": "oculus",
+      "meaning": "eye",
+      "origin": "Latin",
+      "examples": [
+        "ocular",
+        "oculist",
+        "monocle",
+        "binoculars",
+        "inoculate"
+      ]
+    },
+    {
+      "id": "opsis",
+      "root": "opsis, optikos",
+      "meaning": "sight, vision",
+      "origin": "Greek",
+      "examples": [
+        "optometrist",
+        "optician",
+        "optical",
+        "optics"
+      ]
+    },
+    {
+      "id": "metron",
+      "root": "metron",
+      "meaning": "measurement",
+      "origin": "Greek",
+      "examples": [
+        "optometrist",
+        "thermometer",
+        "barometer",
+        "metric"
+      ]
+    },
+    {
+      "id": "orthos",
+      "root": "orthos",
+      "meaning": "straight, correct",
+      "origin": "Greek",
+      "examples": [
+        "orthopedist",
+        "orthodontist",
+        "orthopedic"
+      ]
+    },
+    {
+      "id": "odontos",
+      "root": "odontos",
+      "meaning": "tooth",
+      "origin": "Greek",
+      "examples": [
+        "orthodontist",
+        "pedodontist",
+        "periodontist",
+        "endodontist"
+      ]
+    },
+    {
+      "id": "kardia",
+      "root": "kardia",
+      "meaning": "heart",
+      "origin": "Greek",
+      "examples": [
+        "cardiologist",
+        "cardiac",
+        "cardiogram"
+      ]
+    },
+    {
+      "id": "logos",
+      "root": "logos",
+      "meaning": "science, study",
+      "origin": "Greek",
+      "examples": [
+        "cardiology",
+        "neurology",
+        "dermatology",
+        "psychology"
+      ]
+    },
+    {
+      "id": "neuron",
+      "root": "neuron",
+      "meaning": "nerve",
+      "origin": "Greek",
+      "examples": [
+        "neurologist",
+        "neuritis",
+        "neurosis",
+        "neurotic"
+      ]
+    },
+    {
+      "id": "algos",
+      "root": "algos",
+      "meaning": "pain",
+      "origin": "Greek",
+      "examples": [
+        "neuralgia",
+        "nostalgia"
+      ]
+    },
+    {
+      "id": "osis",
+      "root": "-osis",
+      "meaning": "abnormal or diseased condition",
+      "origin": "Greek",
+      "examples": [
+        "neurosis",
+        "psychosis"
+      ]
+    },
+    {
+      "id": "itis",
+      "root": "-itis",
+      "meaning": "inflammation",
+      "origin": "Greek",
+      "examples": [
+        "dermatitis",
+        "neuritis"
+      ]
+    },
+    {
+      "id": "psyche",
+      "root": "psyche",
+      "meaning": "mind, soul, spirit",
+      "origin": "Greek",
+      "examples": [
+        "psychiatrist",
+        "psychologist",
+        "psyche",
+        "psychosis",
+        "psychic"
+      ]
+    },
+    {
+      "id": "iatreia",
+      "root": "iatreia",
+      "meaning": "medical healing",
+      "origin": "Greek",
+      "examples": [
+        "psychiatrist",
+        "pediatrics",
+        "geriatrics",
+        "podiatrist"
+      ]
+    },
+    {
+      "id": "geras",
+      "root": "geras",
+      "meaning": "old age",
+      "origin": "Greek",
+      "examples": [
+        "geriatric",
+        "geriatrician",
+        "geriatrics"
+      ]
+    },
+    {
+      "id": "soma",
+      "root": "soma",
+      "meaning": "body",
+      "origin": "Greek",
+      "examples": [
+        "psychosomatic",
+        "somatic"
+      ]
+    },
+    {
+      "id": "genesis",
+      "root": "genesis",
+      "meaning": "birth, origin",
+      "origin": "Greek",
+      "examples": [
+        "psychogenic",
+        "genesis"
+      ]
+    },
+    {
+      "id": "pathos",
+      "root": "pathos",
+      "meaning": "suffering, disease",
+      "origin": "Greek",
+      "examples": [
+        "psychopath",
+        "osteopath",
+        "psychopathic"
+      ]
+    },
+    {
+      "id": "peri",
+      "root": "peri-",
+      "meaning": "around",
+      "origin": "Greek",
+      "examples": [
+        "periodontist",
+        "perimeter"
+      ]
+    },
+    {
+      "id": "endo",
+      "root": "endo-",
+      "meaning": "inside, within",
+      "origin": "Greek",
+      "examples": [
+        "endodontist",
+        "endoscopy"
+      ]
+    },
+    {
+      "id": "therme",
+      "root": "therme",
+      "meaning": "heat",
+      "origin": "Greek",
+      "examples": [
+        "thermometer",
+        "thermal"
+      ]
+    },
+    {
+      "id": "baros",
+      "root": "baros",
+      "meaning": "weight",
+      "origin": "Greek",
+      "examples": [
+        "barometer",
+        "barometric"
+      ]
+    },
+    {
+      "id": "osteon",
+      "root": "osteon",
+      "meaning": "bone",
+      "origin": "Greek",
+      "examples": [
+        "osteopath",
+        "osteopathy"
+      ]
+    },
+    {
+      "id": "pous",
+      "root": "pous, podos",
+      "meaning": "foot",
+      "origin": "Greek",
+      "examples": [
+        "podiatrist",
+        "podium",
+        "tripod",
+        "octopus",
+        "platypus"
+      ]
+    },
+    {
+      "id": "cheir",
+      "root": "cheir (chiro-)",
+      "meaning": "hand",
+      "origin": "Greek",
+      "examples": [
+        "chiropractor",
+        "chiropodist",
+        "chirography",
+        "chiromancy"
+      ]
+    },
+    {
+      "id": "graphein",
+      "root": "graphein",
+      "meaning": "to write",
+      "origin": "Greek",
+      "examples": [
+        "graphologist",
+        "calligraphy",
+        "biography",
+        "photograph",
+        "telegraph"
+      ]
+    },
+    {
+      "id": "kallos",
+      "root": "kallos",
+      "meaning": "beauty",
+      "origin": "Greek",
+      "examples": [
+        "calligraphy",
+        "calligrapher"
+      ]
+    },
+    {
+      "id": "kakos",
+      "root": "kakos",
+      "meaning": "bad, harsh",
+      "origin": "Greek",
+      "examples": [
+        "cacography",
+        "cacophony"
+      ]
+    },
+    {
+      "id": "geron",
+      "root": "geron",
+      "meaning": "old man",
+      "origin": "Greek",
+      "examples": [
+        "gerontologist",
+        "gerontology"
+      ]
+    },
+    {
+      "id": "senex",
+      "root": "senex",
+      "meaning": "old",
+      "origin": "Latin",
+      "examples": [
+        "senile",
+        "senior",
+        "seniority",
+        "senate",
+        "senescent"
+      ]
+    },
+    {
+      "id": "escent",
+      "root": "-escent",
+      "meaning": "growing, becoming",
+      "origin": "Latin",
+      "examples": [
+        "adolescent",
+        "convalescent",
+        "obsolescent",
+        "senescent"
+      ]
+    }
+  ],
+  "words": [
+    {
+      "id": "egoist",
+      "word": "egoist",
+      "pos": "noun",
+      "pronunciation": "EE-goh-ist",
+      "definition": "a person who always puts their own interests before other people's",
+      "example": "Rohan is such an egoist that he grabbed the only lower berth without asking his grandmother.",
+      "rootId": "ego",
+      "family": [
+        "egoism",
+        "egoistic"
+      ],
+      "synonyms": [
+        "self-seeker"
+      ],
+      "antonyms": [
+        "altruist"
+      ],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "personality",
+        "character"
+      ],
+      "distractors": [
+        "a person who is afraid of meeting strangers",
+        "someone who studies ancient languages",
+        "a person who refuses to spend any money"
+      ]
+    },
+    {
+      "id": "egotist",
+      "word": "egotist",
+      "pos": "noun",
+      "pronunciation": "EE-goh-tist",
+      "definition": "a person who talks far too much about themselves and their achievements",
+      "example": "At the hostel reunion, the batch egotist spent an hour describing his own promotion.",
+      "rootId": "ego",
+      "family": [
+        "egotism",
+        "egotistical"
+      ],
+      "synonyms": [
+        "braggart",
+        "boaster"
+      ],
+      "antonyms": [
+        "modest person"
+      ],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "personality",
+        "character"
+      ],
+      "distractors": [
+        "a person who collects rare coins and stamps",
+        "someone who quietly helps strangers in trouble",
+        "a person who can never make a decision"
+      ]
+    },
+    {
+      "id": "ego",
+      "word": "ego",
+      "pos": "noun",
+      "pronunciation": "EE-goh",
+      "definition": "your sense of your own worth and importance",
+      "example": "Losing the inter-college debate final hurt Priya's ego more than she admitted.",
+      "rootId": "ego",
+      "family": [
+        "egoist",
+        "egotist",
+        "egocentric"
+      ],
+      "synonyms": [
+        "self-esteem",
+        "pride"
+      ],
+      "antonyms": [],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 2,
+      "tags": [
+        "personality",
+        "feelings"
+      ],
+      "distractors": [
+        "the money you manage to save each month",
+        "a strong fear of high places",
+        "the way you walk and stand"
+      ]
+    },
+    {
+      "id": "egocentric",
+      "word": "egocentric",
+      "pos": "adjective",
+      "pronunciation": "ee-goh-SEN-trik",
+      "definition": "thinking only about yourself, as if you are the centre of everything",
+      "example": "An egocentric team lead rarely remembers anyone else's birthday in our Pune office.",
+      "rootId": "centrum",
+      "family": [
+        "egocentrism",
+        "egocentricity"
+      ],
+      "synonyms": [
+        "self-centred",
+        "selfish"
+      ],
+      "antonyms": [
+        "selfless"
+      ],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "personality",
+        "character"
+      ],
+      "distractors": [
+        "living far away from the centre of a city",
+        "deeply interested in old buildings and temples",
+        "very careful about what you eat"
+      ]
+    },
+    {
+      "id": "egomaniac",
+      "word": "egomaniac",
+      "pos": "noun",
+      "pronunciation": "ee-goh-MAY-nee-ak",
+      "definition": "someone so obsessed with themselves that it seems almost unhealthy",
+      "example": "The film's villain is an egomaniac who renames every road in the city after himself.",
+      "rootId": "mania",
+      "family": [
+        "egomania",
+        "egomaniacal"
+      ],
+      "synonyms": [
+        "narcissist"
+      ],
+      "antonyms": [],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "personality",
+        "character"
+      ],
+      "distractors": [
+        "someone who is crazy about cricket statistics",
+        "a person who sleeps all day and works at night",
+        "someone who panics about losing money"
+      ]
+    },
+    {
+      "id": "altruist",
+      "word": "altruist",
+      "pos": "noun",
+      "pronunciation": "AL-troo-ist",
+      "definition": "a person who cares about other people's welfare more than their own",
+      "example": "An altruist at heart, Meera spends her Sundays teaching children in the basti near her flat.",
+      "rootId": "alter",
+      "family": [
+        "altruism",
+        "altruistic"
+      ],
+      "synonyms": [
+        "humanitarian",
+        "do-gooder"
+      ],
+      "antonyms": [
+        "egoist"
+      ],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "personality",
+        "character"
+      ],
+      "distractors": [
+        "a person who changes jobs very often",
+        "someone who studies the stars and planets",
+        "a person who dislikes loud music"
+      ]
+    },
+    {
+      "id": "altruism",
+      "word": "altruism",
+      "pos": "noun",
+      "pronunciation": "AL-troo-iz-um",
+      "definition": "the habit of helping others without expecting anything in return",
+      "example": "Donating blood every three months is a quiet kind of altruism.",
+      "rootId": "alter",
+      "family": [
+        "altruist",
+        "altruistic"
+      ],
+      "synonyms": [
+        "selflessness",
+        "generosity"
+      ],
+      "antonyms": [
+        "selfishness",
+        "egoism"
+      ],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "personality",
+        "values"
+      ],
+      "distractors": [
+        "the habit of changing plans at the last minute",
+        "a fear of travelling by aeroplane",
+        "the study of how rocks are formed"
+      ]
+    },
+    {
+      "id": "altruistic",
+      "word": "altruistic",
+      "pos": "adjective",
+      "pronunciation": "al-troo-IS-tik",
+      "definition": "unselfish; acting for the good of other people",
+      "example": "Her altruistic decision to share her notes helped the whole hostel wing pass.",
+      "rootId": "alter",
+      "family": [
+        "altruist",
+        "altruism"
+      ],
+      "synonyms": [
+        "unselfish",
+        "generous"
+      ],
+      "antonyms": [
+        "selfish"
+      ],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "personality",
+        "character"
+      ],
+      "distractors": [
+        "happening on every other day",
+        "very fond of expensive clothes",
+        "nervous when speaking in public"
+      ]
+    },
+    {
+      "id": "alternate",
+      "word": "alternate",
+      "pos": "verb",
+      "pronunciation": "AWL-ter-nayt",
+      "definition": "to take turns, or switch back and forth between two things",
+      "example": "The two brothers alternate between driving and sleeping on the long road trip to Nagpur.",
+      "rootId": "alter",
+      "family": [
+        "alternate (adjective)",
+        "alternately"
+      ],
+      "synonyms": [
+        "rotate",
+        "take turns"
+      ],
+      "antonyms": [],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 2,
+      "tags": [
+        "everyday",
+        "roots"
+      ],
+      "distractors": [
+        "to refuse to do something a second time",
+        "to repair something that is broken",
+        "to shout loudly at someone"
+      ]
+    },
+    {
+      "id": "alternative",
+      "word": "alternative",
+      "pos": "noun",
+      "pronunciation": "awl-TUR-nuh-tiv",
+      "definition": "another choice you could pick instead",
+      "example": "If the train is full, the overnight bus is a cheaper alternative.",
+      "rootId": "alter",
+      "family": [
+        "alternate",
+        "alternatively"
+      ],
+      "synonyms": [
+        "option",
+        "choice"
+      ],
+      "antonyms": [],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 2,
+      "tags": [
+        "everyday",
+        "roots"
+      ],
+      "distractors": [
+        "a reason for being late to work",
+        "a mistake made in a hurry",
+        "a letter asking for a day's leave"
+      ]
+    },
+    {
+      "id": "alter",
+      "word": "alter",
+      "pos": "verb",
+      "pronunciation": "AWL-ter",
+      "definition": "to change something, usually only a little",
+      "example": "The tailor altered the sherwani just two days before the wedding.",
+      "rootId": "alter",
+      "family": [
+        "alteration",
+        "unaltered"
+      ],
+      "synonyms": [
+        "change",
+        "modify"
+      ],
+      "antonyms": [
+        "keep",
+        "preserve"
+      ],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 2,
+      "tags": [
+        "everyday",
+        "roots"
+      ],
+      "distractors": [
+        "to sell something at a lower price",
+        "to argue loudly in a public place",
+        "to copy another person's work"
+      ]
+    },
+    {
+      "id": "alteration",
+      "word": "alteration",
+      "pos": "noun",
+      "pronunciation": "awl-tuh-RAY-shun",
+      "definition": "a change made to something",
+      "example": "The builder made one alteration to the flat plan: a bigger balcony.",
+      "rootId": "alter",
+      "family": [
+        "alter",
+        "altered"
+      ],
+      "synonyms": [
+        "modification",
+        "change"
+      ],
+      "antonyms": [],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 3,
+      "tags": [
+        "everyday",
+        "roots"
+      ],
+      "distractors": [
+        "a loud and angry argument",
+        "a gift given at a festival",
+        "a delay in a train's arrival"
+      ]
+    },
+    {
+      "id": "altercation",
+      "word": "altercation",
+      "pos": "noun",
+      "pronunciation": "awl-ter-KAY-shun",
+      "definition": "a noisy, heated argument",
+      "example": "An altercation broke out between two fans after the last over of the match.",
+      "rootId": "alter",
+      "family": [],
+      "synonyms": [
+        "quarrel",
+        "row",
+        "dispute"
+      ],
+      "antonyms": [
+        "agreement"
+      ],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "conflict",
+        "news"
+      ],
+      "distractors": [
+        "a small change to a design",
+        "a polite request for help",
+        "a quiet walk after dinner"
+      ]
+    },
+    {
+      "id": "alter-ego",
+      "word": "alter ego",
+      "pos": "noun",
+      "pronunciation": "AWL-ter EE-goh",
+      "definition": "a second self; a close friend who thinks and acts just like you",
+      "example": "My roommate is my alter ego; we even order the same thali at the mess.",
+      "rootId": "alter",
+      "family": [
+        "ego",
+        "alter"
+      ],
+      "synonyms": [
+        "second self",
+        "kindred spirit"
+      ],
+      "antonyms": [],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 3,
+      "tags": [
+        "personality",
+        "friendship"
+      ],
+      "distractors": [
+        "a rival who always tries to beat you",
+        "a boss who gives unclear orders",
+        "a relative you meet only at weddings"
+      ]
+    },
+    {
+      "id": "introvert",
+      "word": "introvert",
+      "pos": "noun",
+      "pronunciation": "IN-truh-vurt",
+      "definition": "a quiet person who prefers time alone or with a few close people",
+      "example": "As an introvert, Arjun enjoyed the library more than the hostel's late-night parties.",
+      "rootId": "intro",
+      "family": [
+        "introverted",
+        "introversion"
+      ],
+      "synonyms": [
+        "reserved person"
+      ],
+      "antonyms": [
+        "extrovert"
+      ],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 2,
+      "tags": [
+        "personality",
+        "character"
+      ],
+      "distractors": [
+        "a person who travels abroad very often",
+        "someone who repairs old machines",
+        "a person who loves large, noisy parties"
+      ]
+    },
+    {
+      "id": "extrovert",
+      "word": "extrovert",
+      "pos": "noun",
+      "pronunciation": "EK-struh-vurt",
+      "definition": "an outgoing person who enjoys being around lots of people",
+      "example": "The extrovert in our team had chatted with every guest at the sangeet by nine.",
+      "rootId": "extro",
+      "family": [
+        "extroverted",
+        "extroversion"
+      ],
+      "synonyms": [
+        "outgoing person"
+      ],
+      "antonyms": [
+        "introvert"
+      ],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 2,
+      "tags": [
+        "personality",
+        "character"
+      ],
+      "distractors": [
+        "a person who prefers working alone at home",
+        "someone who follows a very strict diet",
+        "a person who writes long letters"
+      ]
+    },
+    {
+      "id": "ambivert",
+      "word": "ambivert",
+      "pos": "noun",
+      "pronunciation": "AM-bee-vurt",
+      "definition": "a person who is sometimes outgoing and sometimes quiet",
+      "example": "Most of us are ambiverts: chatty at a family wedding, silent on the Monday commute.",
+      "rootId": "verto",
+      "family": [
+        "introvert",
+        "extrovert"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "personality",
+        "character"
+      ],
+      "distractors": [
+        "a person who fears both heights and water",
+        "someone who speaks two languages fluently",
+        "a person who hates both noise and silence"
+      ]
+    },
+    {
+      "id": "ambidextrous",
+      "word": "ambidextrous",
+      "pos": "adjective",
+      "pronunciation": "am-bee-DEK-strus",
+      "definition": "able to use both hands equally well",
+      "example": "The ambidextrous bowler switched arms mid-over and confused the batsman.",
+      "rootId": "ambi",
+      "family": [
+        "ambidexterity"
+      ],
+      "synonyms": [
+        "two-handed"
+      ],
+      "antonyms": [],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "skills",
+        "roots"
+      ],
+      "distractors": [
+        "able to run fast in both directions",
+        "afraid of sharp objects and knives",
+        "having unusually long arms"
+      ]
+    },
+    {
+      "id": "dexterous",
+      "word": "dexterous",
+      "pos": "adjective",
+      "pronunciation": "DEK-strus",
+      "definition": "skilful and quick, especially with the hands",
+      "example": "The dexterous cook at the dhaba folded forty momos in ten minutes.",
+      "rootId": "dexter",
+      "family": [
+        "dexterity",
+        "dexterously"
+      ],
+      "synonyms": [
+        "nimble",
+        "deft"
+      ],
+      "antonyms": [
+        "clumsy"
+      ],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "skills",
+        "character"
+      ],
+      "distractors": [
+        "slow and careful with money",
+        "unable to sit still for long",
+        "rude to people older than you"
+      ]
+    },
+    {
+      "id": "dexterity",
+      "word": "dexterity",
+      "pos": "noun",
+      "pronunciation": "dek-STER-uh-tee",
+      "definition": "skill and speed in using your hands or mind",
+      "example": "Repairing tiny phone circuits needs real dexterity.",
+      "rootId": "dexter",
+      "family": [
+        "dexterous",
+        "ambidexterity"
+      ],
+      "synonyms": [
+        "skill",
+        "deftness"
+      ],
+      "antonyms": [
+        "clumsiness"
+      ],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "skills"
+      ],
+      "distractors": [
+        "a habit of arriving late everywhere",
+        "a strong dislike of hard work",
+        "a fear of speaking in a group"
+      ]
+    },
+    {
+      "id": "sinister",
+      "word": "sinister",
+      "pos": "adjective",
+      "pronunciation": "SIN-uh-ster",
+      "definition": "seeming evil or threatening, as if something bad will happen",
+      "example": "The empty corridor of the old hostel looked sinister after the power cut.",
+      "rootId": "sinister",
+      "family": [],
+      "synonyms": [
+        "menacing",
+        "threatening"
+      ],
+      "antonyms": [
+        "harmless",
+        "innocent"
+      ],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 3,
+      "tags": [
+        "description",
+        "roots"
+      ],
+      "distractors": [
+        "bright, cheerful and full of colour",
+        "expensive but of poor quality",
+        "extremely tired after a long journey"
+      ]
+    },
+    {
+      "id": "gauche",
+      "word": "gauche",
+      "pos": "adjective",
+      "pronunciation": "GOHSH",
+      "definition": "socially awkward; lacking tact or grace",
+      "example": "Asking the bride's father about the wedding budget was a gauche thing to do.",
+      "rootId": "gauche",
+      "family": [
+        "gaucherie"
+      ],
+      "synonyms": [
+        "awkward",
+        "tactless"
+      ],
+      "antonyms": [
+        "tactful",
+        "adroit"
+      ],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "personality",
+        "manners"
+      ],
+      "distractors": [
+        "very rich and fond of showing it off",
+        "quick to get angry over small things",
+        "strongly built and athletic"
+      ]
+    },
+    {
+      "id": "gaucherie",
+      "word": "gaucherie",
+      "pos": "noun",
+      "pronunciation": "GOH-shuh-ree",
+      "definition": "awkward, tactless behaviour that embarrasses people",
+      "example": "His gaucherie at the client dinner, talking with his mouth full, cost him the deal.",
+      "rootId": "gauche",
+      "family": [
+        "gauche"
+      ],
+      "synonyms": [
+        "clumsiness",
+        "tactlessness"
+      ],
+      "antonyms": [
+        "finesse",
+        "adroitness"
+      ],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "manners"
+      ],
+      "distractors": [
+        "a fancy French pastry with cream",
+        "careful planning before a long trip",
+        "a natural talent for telling jokes"
+      ]
+    },
+    {
+      "id": "adroit",
+      "word": "adroit",
+      "pos": "adjective",
+      "pronunciation": "uh-DROYT",
+      "definition": "clever and skilful, especially in handling difficult situations",
+      "example": "An adroit anchor calmed the panel when the TV debate turned ugly.",
+      "rootId": "droit",
+      "family": [
+        "adroitness",
+        "adroitly"
+      ],
+      "synonyms": [
+        "deft",
+        "skilful"
+      ],
+      "antonyms": [
+        "clumsy",
+        "gauche"
+      ],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "skills",
+        "character"
+      ],
+      "distractors": [
+        "loud and unwilling to listen to others",
+        "worried about small health problems",
+        "fond of old-fashioned customs"
+      ]
+    },
+    {
+      "id": "misanthrope",
+      "word": "misanthrope",
+      "pos": "noun",
+      "pronunciation": "MIS-un-throhp",
+      "definition": "a person who dislikes and distrusts people in general",
+      "example": "After years in a crowded call centre, my uncle has turned into a grumpy misanthrope.",
+      "rootId": "misein",
+      "family": [
+        "misanthropy",
+        "misanthropic",
+        "misanthropist"
+      ],
+      "synonyms": [
+        "cynic",
+        "loner"
+      ],
+      "antonyms": [
+        "philanthropist"
+      ],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "personality",
+        "character"
+      ],
+      "distractors": [
+        "a person who gives large sums to charity",
+        "a collector of old maps and coins",
+        "someone who is scared of open spaces"
+      ]
+    },
+    {
+      "id": "misanthropic",
+      "word": "misanthropic",
+      "pos": "adjective",
+      "pronunciation": "mis-un-THROP-ik",
+      "definition": "disliking and distrusting people in general",
+      "example": "His misanthropic jokes at the office party made everyone uncomfortable.",
+      "rootId": "anthropos",
+      "family": [
+        "misanthrope",
+        "misanthropy"
+      ],
+      "synonyms": [
+        "antisocial",
+        "cynical"
+      ],
+      "antonyms": [
+        "philanthropic",
+        "sociable"
+      ],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "personality"
+      ],
+      "distractors": [
+        "very generous with time and money",
+        "fond of reading about history",
+        "deeply afraid of falling ill"
+      ]
+    },
+    {
+      "id": "misogynist",
+      "word": "misogynist",
+      "pos": "noun",
+      "pronunciation": "muh-SOJ-uh-nist",
+      "definition": "a person who hates or looks down on women",
+      "example": "The comedian was called a misogynist after his jokes about women drivers.",
+      "rootId": "misein",
+      "family": [
+        "misogyny",
+        "misogynistic",
+        "misogynous"
+      ],
+      "synonyms": [
+        "sexist"
+      ],
+      "antonyms": [],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "personality",
+        "society"
+      ],
+      "distractors": [
+        "a person who refuses to eat meat",
+        "someone who writes popular film songs",
+        "a person who studies ocean currents"
+      ]
+    },
+    {
+      "id": "misogyny",
+      "word": "misogyny",
+      "pos": "noun",
+      "pronunciation": "muh-SOJ-uh-nee",
+      "definition": "hatred of, or prejudice against, women",
+      "example": "The survey showed how casual misogyny still shapes hiring at some firms.",
+      "rootId": "gyne",
+      "family": [
+        "misogynist",
+        "misogynistic"
+      ],
+      "synonyms": [
+        "sexism"
+      ],
+      "antonyms": [],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "society",
+        "news"
+      ],
+      "distractors": [
+        "the study of plant diseases",
+        "a fear of deep water",
+        "a love of large family gatherings"
+      ]
+    },
+    {
+      "id": "misogamist",
+      "word": "misogamist",
+      "pos": "noun",
+      "pronunciation": "muh-SOG-uh-mist",
+      "definition": "a person who hates the idea of marriage",
+      "example": "Every aunt at the wedding tried to find a match for my cousin, a cheerful misogamist.",
+      "rootId": "gamos",
+      "family": [
+        "misogamy",
+        "misogamous"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "relationships",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "relationships",
+        "marriage"
+      ],
+      "distractors": [
+        "a person who marries more than once",
+        "someone who cannot stand loud music",
+        "a person who studies the ocean floor"
+      ]
+    },
+    {
+      "id": "ascetic",
+      "word": "ascetic",
+      "pos": "noun",
+      "pronunciation": "uh-SET-ik",
+      "definition": "a person who lives very simply and gives up comfort and pleasure",
+      "example": "The ascetic at the Rishikesh ashram owned two pieces of cloth and a steel bowl.",
+      "rootId": "asketes",
+      "family": [
+        "asceticism",
+        "ascetic (adjective)"
+      ],
+      "synonyms": [
+        "hermit",
+        "monk"
+      ],
+      "antonyms": [
+        "hedonist"
+      ],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "personality",
+        "lifestyle"
+      ],
+      "distractors": [
+        "a person who loves fine food and parties",
+        "a critic who reviews new films",
+        "someone who trains racehorses"
+      ]
+    },
+    {
+      "id": "asceticism",
+      "word": "asceticism",
+      "pos": "noun",
+      "pronunciation": "uh-SET-uh-siz-um",
+      "definition": "a way of life that rejects comfort and pleasure",
+      "example": "During exam month, Kabir tried asceticism: no phone, no sweets, no cricket.",
+      "rootId": "asketes",
+      "family": [
+        "ascetic"
+      ],
+      "synonyms": [
+        "self-denial",
+        "austerity"
+      ],
+      "antonyms": [
+        "hedonism",
+        "indulgence"
+      ],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "lifestyle"
+      ],
+      "distractors": [
+        "the study of ancient coins",
+        "a love of bright colours",
+        "the habit of borrowing money"
+      ]
+    },
+    {
+      "id": "anthropology",
+      "word": "anthropology",
+      "pos": "noun",
+      "pronunciation": "an-thruh-POL-uh-jee",
+      "definition": "the study of human societies, cultures and how humans developed",
+      "example": "Her anthropology project compared wedding customs in three Rajasthan villages.",
+      "rootId": "anthropos",
+      "family": [
+        "anthropologist",
+        "anthropological"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 3,
+      "tags": [
+        "subjects",
+        "science"
+      ],
+      "distractors": [
+        "the study of insects and their habits",
+        "the science of building bridges",
+        "the study of weather patterns"
+      ]
+    },
+    {
+      "id": "anthropologist",
+      "word": "anthropologist",
+      "pos": "noun",
+      "pronunciation": "an-thruh-POL-uh-jist",
+      "definition": "a person who studies human societies and cultures",
+      "example": "An anthropologist spent a year living with a tribal community in the Nilgiris.",
+      "rootId": "anthropos",
+      "family": [
+        "anthropology",
+        "anthropological"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 3,
+      "tags": [
+        "professions",
+        "science"
+      ],
+      "distractors": [
+        "a doctor who treats bone injuries",
+        "a person who designs gardens",
+        "an expert in old paintings"
+      ]
+    },
+    {
+      "id": "philanthropist",
+      "word": "philanthropist",
+      "pos": "noun",
+      "pronunciation": "fi-LAN-thruh-pist",
+      "definition": "a person who gives money or time to help people in need",
+      "example": "A local philanthropist paid for a new library at our government school.",
+      "rootId": "anthropos",
+      "family": [
+        "philanthropy",
+        "philanthropic"
+      ],
+      "synonyms": [
+        "donor",
+        "benefactor"
+      ],
+      "antonyms": [
+        "misanthrope"
+      ],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 3,
+      "tags": [
+        "personality",
+        "society"
+      ],
+      "distractors": [
+        "a person who collects rare stamps",
+        "someone who dislikes most people",
+        "a person who studies old languages"
+      ]
+    },
+    {
+      "id": "philanthropy",
+      "word": "philanthropy",
+      "pos": "noun",
+      "pronunciation": "fi-LAN-thruh-pee",
+      "definition": "giving money or help to improve other people's lives",
+      "example": "The company's philanthropy pays for free eye camps across Maharashtra.",
+      "rootId": "anthropos",
+      "family": [
+        "philanthropist",
+        "philanthropic"
+      ],
+      "synonyms": [
+        "charity"
+      ],
+      "antonyms": [
+        "misanthropy"
+      ],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 3,
+      "tags": [
+        "society",
+        "news"
+      ],
+      "distractors": [
+        "a love of old books and maps",
+        "the study of the human mind",
+        "a fear of meeting new people"
+      ]
+    },
+    {
+      "id": "philanthropic",
+      "word": "philanthropic",
+      "pos": "adjective",
+      "pronunciation": "fil-un-THROP-ik",
+      "definition": "generous in helping people, especially by giving money",
+      "example": "The trust is known for philanthropic work in rural health and education.",
+      "rootId": "anthropos",
+      "family": [
+        "philanthropist",
+        "philanthropy"
+      ],
+      "synonyms": [
+        "charitable",
+        "generous"
+      ],
+      "antonyms": [
+        "misanthropic"
+      ],
+      "theme": "personality",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "society",
+        "news"
+      ],
+      "distractors": [
+        "relating to stamp collecting",
+        "unwilling to trust anyone at all",
+        "interested in old buildings"
+      ]
+    },
+    {
+      "id": "monogamy",
+      "word": "monogamy",
+      "pos": "noun",
+      "pronunciation": "muh-NOG-uh-mee",
+      "definition": "being married to, or partnered with, only one person at a time",
+      "example": "Indian law requires monogamy for most marriages.",
+      "rootId": "gamos",
+      "family": [
+        "monogamous",
+        "monogamist"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "polygamy"
+      ],
+      "theme": "relationships",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "relationships",
+        "marriage"
+      ],
+      "distractors": [
+        "living alone in the mountains",
+        "a long speech given by one person",
+        "a business owned by one person"
+      ]
+    },
+    {
+      "id": "monogamous",
+      "word": "monogamous",
+      "pos": "adjective",
+      "pronunciation": "muh-NOG-uh-mus",
+      "definition": "having only one husband, wife or partner at a time",
+      "example": "Swans are famous for being monogamous birds.",
+      "rootId": "monos",
+      "family": [
+        "monogamy"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "polygamous"
+      ],
+      "theme": "relationships",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "relationships",
+        "marriage"
+      ],
+      "distractors": [
+        "speaking in one flat, boring tone",
+        "owning only one house",
+        "living in one city all your life"
+      ]
+    },
+    {
+      "id": "bigamy",
+      "word": "bigamy",
+      "pos": "noun",
+      "pronunciation": "BIG-uh-mee",
+      "definition": "the crime of marrying someone while still legally married to another",
+      "example": "The groom was arrested for bigamy when his first wife turned up at the wedding.",
+      "rootId": "bi",
+      "family": [
+        "bigamist",
+        "bigamous"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "relationships",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "relationships",
+        "law"
+      ],
+      "distractors": [
+        "the habit of speaking two languages at home",
+        "a fear of large animals",
+        "a business run by two partners"
+      ]
+    },
+    {
+      "id": "bigamist",
+      "word": "bigamist",
+      "pos": "noun",
+      "pronunciation": "BIG-uh-mist",
+      "definition": "a person who marries again while still married to someone else",
+      "example": "The serial's big twist revealed that the hero was a bigamist.",
+      "rootId": "gamos",
+      "family": [
+        "bigamy",
+        "bigamous"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "relationships",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "relationships",
+        "law"
+      ],
+      "distractors": [
+        "a person who hates all of humanity",
+        "someone who keeps two pet dogs",
+        "a person who works two jobs"
+      ]
+    },
+    {
+      "id": "polygamy",
+      "word": "polygamy",
+      "pos": "noun",
+      "pronunciation": "puh-LIG-uh-mee",
+      "definition": "the custom of having more than one wife or husband at once",
+      "example": "Our history lecture covered polygamy among medieval kings.",
+      "rootId": "polys",
+      "family": [
+        "polygamous",
+        "polygamist"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "monogamy"
+      ],
+      "theme": "relationships",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "relationships",
+        "marriage"
+      ],
+      "distractors": [
+        "the practice of eating only one meal a day",
+        "the study of many languages at once",
+        "the belief that there is only one god"
+      ]
+    },
+    {
+      "id": "polyandry",
+      "word": "polyandry",
+      "pos": "noun",
+      "pronunciation": "POL-ee-an-dree",
+      "definition": "a custom in which a woman has more than one husband",
+      "example": "The sociology professor explained where polyandry was once practised in the Himalayas.",
+      "rootId": "andros",
+      "family": [
+        "polyandrous",
+        "polyandrist"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "relationships",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "relationships",
+        "marriage"
+      ],
+      "distractors": [
+        "a custom in which one man leads the whole village",
+        "the medical study of men's diseases",
+        "a law that bans second marriages"
+      ]
+    },
+    {
+      "id": "polygyny",
+      "word": "polygyny",
+      "pos": "noun",
+      "pronunciation": "puh-LIJ-uh-nee",
+      "definition": "a custom in which a man has more than one wife",
+      "example": "The anthropologist compared polygyny in two farming communities.",
+      "rootId": "gyne",
+      "family": [
+        "polygynous",
+        "polygynist"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "relationships",
+      "chapter": "WP-3",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "relationships",
+        "marriage"
+      ],
+      "distractors": [
+        "a custom in which a woman has several husbands",
+        "the medical study of women's health",
+        "a rule that bans all marriages"
+      ]
+    },
+    {
+      "id": "internist",
+      "word": "internist",
+      "pos": "noun",
+      "pronunciation": "in-TUR-nist",
+      "definition": "a doctor who diagnoses and treats diseases of the internal organs",
+      "example": "The internist ordered blood tests before deciding what was making Dadi so tired.",
+      "rootId": "internus",
+      "family": [
+        "internal medicine"
+      ],
+      "synonyms": [
+        "physician"
+      ],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "medicine",
+        "doctors"
+      ],
+      "distractors": [
+        "a trainee who has just joined a company",
+        "a doctor who only treats children's teeth",
+        "a nurse who works night shifts"
+      ]
+    },
+    {
+      "id": "intern",
+      "word": "intern",
+      "pos": "noun",
+      "pronunciation": "IN-turn",
+      "definition": "a student or trainee who works somewhere to gain experience",
+      "example": "The summer intern at our Pune office fixed the slow Excel sheets in a day.",
+      "rootId": "internus",
+      "family": [
+        "internship"
+      ],
+      "synonyms": [
+        "trainee",
+        "apprentice"
+      ],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 2,
+      "tags": [
+        "workplace",
+        "medicine"
+      ],
+      "distractors": [
+        "a senior manager who signs contracts",
+        "a guard at the office gate",
+        "a customer who complains often"
+      ]
+    },
+    {
+      "id": "internal",
+      "word": "internal",
+      "pos": "adjective",
+      "pronunciation": "in-TUR-nul",
+      "definition": "inside something, such as the body or an organisation",
+      "example": "The company held an internal meeting before the news went public.",
+      "rootId": "internus",
+      "family": [
+        "internally",
+        "internist"
+      ],
+      "synonyms": [
+        "inner",
+        "inside"
+      ],
+      "antonyms": [
+        "external"
+      ],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 2,
+      "tags": [
+        "everyday",
+        "workplace"
+      ],
+      "distractors": [
+        "happening once every few years",
+        "built entirely of wood",
+        "very loud and unpleasant"
+      ]
+    },
+    {
+      "id": "gynecologist",
+      "word": "gynecologist",
+      "pos": "noun",
+      "pronunciation": "gy-nuh-KOL-uh-jist",
+      "definition": "a doctor who specialises in women's reproductive health",
+      "example": "My sister's gynecologist at the Lucknow clinic advised more iron in her diet.",
+      "rootId": "gyne",
+      "family": [
+        "gynecology",
+        "gynecological",
+        "gynaecologist (British/Indian spelling)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 3,
+      "tags": [
+        "medicine",
+        "doctors"
+      ],
+      "distractors": [
+        "a doctor who treats diseases of the skin",
+        "a doctor who treats heart problems",
+        "a doctor who sets broken bones"
+      ]
+    },
+    {
+      "id": "obstetrician",
+      "word": "obstetrician",
+      "pos": "noun",
+      "pronunciation": "ob-stuh-TRISH-un",
+      "definition": "a doctor who cares for women during pregnancy and childbirth",
+      "example": "The obstetrician reached the hospital at 3 a.m. to deliver the twins.",
+      "rootId": "obstetrix",
+      "family": [
+        "obstetrics",
+        "obstetric"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "medicine",
+        "doctors"
+      ],
+      "distractors": [
+        "a doctor who looks after elderly patients",
+        "a specialist who fixes crooked teeth",
+        "a doctor who treats nerve pain"
+      ]
+    },
+    {
+      "id": "obstetrics",
+      "word": "obstetrics",
+      "pos": "noun",
+      "pronunciation": "ob-STET-riks",
+      "definition": "the branch of medicine that deals with pregnancy and childbirth",
+      "example": "After her MBBS, Anjali chose obstetrics because she loves working in the labour ward.",
+      "rootId": "obstetrix",
+      "family": [
+        "obstetrician",
+        "obstetric"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "medicine",
+        "subjects"
+      ],
+      "distractors": [
+        "the branch of medicine that deals with old age",
+        "the study of rocks and minerals",
+        "the science of sound and music"
+      ]
+    },
+    {
+      "id": "pediatrician",
+      "word": "pediatrician",
+      "pos": "noun",
+      "pronunciation": "pee-dee-uh-TRISH-un",
+      "definition": "a doctor who treats babies and children",
+      "example": "The pediatrician said the baby's cough was only a mild cold.",
+      "rootId": "paidos",
+      "family": [
+        "pediatrics",
+        "pediatric",
+        "paediatrician (British/Indian spelling)"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 3,
+      "tags": [
+        "medicine",
+        "doctors"
+      ],
+      "distractors": [
+        "a doctor who treats problems of the feet",
+        "a doctor who treats eye diseases",
+        "a doctor who treats mental illness"
+      ]
+    },
+    {
+      "id": "pediatrics",
+      "word": "pediatrics",
+      "pos": "noun",
+      "pronunciation": "pee-dee-AT-riks",
+      "definition": "the branch of medicine that deals with children's health",
+      "example": "The hospital's pediatrics ward is painted with cartoon animals.",
+      "rootId": "iatreia",
+      "family": [
+        "pediatrician",
+        "pediatric"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "geriatrics"
+      ],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "medicine",
+        "subjects"
+      ],
+      "distractors": [
+        "the branch of medicine that deals with the feet",
+        "the study of walking and running",
+        "the branch of medicine that deals with teeth"
+      ]
+    },
+    {
+      "id": "pedagogy",
+      "word": "pedagogy",
+      "pos": "noun",
+      "pronunciation": "PED-uh-goh-jee",
+      "definition": "the method and practice of teaching",
+      "example": "The B.Ed. course covers pedagogy, child psychology and lesson planning.",
+      "rootId": "paidos",
+      "family": [
+        "pedagogical",
+        "pedagogue"
+      ],
+      "synonyms": [
+        "teaching methods"
+      ],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "education",
+        "exam"
+      ],
+      "distractors": [
+        "the study of children's diseases",
+        "the art of public speaking",
+        "the rules for writing poetry"
+      ]
+    },
+    {
+      "id": "pedagogue",
+      "word": "pedagogue",
+      "pos": "noun",
+      "pronunciation": "PED-uh-gog",
+      "definition": "a teacher, especially a strict or old-fashioned one",
+      "example": "Our maths sir was a stern pedagogue who made us recite tables every morning.",
+      "rootId": "agogos",
+      "family": [
+        "pedagogy",
+        "pedagogical"
+      ],
+      "synonyms": [
+        "schoolmaster"
+      ],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "education"
+      ],
+      "distractors": [
+        "a politician who stirs up angry crowds",
+        "a doctor who treats young children",
+        "a person who walks for exercise"
+      ]
+    },
+    {
+      "id": "demagogue",
+      "word": "demagogue",
+      "pos": "noun",
+      "pronunciation": "DEM-uh-gog",
+      "definition": "a politician who wins support by stirring up people's emotions and fears",
+      "example": "The columnist warned that a demagogue offers easy enemies instead of real solutions.",
+      "rootId": "demos",
+      "family": [
+        "demagoguery",
+        "demagogic"
+      ],
+      "synonyms": [
+        "rabble-rouser"
+      ],
+      "antonyms": [
+        "statesman"
+      ],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "politics",
+        "news"
+      ],
+      "distractors": [
+        "an official who counts votes at an election",
+        "a teacher of very young children",
+        "a judge who settles land disputes"
+      ]
+    },
+    {
+      "id": "demagoguery",
+      "word": "demagoguery",
+      "pos": "noun",
+      "pronunciation": "dem-uh-GOG-uh-ree",
+      "definition": "winning power by exciting people's prejudices and anger",
+      "example": "Calling every critic a traitor is classic demagoguery.",
+      "rootId": "demos",
+      "family": [
+        "demagogue",
+        "demagogic"
+      ],
+      "synonyms": [
+        "rabble-rousing"
+      ],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "politics",
+        "news"
+      ],
+      "distractors": [
+        "the careful study of population data",
+        "the practice of teaching by example",
+        "a system of voting by raising hands"
+      ]
+    },
+    {
+      "id": "pedestrian",
+      "word": "pedestrian",
+      "pos": "noun",
+      "pronunciation": "puh-DES-tree-un",
+      "definition": "a person walking along a road instead of driving or riding",
+      "example": "Pedestrians in Bengaluru often walk on the road because the footpaths are broken.",
+      "rootId": "pedis",
+      "family": [
+        "pedal",
+        "pedestal"
+      ],
+      "synonyms": [
+        "walker"
+      ],
+      "antonyms": [
+        "driver"
+      ],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 2,
+      "tags": [
+        "everyday",
+        "city"
+      ],
+      "distractors": [
+        "a person who rides a motorbike daily",
+        "a doctor who treats young children",
+        "a shop that sells bicycles"
+      ]
+    },
+    {
+      "id": "dermatologist",
+      "word": "dermatologist",
+      "pos": "noun",
+      "pronunciation": "dur-muh-TOL-uh-jist",
+      "definition": "a doctor who treats skin, hair and nail problems",
+      "example": "Before the wedding, she saw a dermatologist about the acne on her chin.",
+      "rootId": "derma",
+      "family": [
+        "dermatology",
+        "dermatological"
+      ],
+      "synonyms": [
+        "skin specialist"
+      ],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 3,
+      "tags": [
+        "medicine",
+        "doctors"
+      ],
+      "distractors": [
+        "a doctor who treats the heart",
+        "a doctor who treats the brain and nerves",
+        "a doctor who treats eye diseases"
+      ]
+    },
+    {
+      "id": "dermatology",
+      "word": "dermatology",
+      "pos": "noun",
+      "pronunciation": "dur-muh-TOL-uh-jee",
+      "definition": "the branch of medicine that deals with the skin",
+      "example": "Dermatology seats in the PG entrance exam fill up very fast.",
+      "rootId": "logos",
+      "family": [
+        "dermatologist",
+        "dermatological"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "medicine",
+        "subjects"
+      ],
+      "distractors": [
+        "the study of ancient writing",
+        "the branch of medicine that deals with bones",
+        "the science of measuring rainfall"
+      ]
+    },
+    {
+      "id": "hypodermic",
+      "word": "hypodermic",
+      "pos": "adjective",
+      "pronunciation": "hy-puh-DUR-mik",
+      "definition": "used for injecting medicine under the skin",
+      "example": "The nurse used a fresh hypodermic needle for each child at the vaccination camp.",
+      "rootId": "hypos",
+      "family": [
+        "hypodermis",
+        "epidermis"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "medicine"
+      ],
+      "distractors": [
+        "relating to the surface of the moon",
+        "causing a very high fever",
+        "used for stitching deep cuts"
+      ]
+    },
+    {
+      "id": "epidermis",
+      "word": "epidermis",
+      "pos": "noun",
+      "pronunciation": "ep-i-DUR-mis",
+      "definition": "the thin outer layer of the skin",
+      "example": "Sunburn damages the epidermis first.",
+      "rootId": "derma",
+      "family": [
+        "dermis",
+        "dermal"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "medicine",
+        "body"
+      ],
+      "distractors": [
+        "the hard outer shell of a tooth",
+        "the lining inside the stomach",
+        "the soft centre of a bone"
+      ]
+    },
+    {
+      "id": "taxidermist",
+      "word": "taxidermist",
+      "pos": "noun",
+      "pronunciation": "TAK-si-dur-mist",
+      "definition": "a person who stuffs and mounts the skins of dead animals",
+      "example": "The palace museum hired a taxidermist to restore its old stuffed tiger.",
+      "rootId": "derma",
+      "family": [
+        "taxidermy"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "professions"
+      ],
+      "distractors": [
+        "a person who calculates income tax",
+        "a person who drives a taxi for tourists",
+        "a person who trains circus animals"
+      ]
+    },
+    {
+      "id": "pachyderm",
+      "word": "pachyderm",
+      "pos": "noun",
+      "pronunciation": "PAK-i-durm",
+      "definition": "a large thick-skinned animal, such as an elephant or rhino",
+      "example": "The temple's pachyderm led the festival procession through Thrissur.",
+      "rootId": "derma",
+      "family": [
+        "pachydermatous"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "animals"
+      ],
+      "distractors": [
+        "a small bird with bright feathers",
+        "a snake that lives in trees",
+        "a fish found in deep oceans"
+      ]
+    },
+    {
+      "id": "dermatitis",
+      "word": "dermatitis",
+      "pos": "noun",
+      "pronunciation": "dur-muh-TY-tis",
+      "definition": "inflammation of the skin that causes redness and itching",
+      "example": "The new detergent gave the dhobi a bad case of dermatitis on his hands.",
+      "rootId": "itis",
+      "family": [
+        "dermatologist"
+      ],
+      "synonyms": [
+        "eczema"
+      ],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "medicine",
+        "illness"
+      ],
+      "distractors": [
+        "inflammation of the joints",
+        "a lack of iron in the blood",
+        "a painful infection of the ear"
+      ]
+    },
+    {
+      "id": "ophthalmologist",
+      "word": "ophthalmologist",
+      "pos": "noun",
+      "pronunciation": "of-thal-MOL-uh-jist",
+      "definition": "a medical doctor who treats eye diseases and performs eye surgery",
+      "example": "The ophthalmologist at the eye camp removed my grandfather's cataract.",
+      "rootId": "ophthalmos",
+      "family": [
+        "ophthalmology",
+        "ophthalmic"
+      ],
+      "synonyms": [
+        "eye specialist",
+        "oculist"
+      ],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "medicine",
+        "doctors"
+      ],
+      "distractors": [
+        "a doctor who treats skin allergies",
+        "a doctor who treats newborn babies",
+        "a doctor who treats mental illness"
+      ]
+    },
+    {
+      "id": "ophthalmology",
+      "word": "ophthalmology",
+      "pos": "noun",
+      "pronunciation": "of-thal-MOL-uh-jee",
+      "definition": "the branch of medicine that deals with the eyes",
+      "example": "She chose ophthalmology because she wanted to run free cataract camps.",
+      "rootId": "ophthalmos",
+      "family": [
+        "ophthalmologist",
+        "ophthalmic"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "medicine",
+        "subjects"
+      ],
+      "distractors": [
+        "the branch of medicine that deals with the lungs",
+        "the study of birds and their nests",
+        "the science of sound waves"
+      ]
+    },
+    {
+      "id": "ocular",
+      "word": "ocular",
+      "pos": "adjective",
+      "pronunciation": "OK-yuh-ler",
+      "definition": "relating to the eyes or eyesight",
+      "example": "Long hours on screens can cause ocular strain.",
+      "rootId": "oculus",
+      "family": [
+        "oculist",
+        "binocular"
+      ],
+      "synonyms": [
+        "visual",
+        "optic"
+      ],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "medicine",
+        "body"
+      ],
+      "distractors": [
+        "relating to the ears and hearing",
+        "relating to the sea",
+        "relating to the stomach"
+      ]
+    },
+    {
+      "id": "oculist",
+      "word": "oculist",
+      "pos": "noun",
+      "pronunciation": "OK-yuh-list",
+      "definition": "an older word for an eye doctor",
+      "example": "My grandmother still calls her eye doctor 'the oculist'.",
+      "rootId": "oculus",
+      "family": [
+        "ocular"
+      ],
+      "synonyms": [
+        "ophthalmologist"
+      ],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "medicine",
+        "doctors"
+      ],
+      "distractors": [
+        "a person who studies the oceans",
+        "an expert in ancient coins",
+        "a fortune teller who reads palms"
+      ]
+    },
+    {
+      "id": "monocle",
+      "word": "monocle",
+      "pos": "noun",
+      "pronunciation": "MON-uh-kul",
+      "definition": "a single round lens worn over one eye",
+      "example": "The actor playing a British officer wore a monocle in the period film.",
+      "rootId": "monos",
+      "family": [
+        "binoculars",
+        "ocular"
+      ],
+      "synonyms": [
+        "eyeglass"
+      ],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "objects"
+      ],
+      "distractors": [
+        "a cycle with only one wheel",
+        "a speech by one actor on stage",
+        "a ring worn on one finger"
+      ]
+    },
+    {
+      "id": "binoculars",
+      "word": "binoculars",
+      "pos": "noun",
+      "pronunciation": "buh-NOK-yuh-lerz",
+      "definition": "a device with two lenses for seeing faraway things clearly",
+      "example": "We shared one pair of binoculars to spot the flamingos at the lake.",
+      "rootId": "oculus",
+      "family": [
+        "binocular",
+        "monocle"
+      ],
+      "synonyms": [
+        "field glasses"
+      ],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 2,
+      "tags": [
+        "objects",
+        "everyday"
+      ],
+      "distractors": [
+        "a device for measuring body temperature",
+        "a pair of heavy gloves for welding",
+        "a box for storing spectacles"
+      ]
+    },
+    {
+      "id": "inoculate",
+      "word": "inoculate",
+      "pos": "verb",
+      "pronunciation": "in-OK-yuh-layt",
+      "definition": "to protect someone from a disease by giving them a vaccine",
+      "example": "Health workers inoculated every child in the village against measles.",
+      "rootId": "oculus",
+      "family": [
+        "inoculation"
+      ],
+      "synonyms": [
+        "vaccinate",
+        "immunise"
+      ],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "medicine",
+        "health"
+      ],
+      "distractors": [
+        "to clean a wound with soap and water",
+        "to examine someone's eyes",
+        "to pull out a tooth"
+      ]
+    },
+    {
+      "id": "optometrist",
+      "word": "optometrist",
+      "pos": "noun",
+      "pronunciation": "op-TOM-uh-trist",
+      "definition": "a trained professional who tests eyesight and prescribes glasses",
+      "example": "The optometrist at the mall checked my eyes and changed my lens power.",
+      "rootId": "metron",
+      "family": [
+        "optometry"
+      ],
+      "synonyms": [
+        "eye tester"
+      ],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "medicine",
+        "professions"
+      ],
+      "distractors": [
+        "a doctor who operates on the heart",
+        "a person who measures land for buildings",
+        "an engineer who designs cameras"
+      ]
+    },
+    {
+      "id": "optician",
+      "word": "optician",
+      "pos": "noun",
+      "pronunciation": "op-TISH-un",
+      "definition": "a person who makes and sells glasses and contact lenses",
+      "example": "The optician on FC Road had my new spectacles ready in an hour.",
+      "rootId": "opsis",
+      "family": [
+        "optical",
+        "optics"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 3,
+      "tags": [
+        "professions",
+        "everyday"
+      ],
+      "distractors": [
+        "a doctor who treats ear infections",
+        "a shopkeeper who sells watches",
+        "a person who paints shop signboards"
+      ]
+    },
+    {
+      "id": "optical",
+      "word": "optical",
+      "pos": "adjective",
+      "pronunciation": "OP-ti-kul",
+      "definition": "relating to sight, light or lenses",
+      "example": "An optical illusion made the highway look wet in the summer heat.",
+      "rootId": "opsis",
+      "family": [
+        "optics",
+        "optician"
+      ],
+      "synonyms": [
+        "visual"
+      ],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 2,
+      "tags": [
+        "science",
+        "everyday"
+      ],
+      "distractors": [
+        "relating to sound and hearing",
+        "relating to smell and taste",
+        "relating to money and banks"
+      ]
+    },
+    {
+      "id": "optics",
+      "word": "optics",
+      "pos": "noun",
+      "pronunciation": "OP-tiks",
+      "definition": "the science of light and sight; also how something looks to the public",
+      "example": "The minister cancelled the lavish party because the optics were terrible.",
+      "rootId": "opsis",
+      "family": [
+        "optical",
+        "optician"
+      ],
+      "synonyms": [
+        "appearance",
+        "image"
+      ],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 3,
+      "tags": [
+        "science",
+        "news"
+      ],
+      "distractors": [
+        "the science of earthquakes",
+        "the study of family history",
+        "the art of making pottery"
+      ]
+    },
+    {
+      "id": "orthopedist",
+      "word": "orthopedist",
+      "pos": "noun",
+      "pronunciation": "or-thuh-PEE-dist",
+      "definition": "a doctor who treats bones, joints and muscles",
+      "example": "After the bike accident, the orthopedist put a cast on his leg.",
+      "rootId": "orthos",
+      "family": [
+        "orthopedics",
+        "orthopedic",
+        "orthopaedic (British/Indian spelling)"
+      ],
+      "synonyms": [
+        "bone specialist"
+      ],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "medicine",
+        "doctors"
+      ],
+      "distractors": [
+        "a doctor who treats only young children",
+        "a doctor who treats skin diseases",
+        "a dentist who treats gum disease"
+      ]
+    },
+    {
+      "id": "orthopedic",
+      "word": "orthopedic",
+      "pos": "adjective",
+      "pronunciation": "or-thuh-PEE-dik",
+      "definition": "relating to the treatment of bones and joints",
+      "example": "Papa bought an orthopedic mattress for his back pain.",
+      "rootId": "orthos",
+      "family": [
+        "orthopedist",
+        "orthopedics"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 3,
+      "tags": [
+        "medicine",
+        "everyday"
+      ],
+      "distractors": [
+        "relating to the treatment of teeth",
+        "relating to heart surgery",
+        "relating to hair loss"
+      ]
+    },
+    {
+      "id": "orthodontist",
+      "word": "orthodontist",
+      "pos": "noun",
+      "pronunciation": "or-thuh-DON-tist",
+      "definition": "a dentist who straightens crooked teeth, often using braces",
+      "example": "My niece visits the orthodontist every month to have her braces tightened.",
+      "rootId": "odontos",
+      "family": [
+        "orthodontics",
+        "orthodontic",
+        "orthodontia"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "medicine",
+        "doctors"
+      ],
+      "distractors": [
+        "a doctor who sets broken bones",
+        "a doctor who treats throat infections",
+        "a person who repairs old clocks"
+      ]
+    },
+    {
+      "id": "cardiologist",
+      "word": "cardiologist",
+      "pos": "noun",
+      "pronunciation": "kar-dee-OL-uh-jist",
+      "definition": "a doctor who treats diseases of the heart",
+      "example": "The cardiologist told Papa to walk for thirty minutes every morning.",
+      "rootId": "kardia",
+      "family": [
+        "cardiology",
+        "cardiac"
+      ],
+      "synonyms": [
+        "heart specialist"
+      ],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 3,
+      "tags": [
+        "medicine",
+        "doctors"
+      ],
+      "distractors": [
+        "a doctor who treats lung problems",
+        "a doctor who treats kidney stones",
+        "a doctor who treats skin rashes"
+      ]
+    },
+    {
+      "id": "cardiology",
+      "word": "cardiology",
+      "pos": "noun",
+      "pronunciation": "kar-dee-OL-uh-jee",
+      "definition": "the branch of medicine that deals with the heart",
+      "example": "The new cardiology wing at the district hospital has its own cath lab.",
+      "rootId": "logos",
+      "family": [
+        "cardiologist",
+        "cardiac"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "medicine",
+        "subjects"
+      ],
+      "distractors": [
+        "the branch of medicine that deals with the liver",
+        "the study of card games",
+        "the science of the stars"
+      ]
+    },
+    {
+      "id": "cardiac",
+      "word": "cardiac",
+      "pos": "adjective",
+      "pronunciation": "KAR-dee-ak",
+      "definition": "relating to the heart",
+      "example": "The cricketer collapsed with a cardiac arrest, but quick CPR saved him.",
+      "rootId": "kardia",
+      "family": [
+        "cardiology",
+        "cardiogram"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 3,
+      "tags": [
+        "medicine",
+        "body"
+      ],
+      "distractors": [
+        "relating to the lungs",
+        "relating to the liver",
+        "relating to playing cards"
+      ]
+    },
+    {
+      "id": "cardiogram",
+      "word": "cardiogram",
+      "pos": "noun",
+      "pronunciation": "KAR-dee-uh-gram",
+      "definition": "a printed record of the heart's electrical activity",
+      "example": "The cardiogram, or ECG, showed a perfectly normal heartbeat.",
+      "rootId": "kardia",
+      "family": [
+        "cardiograph",
+        "ECG"
+      ],
+      "synonyms": [
+        "electrocardiogram"
+      ],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "medicine",
+        "tests"
+      ],
+      "distractors": [
+        "a message sent by telegraph",
+        "a chart of rainfall over a year",
+        "an X-ray of the chest bones"
+      ]
+    },
+    {
+      "id": "neurologist",
+      "word": "neurologist",
+      "pos": "noun",
+      "pronunciation": "noo-ROL-uh-jist",
+      "definition": "a doctor who treats the brain, spine and nerves",
+      "example": "The neurologist ordered an MRI for her constant headaches.",
+      "rootId": "neuron",
+      "family": [
+        "neurology",
+        "neurological"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 3,
+      "tags": [
+        "medicine",
+        "doctors"
+      ],
+      "distractors": [
+        "a doctor who treats the stomach",
+        "a doctor who treats the heart",
+        "a doctor who treats teeth"
+      ]
+    },
+    {
+      "id": "neurology",
+      "word": "neurology",
+      "pos": "noun",
+      "pronunciation": "noo-ROL-uh-jee",
+      "definition": "the branch of medicine that deals with the brain and nerves",
+      "example": "After the stroke, my uncle was moved to the neurology ward.",
+      "rootId": "logos",
+      "family": [
+        "neurologist",
+        "neurological"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "medicine",
+        "subjects"
+      ],
+      "distractors": [
+        "the branch of medicine that deals with bones",
+        "the study of ocean life",
+        "the science of new inventions"
+      ]
+    },
+    {
+      "id": "neuralgia",
+      "word": "neuralgia",
+      "pos": "noun",
+      "pronunciation": "noo-RAL-juh",
+      "definition": "sharp pain that runs along a nerve",
+      "example": "Her facial neuralgia flares up every winter in Shimla.",
+      "rootId": "algos",
+      "family": [
+        "neuron",
+        "nostalgia"
+      ],
+      "synonyms": [
+        "nerve pain"
+      ],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "medicine",
+        "illness"
+      ],
+      "distractors": [
+        "a fear of crowded places",
+        "a swelling of the joints",
+        "a loss of memory with age"
+      ]
+    },
+    {
+      "id": "neuritis",
+      "word": "neuritis",
+      "pos": "noun",
+      "pronunciation": "noo-RY-tis",
+      "definition": "inflammation of a nerve",
+      "example": "The diabetic patient developed neuritis in both feet.",
+      "rootId": "itis",
+      "family": [
+        "neuron",
+        "neuralgia"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "medicine",
+        "illness"
+      ],
+      "distractors": [
+        "inflammation of the gums",
+        "inflammation of the skin",
+        "weakness of the bones"
+      ]
+    },
+    {
+      "id": "neurosis",
+      "word": "neurosis",
+      "pos": "noun",
+      "pronunciation": "noo-ROH-sis",
+      "definition": "a mental condition marked by constant worry, fear or obsession",
+      "example": "His neurosis about germs made him wash his hands twenty times a day.",
+      "rootId": "osis",
+      "family": [
+        "neurotic"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "medicine",
+        "mind"
+      ],
+      "distractors": [
+        "a sudden rise in blood pressure",
+        "a long sleep after an operation",
+        "a bone disease caused by old age"
+      ]
+    },
+    {
+      "id": "neurotic",
+      "word": "neurotic",
+      "pos": "adjective",
+      "pronunciation": "noo-ROT-ik",
+      "definition": "worrying too much in an anxious, obsessive way",
+      "example": "I get a bit neurotic about checking the gas knob before leaving for the airport.",
+      "rootId": "neuron",
+      "family": [
+        "neurosis"
+      ],
+      "synonyms": [
+        "anxious",
+        "obsessive"
+      ],
+      "antonyms": [
+        "calm",
+        "relaxed"
+      ],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "mind",
+        "personality"
+      ],
+      "distractors": [
+        "extremely calm and relaxed",
+        "very skilled with machines",
+        "fond of travelling alone"
+      ]
+    },
+    {
+      "id": "psychosis",
+      "word": "psychosis",
+      "pos": "noun",
+      "pronunciation": "sy-KOH-sis",
+      "definition": "a serious mental illness in which a person loses touch with reality",
+      "example": "The psychiatrist explained that psychosis can be treated with medicine and support.",
+      "rootId": "osis",
+      "family": [
+        "psychotic"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "medicine",
+        "mind"
+      ],
+      "distractors": [
+        "a mild fear of spiders",
+        "a skin disease caused by stress",
+        "a short spell of sadness"
+      ]
+    },
+    {
+      "id": "psychotic",
+      "word": "psychotic",
+      "pos": "adjective",
+      "pronunciation": "sy-KOT-ik",
+      "definition": "suffering from a severe mental illness that cuts you off from reality",
+      "example": "During a psychotic episode, the patient believed the TV was talking to him.",
+      "rootId": "psyche",
+      "family": [
+        "psychosis"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "sane"
+      ],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "medicine",
+        "mind"
+      ],
+      "distractors": [
+        "unusually good at reading people's feelings",
+        "a little nervous before exams",
+        "having a very sharp memory"
+      ]
+    },
+    {
+      "id": "psychiatrist",
+      "word": "psychiatrist",
+      "pos": "noun",
+      "pronunciation": "sy-KY-uh-trist",
+      "definition": "a medical doctor who treats mental illness",
+      "example": "After months of panic attacks, she finally saw a psychiatrist in Chennai.",
+      "rootId": "psyche",
+      "family": [
+        "psychiatry",
+        "psychiatric"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 3,
+      "tags": [
+        "medicine",
+        "doctors"
+      ],
+      "distractors": [
+        "a doctor who treats the spine",
+        "a person who reads palms",
+        "a doctor who treats the feet"
+      ]
+    },
+    {
+      "id": "psychiatry",
+      "word": "psychiatry",
+      "pos": "noun",
+      "pronunciation": "sy-KY-uh-tree",
+      "definition": "the branch of medicine that treats mental illness",
+      "example": "Fewer students chose psychiatry ten years ago; now the seats fill quickly.",
+      "rootId": "iatreia",
+      "family": [
+        "psychiatrist",
+        "psychiatric"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 3,
+      "tags": [
+        "medicine",
+        "subjects"
+      ],
+      "distractors": [
+        "the branch of medicine that treats the skin",
+        "the study of ancient religions",
+        "the art of reading faces"
+      ]
+    },
+    {
+      "id": "psychiatric",
+      "word": "psychiatric",
+      "pos": "adjective",
+      "pronunciation": "sy-kee-AT-rik",
+      "definition": "relating to the medical treatment of mental illness",
+      "example": "The hospital added a psychiatric helpline that runs all night.",
+      "rootId": "iatreia",
+      "family": [
+        "psychiatrist",
+        "psychiatry"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 3,
+      "tags": [
+        "medicine",
+        "mind"
+      ],
+      "distractors": [
+        "relating to the treatment of bones",
+        "relating to fortune telling",
+        "relating to the study of plants"
+      ]
+    },
+    {
+      "id": "geriatric",
+      "word": "geriatric",
+      "pos": "adjective",
+      "pronunciation": "jer-ee-AT-rik",
+      "definition": "relating to the health and care of old people",
+      "example": "The hospital opened a geriatric ward for elderly patients.",
+      "rootId": "geras",
+      "family": [
+        "geriatrics",
+        "geriatrician"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "pediatric"
+      ],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "medicine",
+        "ageing"
+      ],
+      "distractors": [
+        "relating to the care of newborn babies",
+        "relating to sports injuries",
+        "relating to tooth decay"
+      ]
+    },
+    {
+      "id": "geriatrician",
+      "word": "geriatrician",
+      "pos": "noun",
+      "pronunciation": "jer-ee-uh-TRISH-un",
+      "definition": "a doctor who specialises in the health of elderly people",
+      "example": "The geriatrician went through all nine of Nanaji's medicines one by one.",
+      "rootId": "geras",
+      "family": [
+        "geriatrics",
+        "geriatric"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "pediatrician"
+      ],
+      "theme": "medicine",
+      "chapter": "WP-4",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "medicine",
+        "doctors"
+      ],
+      "distractors": [
+        "a doctor who treats newborn babies",
+        "a doctor who treats skin burns",
+        "a coach who trains athletes"
+      ]
+    },
+    {
+      "id": "psychologist",
+      "word": "psychologist",
+      "pos": "noun",
+      "pronunciation": "sy-KOL-uh-jist",
+      "definition": "an expert who studies the mind and human behaviour",
+      "example": "The college psychologist runs free counselling sessions before exams.",
+      "rootId": "psyche",
+      "family": [
+        "psychology",
+        "psychological"
+      ],
+      "synonyms": [
+        "counsellor"
+      ],
+      "antonyms": [],
+      "theme": "professions",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 2,
+      "tags": [
+        "professions",
+        "mind"
+      ],
+      "distractors": [
+        "a doctor who studies bacteria",
+        "a person who designs bridges",
+        "an expert who tests soil quality"
+      ]
+    },
+    {
+      "id": "psychology",
+      "word": "psychology",
+      "pos": "noun",
+      "pronunciation": "sy-KOL-uh-jee",
+      "definition": "the study of the mind and how people behave",
+      "example": "She took psychology as an elective to understand her moody younger brother.",
+      "rootId": "logos",
+      "family": [
+        "psychologist",
+        "psychological"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "professions",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 2,
+      "tags": [
+        "subjects",
+        "mind"
+      ],
+      "distractors": [
+        "the study of plants",
+        "the study of stars and planets",
+        "the study of old coins"
+      ]
+    },
+    {
+      "id": "psychological",
+      "word": "psychological",
+      "pos": "adjective",
+      "pronunciation": "sy-kuh-LOJ-i-kul",
+      "definition": "relating to the mind and emotions",
+      "example": "Losing the toss had a psychological effect on the whole team.",
+      "rootId": "psyche",
+      "family": [
+        "psychology",
+        "psychologist"
+      ],
+      "synonyms": [
+        "mental",
+        "emotional"
+      ],
+      "antonyms": [
+        "physical"
+      ],
+      "theme": "professions",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 2,
+      "tags": [
+        "mind",
+        "everyday"
+      ],
+      "distractors": [
+        "relating to money and taxes",
+        "relating to bones and muscles",
+        "relating to the weather"
+      ]
+    },
+    {
+      "id": "psyche",
+      "word": "psyche",
+      "pos": "noun",
+      "pronunciation": "SY-kee",
+      "definition": "a person's mind, soul or inner self",
+      "example": "Years of war left a deep mark on the soldier's psyche.",
+      "rootId": "psyche",
+      "family": [
+        "psychic",
+        "psychology"
+      ],
+      "synonyms": [
+        "mind",
+        "soul"
+      ],
+      "antonyms": [
+        "body"
+      ],
+      "theme": "professions",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "mind"
+      ],
+      "distractors": [
+        "a fortune teller's crystal ball",
+        "a type of ancient Greek coin",
+        "a deep cut on the skin"
+      ]
+    },
+    {
+      "id": "psychic",
+      "word": "psychic",
+      "pos": "noun",
+      "pronunciation": "SY-kik",
+      "definition": "a person who claims to read minds or see the future",
+      "example": "The psychic on the late-night channel claimed to know who would win the IPL.",
+      "rootId": "psyche",
+      "family": [
+        "psyche",
+        "psychic (adjective)"
+      ],
+      "synonyms": [
+        "clairvoyant"
+      ],
+      "antonyms": [],
+      "theme": "professions",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 3,
+      "tags": [
+        "mind",
+        "professions"
+      ],
+      "distractors": [
+        "a doctor who treats bones and joints",
+        "a person with a very strong body",
+        "a teacher of science subjects"
+      ]
+    },
+    {
+      "id": "psychosomatic",
+      "word": "psychosomatic",
+      "pos": "adjective",
+      "pronunciation": "sy-koh-suh-MAT-ik",
+      "definition": "describing physical illness caused or worsened by stress or emotions",
+      "example": "The doctor felt his exam-week stomach aches were psychosomatic.",
+      "rootId": "soma",
+      "family": [
+        "psyche",
+        "somatic"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "professions",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "medicine",
+        "mind"
+      ],
+      "distractors": [
+        "caused by a virus spread through water",
+        "relating to sleeping during the day",
+        "caused by eating too much sugar"
+      ]
+    },
+    {
+      "id": "psychopath",
+      "word": "psychopath",
+      "pos": "noun",
+      "pronunciation": "SY-kuh-path",
+      "definition": "a person with a disorder that makes them lack guilt or empathy",
+      "example": "The crime series follows a detective hunting a charming psychopath in Mumbai.",
+      "rootId": "pathos",
+      "family": [
+        "psychopathic",
+        "psychopathy"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "professions",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "mind",
+        "crime"
+      ],
+      "distractors": [
+        "a person who studies the human mind",
+        "a person who treats sick animals",
+        "a guide who leads mountain treks"
+      ]
+    },
+    {
+      "id": "psychoanalyst",
+      "word": "psychoanalyst",
+      "pos": "noun",
+      "pronunciation": "sy-koh-AN-uh-list",
+      "definition": "a therapist who explores your unconscious mind to treat emotional problems",
+      "example": "In old films, the psychoanalyst always asks the patient to lie on a couch.",
+      "rootId": "psyche",
+      "family": [
+        "psychoanalysis",
+        "psychoanalytic"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "professions",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "professions",
+        "mind"
+      ],
+      "distractors": [
+        "an expert who analyses handwriting",
+        "a scientist who tests chemicals",
+        "a doctor who studies blood samples"
+      ]
+    },
+    {
+      "id": "psychoanalysis",
+      "word": "psychoanalysis",
+      "pos": "noun",
+      "pronunciation": "sy-koh-uh-NAL-uh-sis",
+      "definition": "a therapy that treats problems by exploring hidden thoughts and memories",
+      "example": "Freud developed psychoanalysis in Vienna more than a century ago.",
+      "rootId": "psyche",
+      "family": [
+        "psychoanalyst",
+        "psychoanalytic"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "professions",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "mind",
+        "subjects"
+      ],
+      "distractors": [
+        "a blood test that checks sugar levels",
+        "a method of studying rocks",
+        "a way of checking old handwriting"
+      ]
+    },
+    {
+      "id": "psychogenic",
+      "word": "psychogenic",
+      "pos": "adjective",
+      "pronunciation": "sy-koh-JEN-ik",
+      "definition": "starting in the mind rather than in the body",
+      "example": "The neurologist said her fainting spells were psychogenic, not caused by epilepsy.",
+      "rootId": "genesis",
+      "family": [
+        "psychosomatic",
+        "genesis"
+      ],
+      "synonyms": [],
+      "antonyms": [
+        "organic"
+      ],
+      "theme": "professions",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "medicine",
+        "mind"
+      ],
+      "distractors": [
+        "caused by a bacterial infection",
+        "starting in the lungs",
+        "passed on through food"
+      ]
+    },
+    {
+      "id": "psychotherapy",
+      "word": "psychotherapy",
+      "pos": "noun",
+      "pronunciation": "sy-koh-THER-uh-pee",
+      "definition": "treating mental or emotional problems by talking with a trained therapist",
+      "example": "Weekly psychotherapy helped him handle the stress of his new job.",
+      "rootId": "psyche",
+      "family": [
+        "psychotherapist",
+        "therapist"
+      ],
+      "synonyms": [
+        "therapy",
+        "counselling"
+      ],
+      "antonyms": [],
+      "theme": "professions",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 3,
+      "tags": [
+        "mind",
+        "health"
+      ],
+      "distractors": [
+        "treating back pain with heat and massage",
+        "treating a cold with herbal tea",
+        "a course of strong painkillers"
+      ]
+    },
+    {
+      "id": "therapist",
+      "word": "therapist",
+      "pos": "noun",
+      "pronunciation": "THER-uh-pist",
+      "definition": "a trained person who helps people with mental, emotional or physical problems",
+      "example": "My therapist taught me a breathing trick to calm down before interviews.",
+      "rootId": null,
+      "family": [
+        "therapy",
+        "psychotherapist"
+      ],
+      "synonyms": [
+        "counsellor"
+      ],
+      "antonyms": [],
+      "theme": "professions",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 2,
+      "tags": [
+        "professions",
+        "health"
+      ],
+      "distractors": [
+        "a person who repairs electrical wiring",
+        "a person who sells health insurance",
+        "a person who writes film reviews"
+      ]
+    },
+    {
+      "id": "osteopath",
+      "word": "osteopath",
+      "pos": "noun",
+      "pronunciation": "OS-tee-uh-path",
+      "definition": "a practitioner who treats pain by moving and massaging bones and muscles",
+      "example": "The osteopath worked on his stiff neck after months of laptop work.",
+      "rootId": "osteon",
+      "family": [
+        "osteopathy",
+        "osteopathic"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "professions",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "professions",
+        "health"
+      ],
+      "distractors": [
+        "a doctor who treats ear diseases",
+        "a scientist who studies sea animals",
+        "a dentist who makes false teeth"
+      ]
+    },
+    {
+      "id": "chiropractor",
+      "word": "chiropractor",
+      "pos": "noun",
+      "pronunciation": "KY-ruh-prak-ter",
+      "definition": "a practitioner who treats back and joint pain by adjusting the spine",
+      "example": "The chiropractor cracked my back, and my desk-job pain finally eased.",
+      "rootId": "cheir",
+      "family": [
+        "chiropractic"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "professions",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "professions",
+        "health"
+      ],
+      "distractors": [
+        "a person who tells your future from your palm",
+        "a person who repairs old clocks",
+        "a dentist who fills cavities"
+      ]
+    },
+    {
+      "id": "podiatrist",
+      "word": "podiatrist",
+      "pos": "noun",
+      "pronunciation": "puh-DY-uh-trist",
+      "definition": "a specialist who treats problems of the feet",
+      "example": "Diabetic patients should see a podiatrist if a cut on the foot won't heal.",
+      "rootId": "pous",
+      "family": [
+        "podiatry",
+        "podiatric"
+      ],
+      "synonyms": [
+        "chiropodist",
+        "foot doctor"
+      ],
+      "antonyms": [],
+      "theme": "professions",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "professions",
+        "health"
+      ],
+      "distractors": [
+        "a doctor who treats young children",
+        "a specialist who treats the gums",
+        "a doctor who treats the lungs"
+      ]
+    },
+    {
+      "id": "chiropodist",
+      "word": "chiropodist",
+      "pos": "noun",
+      "pronunciation": "kuh-ROP-uh-dist",
+      "definition": "an older name for a foot specialist",
+      "example": "My cousin in London still books appointments with a chiropodist.",
+      "rootId": "pous",
+      "family": [
+        "chiropody"
+      ],
+      "synonyms": [
+        "podiatrist"
+      ],
+      "antonyms": [],
+      "theme": "professions",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "professions",
+        "health"
+      ],
+      "distractors": [
+        "a person who reads palms at fairs",
+        "a dentist who treats children",
+        "a clerk who writes letters for others"
+      ]
+    },
+    {
+      "id": "graphologist",
+      "word": "graphologist",
+      "pos": "noun",
+      "pronunciation": "gruh-FOL-uh-jist",
+      "definition": "a person who studies handwriting to judge someone's character",
+      "example": "The graphologist claimed my slanting letters showed ambition.",
+      "rootId": "graphein",
+      "family": [
+        "graphology",
+        "graphological"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "professions",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "professions",
+        "writing"
+      ],
+      "distractors": [
+        "a person who draws maps",
+        "a person who designs graphs for reports",
+        "a doctor who treats nerves"
+      ]
+    },
+    {
+      "id": "calligraphy",
+      "word": "calligraphy",
+      "pos": "noun",
+      "pronunciation": "kuh-LIG-ruh-fee",
+      "definition": "the art of beautiful, decorative handwriting",
+      "example": "She wrote the guests' names on the wedding cards in Devanagari calligraphy.",
+      "rootId": "kallos",
+      "family": [
+        "calligrapher",
+        "calligraphic"
+      ],
+      "synonyms": [
+        "penmanship"
+      ],
+      "antonyms": [
+        "cacography"
+      ],
+      "theme": "professions",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 3,
+      "tags": [
+        "writing",
+        "art"
+      ],
+      "distractors": [
+        "the study of bad handwriting",
+        "the art of carving wood",
+        "the study of ancient maps"
+      ]
+    },
+    {
+      "id": "calligrapher",
+      "word": "calligrapher",
+      "pos": "noun",
+      "pronunciation": "kuh-LIG-ruh-fer",
+      "definition": "an artist who writes in beautiful, decorative lettering",
+      "example": "A calligrapher in Old Delhi still writes Urdu signboards by hand.",
+      "rootId": "kallos",
+      "family": [
+        "calligraphy",
+        "calligraphic"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "professions",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "writing",
+        "professions"
+      ],
+      "distractors": [
+        "a person who fixes telephone lines",
+        "a doctor who treats the hands",
+        "a person who tunes pianos"
+      ]
+    },
+    {
+      "id": "cacography",
+      "word": "cacography",
+      "pos": "noun",
+      "pronunciation": "kuh-KOG-ruh-fee",
+      "definition": "bad, messy handwriting that is hard to read",
+      "example": "The chemist squinted at the doctor's cacography on the prescription.",
+      "rootId": "kakos",
+      "family": [
+        "cacographer",
+        "calligraphy"
+      ],
+      "synonyms": [
+        "scrawl",
+        "scribble"
+      ],
+      "antonyms": [
+        "calligraphy"
+      ],
+      "theme": "professions",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "writing"
+      ],
+      "distractors": [
+        "beautiful, decorative handwriting",
+        "a loud, harsh mix of sounds",
+        "a kind of map drawn by hand"
+      ]
+    },
+    {
+      "id": "chirography",
+      "word": "chirography",
+      "pos": "noun",
+      "pronunciation": "ky-ROG-ruh-fee",
+      "definition": "handwriting, or the art of writing by hand",
+      "example": "Good chirography mattered when every bank form was filled by hand.",
+      "rootId": "cheir",
+      "family": [
+        "chirographer"
+      ],
+      "synonyms": [
+        "handwriting",
+        "penmanship"
+      ],
+      "antonyms": [],
+      "theme": "professions",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "writing"
+      ],
+      "distractors": [
+        "the treatment of back pain by hand",
+        "the science of drawing maps",
+        "the study of family trees"
+      ]
+    },
+    {
+      "id": "chiromancy",
+      "word": "chiromancy",
+      "pos": "noun",
+      "pronunciation": "KY-ruh-man-see",
+      "definition": "palm reading; telling the future from the lines on a hand",
+      "example": "At the mela, a man offered chiromancy for fifty rupees a palm.",
+      "rootId": "cheir",
+      "family": [
+        "chiromancer",
+        "palmistry"
+      ],
+      "synonyms": [
+        "palmistry"
+      ],
+      "antonyms": [],
+      "theme": "professions",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "beliefs"
+      ],
+      "distractors": [
+        "the treatment of back pain by hand",
+        "the art of beautiful handwriting",
+        "a hand massage for tired athletes"
+      ]
+    },
+    {
+      "id": "gerontologist",
+      "word": "gerontologist",
+      "pos": "noun",
+      "pronunciation": "jer-un-TOL-uh-jist",
+      "definition": "a scientist who studies ageing and the problems of old people",
+      "example": "A gerontologist advised our housing society on making flats safer for seniors.",
+      "rootId": "geron",
+      "family": [
+        "gerontology",
+        "gerontological"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "professions",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "professions",
+        "ageing"
+      ],
+      "distractors": [
+        "a doctor who treats children's teeth",
+        "a scientist who studies earthquakes",
+        "an expert in restoring old buildings"
+      ]
+    },
+    {
+      "id": "gerontology",
+      "word": "gerontology",
+      "pos": "noun",
+      "pronunciation": "jer-un-TOL-uh-jee",
+      "definition": "the study of ageing and the needs of older people",
+      "example": "With more Indians living past eighty, gerontology is a growing field.",
+      "rootId": "geron",
+      "family": [
+        "gerontologist",
+        "geriatrics"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "professions",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "subjects",
+        "ageing"
+      ],
+      "distractors": [
+        "the study of volcanoes",
+        "the study of children's games",
+        "the science of farming"
+      ]
+    },
+    {
+      "id": "pedodontist",
+      "word": "pedodontist",
+      "pos": "noun",
+      "pronunciation": "pee-doh-DON-tist",
+      "definition": "a dentist who treats children's teeth",
+      "example": "The pedodontist gave my nephew a sticker after his first filling.",
+      "rootId": "odontos",
+      "family": [
+        "pedodontics",
+        "pediatric dentist"
+      ],
+      "synonyms": [
+        "pediatric dentist"
+      ],
+      "antonyms": [],
+      "theme": "professions",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "professions",
+        "health"
+      ],
+      "distractors": [
+        "a doctor who treats foot problems",
+        "a teacher of young children",
+        "a doctor who treats skin rashes"
+      ]
+    },
+    {
+      "id": "periodontist",
+      "word": "periodontist",
+      "pos": "noun",
+      "pronunciation": "per-ee-oh-DON-tist",
+      "definition": "a dentist who treats the gums and tissue around the teeth",
+      "example": "Her bleeding gums sent her to a periodontist.",
+      "rootId": "peri",
+      "family": [
+        "periodontal"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "professions",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "professions",
+        "health"
+      ],
+      "distractors": [
+        "a doctor who treats the eyes",
+        "a doctor who treats ear infections",
+        "a specialist in women's monthly health"
+      ]
+    },
+    {
+      "id": "endodontist",
+      "word": "endodontist",
+      "pos": "noun",
+      "pronunciation": "en-doh-DON-tist",
+      "definition": "a dentist who does root canals and treats the inside of teeth",
+      "example": "The endodontist finished my root canal in two sittings.",
+      "rootId": "endo",
+      "family": [
+        "endodontics"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "professions",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "professions",
+        "health"
+      ],
+      "distractors": [
+        "a dentist who whitens teeth for weddings",
+        "a doctor who treats the stomach lining",
+        "a technician who makes dentures"
+      ]
+    },
+    {
+      "id": "thermometer",
+      "word": "thermometer",
+      "pos": "noun",
+      "pronunciation": "ther-MOM-i-ter",
+      "definition": "an instrument for measuring temperature",
+      "example": "Amma checked the thermometer: 101 degrees, so no school today.",
+      "rootId": "therme",
+      "family": [
+        "thermal",
+        "thermostat"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "science",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 1,
+      "tags": [
+        "science",
+        "everyday"
+      ],
+      "distractors": [
+        "an instrument for measuring weight",
+        "a tool for cutting metal",
+        "a device for storing water"
+      ]
+    },
+    {
+      "id": "barometer",
+      "word": "barometer",
+      "pos": "noun",
+      "pronunciation": "buh-ROM-i-ter",
+      "definition": "an instrument for air pressure; also anything that shows how things are changing",
+      "example": "The Sensex is often treated as a barometer of investor mood.",
+      "rootId": "baros",
+      "family": [
+        "barometric"
+      ],
+      "synonyms": [
+        "gauge",
+        "indicator"
+      ],
+      "antonyms": [],
+      "theme": "science",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 3,
+      "tags": [
+        "science",
+        "news"
+      ],
+      "distractors": [
+        "a machine that records heartbeats",
+        "a tool that counts steps walked",
+        "a container for storing gas"
+      ]
+    },
+    {
+      "id": "sphygmomanometer",
+      "word": "sphygmomanometer",
+      "pos": "noun",
+      "pronunciation": "sfig-moh-muh-NOM-i-ter",
+      "definition": "a device used to measure blood pressure",
+      "example": "The nurse wrapped the sphygmomanometer cuff tightly around my arm.",
+      "rootId": "metron",
+      "family": [],
+      "synonyms": [
+        "blood pressure monitor"
+      ],
+      "antonyms": [],
+      "theme": "science",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "medicine",
+        "tests"
+      ],
+      "distractors": [
+        "a device for measuring rainfall",
+        "a chart for testing eyesight",
+        "a machine that records brain waves"
+      ]
+    },
+    {
+      "id": "metric",
+      "word": "metric",
+      "pos": "adjective",
+      "pronunciation": "MET-rik",
+      "definition": "relating to the system of measurement based on metres, litres and grams",
+      "example": "India uses the metric system, so we buy sabzi by the kilo.",
+      "rootId": "metron",
+      "family": [
+        "metre",
+        "meter",
+        "metrics"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "science",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 2,
+      "tags": [
+        "science",
+        "everyday"
+      ],
+      "distractors": [
+        "relating to train timetables",
+        "relating to the price of gold",
+        "relating to the study of the sky"
+      ]
+    },
+    {
+      "id": "podium",
+      "word": "podium",
+      "pos": "noun",
+      "pronunciation": "POH-dee-um",
+      "definition": "a small raised platform where a speaker or winner stands",
+      "example": "The topper walked up to the podium to give her farewell speech.",
+      "rootId": "pous",
+      "family": [
+        "tripod"
+      ],
+      "synonyms": [
+        "platform",
+        "stage"
+      ],
+      "antonyms": [],
+      "theme": "professions",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 2,
+      "tags": [
+        "everyday",
+        "events"
+      ],
+      "distractors": [
+        "a large hall for weddings",
+        "a long table for meetings",
+        "a narrow bridge over a river"
+      ]
+    },
+    {
+      "id": "tripod",
+      "word": "tripod",
+      "pos": "noun",
+      "pronunciation": "TRY-pod",
+      "definition": "a three-legged stand for a camera or other equipment",
+      "example": "The wedding photographer set up his tripod right next to the mandap.",
+      "rootId": "pous",
+      "family": [
+        "podium"
+      ],
+      "synonyms": [
+        "stand"
+      ],
+      "antonyms": [],
+      "theme": "professions",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 2,
+      "tags": [
+        "objects",
+        "everyday"
+      ],
+      "distractors": [
+        "a vehicle with three wheels",
+        "a set of three books",
+        "a three-day cricket match"
+      ]
+    },
+    {
+      "id": "octopus",
+      "word": "octopus",
+      "pos": "noun",
+      "pronunciation": "OK-tuh-pus",
+      "definition": "a soft sea animal with eight long arms",
+      "example": "We saw a huge octopus at the aquarium in Mumbai.",
+      "rootId": "pous",
+      "family": [],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "animals",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 1,
+      "tags": [
+        "animals",
+        "everyday"
+      ],
+      "distractors": [
+        "a large bird that cannot fly",
+        "a small animal that lives in trees",
+        "a fish with a long, pointed nose"
+      ]
+    },
+    {
+      "id": "platypus",
+      "word": "platypus",
+      "pos": "noun",
+      "pronunciation": "PLAT-i-pus",
+      "definition": "an Australian animal with a duck-like bill that lays eggs",
+      "example": "Our zoology professor called the platypus nature's strangest experiment.",
+      "rootId": "pous",
+      "family": [],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "animals",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 3,
+      "tags": [
+        "animals"
+      ],
+      "distractors": [
+        "a large spotted cat from Africa",
+        "a flightless bird from New Zealand",
+        "a kind of giant tortoise"
+      ]
+    },
+    {
+      "id": "biography",
+      "word": "biography",
+      "pos": "noun",
+      "pronunciation": "by-OG-ruh-fee",
+      "definition": "a book about a real person's life, written by someone else",
+      "example": "I read a biography of Kalpana Chawla on the train to Kolkata.",
+      "rootId": "graphein",
+      "family": [
+        "biographer",
+        "autobiography"
+      ],
+      "synonyms": [
+        "life story"
+      ],
+      "antonyms": [],
+      "theme": "writing",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 1,
+      "tags": [
+        "writing",
+        "everyday"
+      ],
+      "distractors": [
+        "a book of short, funny stories",
+        "a guide to growing vegetables",
+        "a list of words and their meanings"
+      ]
+    },
+    {
+      "id": "photograph",
+      "word": "photograph",
+      "pos": "noun",
+      "pronunciation": "FOH-tuh-graf",
+      "definition": "a picture taken with a camera",
+      "example": "Every cousin wanted a photograph with the bride and groom.",
+      "rootId": "graphein",
+      "family": [
+        "photographer",
+        "photography"
+      ],
+      "synonyms": [
+        "photo",
+        "picture"
+      ],
+      "antonyms": [],
+      "theme": "writing",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 1,
+      "tags": [
+        "everyday"
+      ],
+      "distractors": [
+        "a recording of someone's voice",
+        "a letter written by hand",
+        "a short film with music"
+      ]
+    },
+    {
+      "id": "telegraph",
+      "word": "telegraph",
+      "pos": "noun",
+      "pronunciation": "TEL-i-graf",
+      "definition": "an old system for sending messages over wires using coded signals",
+      "example": "India sent its last telegram in 2013, ending the telegraph era.",
+      "rootId": "graphein",
+      "family": [
+        "telegram",
+        "telegraphic"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "writing",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 3,
+      "tags": [
+        "history",
+        "technology"
+      ],
+      "distractors": [
+        "a machine for printing newspapers",
+        "a tool for seeing distant stars",
+        "a network of railway tracks"
+      ]
+    },
+    {
+      "id": "senile",
+      "word": "senile",
+      "pos": "adjective",
+      "pronunciation": "SEE-nyl",
+      "definition": "weak in mind or memory because of old age",
+      "example": "Don't call Nani senile; she only forgot where she kept her glasses.",
+      "rootId": "senex",
+      "family": [
+        "senility"
+      ],
+      "synonyms": [
+        "doddering"
+      ],
+      "antonyms": [
+        "sharp",
+        "alert"
+      ],
+      "theme": "ageing",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "ageing",
+        "health"
+      ],
+      "distractors": [
+        "full of youthful energy",
+        "calm under pressure",
+        "holding a high rank in the army"
+      ]
+    },
+    {
+      "id": "senility",
+      "word": "senility",
+      "pos": "noun",
+      "pronunciation": "suh-NIL-i-tee",
+      "definition": "loss of mental ability that comes with very old age",
+      "example": "The film handles the grandfather's senility with gentle humour.",
+      "rootId": "senex",
+      "family": [
+        "senile"
+      ],
+      "synonyms": [
+        "dotage"
+      ],
+      "antonyms": [],
+      "theme": "ageing",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "ageing",
+        "health"
+      ],
+      "distractors": [
+        "the rank of the most important officer",
+        "a strong feeling of being at home",
+        "the habit of saving every rupee"
+      ]
+    },
+    {
+      "id": "senescent",
+      "word": "senescent",
+      "pos": "adjective",
+      "pronunciation": "suh-NES-unt",
+      "definition": "growing old; beginning to show signs of age",
+      "example": "Researchers study senescent cells to learn how skin ages.",
+      "rootId": "senex",
+      "family": [
+        "senescence"
+      ],
+      "synonyms": [
+        "ageing"
+      ],
+      "antonyms": [
+        "youthful"
+      ],
+      "theme": "ageing",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "ageing",
+        "science"
+      ],
+      "distractors": [
+        "glowing softly in the dark",
+        "getting healthy again after an illness",
+        "full of fresh, youthful energy"
+      ]
+    },
+    {
+      "id": "senior",
+      "word": "senior",
+      "pos": "adjective",
+      "pronunciation": "SEEN-yer",
+      "definition": "older, or higher in rank or position",
+      "example": "My senior at the hostel lent me his old engineering drawing kit.",
+      "rootId": "senex",
+      "family": [
+        "seniority"
+      ],
+      "synonyms": [
+        "elder"
+      ],
+      "antonyms": [
+        "junior"
+      ],
+      "theme": "ageing",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 1,
+      "tags": [
+        "everyday",
+        "workplace"
+      ],
+      "distractors": [
+        "very tall and thin",
+        "living close by",
+        "new and lower in rank"
+      ]
+    },
+    {
+      "id": "seniority",
+      "word": "seniority",
+      "pos": "noun",
+      "pronunciation": "seen-YOR-i-tee",
+      "definition": "being older, or having worked somewhere longer than others",
+      "example": "In many government offices, promotions still depend mostly on seniority.",
+      "rootId": "senex",
+      "family": [
+        "senior"
+      ],
+      "synonyms": [
+        "rank",
+        "precedence"
+      ],
+      "antonyms": [],
+      "theme": "ageing",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 3,
+      "tags": [
+        "workplace"
+      ],
+      "distractors": [
+        "a talent for solving puzzles",
+        "a long spell of bad weather",
+        "the habit of saving money"
+      ]
+    },
+    {
+      "id": "senate",
+      "word": "senate",
+      "pos": "noun",
+      "pronunciation": "SEN-it",
+      "definition": "a governing council, such as a law-making upper house or university board",
+      "example": "The university senate approved the new exam rules.",
+      "rootId": "senex",
+      "family": [
+        "senator"
+      ],
+      "synonyms": [
+        "council"
+      ],
+      "antonyms": [],
+      "theme": "ageing",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 3,
+      "tags": [
+        "politics",
+        "news"
+      ],
+      "distractors": [
+        "a large market for fruit and vegetables",
+        "a group of army officers on parade",
+        "a school for very young children"
+      ]
+    },
+    {
+      "id": "adolescent",
+      "word": "adolescent",
+      "pos": "noun",
+      "pronunciation": "ad-uh-LES-unt",
+      "definition": "a young person who is growing from a child into an adult",
+      "example": "The counsellor gives talks on exam stress to adolescents in Class 9 and 10.",
+      "rootId": "escent",
+      "family": [
+        "adolescence"
+      ],
+      "synonyms": [
+        "teenager"
+      ],
+      "antonyms": [
+        "adult"
+      ],
+      "theme": "ageing",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 3,
+      "tags": [
+        "ageing",
+        "everyday"
+      ],
+      "distractors": [
+        "an old person who has just retired",
+        "a baby under one year old",
+        "a soldier in training"
+      ]
+    },
+    {
+      "id": "convalescent",
+      "word": "convalescent",
+      "pos": "adjective",
+      "pronunciation": "kon-vuh-LES-unt",
+      "definition": "slowly getting better after an illness or operation",
+      "example": "After the surgery, Dadaji spent a convalescent month at our house in Nashik.",
+      "rootId": "escent",
+      "family": [
+        "convalescence",
+        "convalesce"
+      ],
+      "synonyms": [
+        "recovering"
+      ],
+      "antonyms": [],
+      "theme": "ageing",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 4,
+      "tags": [
+        "health"
+      ],
+      "distractors": [
+        "growing old and weak",
+        "suddenly falling very ill",
+        "full of energy after sleep"
+      ]
+    },
+    {
+      "id": "obsolescent",
+      "word": "obsolescent",
+      "pos": "adjective",
+      "pronunciation": "ob-suh-LES-unt",
+      "definition": "becoming out of date and gradually going out of use",
+      "example": "Fax machines were already obsolescent when I joined the office.",
+      "rootId": "escent",
+      "family": [
+        "obsolescence",
+        "obsolete"
+      ],
+      "synonyms": [
+        "outdated",
+        "dated"
+      ],
+      "antonyms": [
+        "modern"
+      ],
+      "theme": "ageing",
+      "chapter": "WP-5",
+      "source": "book",
+      "difficulty": 5,
+      "tags": [
+        "technology",
+        "workplace"
+      ],
+      "distractors": [
+        "brand new and very advanced",
+        "growing healthier day by day",
+        "bright and easy to see"
+      ]
+    },
+    {
+      "id": "deadline",
+      "word": "deadline",
+      "pos": "noun",
+      "pronunciation": "DED-lyn",
+      "definition": "the latest time or date by which something must be done",
+      "example": "The deadline for paying the college fee is Friday, so pay it today.",
+      "rootId": null,
+      "family": [],
+      "synonyms": [
+        "due date",
+        "time limit"
+      ],
+      "antonyms": [],
+      "theme": "workplace",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 1,
+      "tags": [
+        "workplace",
+        "exam"
+      ],
+      "distractors": [
+        "the first day of a new job",
+        "a line painted on a cricket pitch",
+        "a list of guests for a party"
+      ]
+    },
+    {
+      "id": "schedule",
+      "word": "schedule",
+      "pos": "noun",
+      "pronunciation": "SHED-yool",
+      "definition": "a plan that shows when things will happen",
+      "example": "Our exam schedule is pinned on the notice board outside the library.",
+      "rootId": null,
+      "family": [
+        "reschedule",
+        "scheduled"
+      ],
+      "synonyms": [
+        "timetable",
+        "plan"
+      ],
+      "antonyms": [],
+      "theme": "workplace",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 1,
+      "tags": [
+        "workplace",
+        "everyday"
+      ],
+      "distractors": [
+        "a bill you pay at a restaurant",
+        "a report about something that already happened",
+        "a box for keeping old files"
+      ]
+    },
+    {
+      "id": "polite",
+      "word": "polite",
+      "pos": "adjective",
+      "pronunciation": "puh-LYT",
+      "definition": "speaking and behaving in a kind, respectful way",
+      "example": "The new receptionist stays polite even with angry callers.",
+      "rootId": null,
+      "family": [
+        "politely",
+        "politeness"
+      ],
+      "synonyms": [
+        "courteous",
+        "respectful"
+      ],
+      "antonyms": [
+        "rude"
+      ],
+      "theme": "communication",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 1,
+      "tags": [
+        "communication",
+        "manners"
+      ],
+      "distractors": [
+        "speaking very fast and very loudly",
+        "always late for meetings",
+        "unwilling to share anything"
+      ]
+    },
+    {
+      "id": "confident",
+      "word": "confident",
+      "pos": "adjective",
+      "pronunciation": "KON-fi-dunt",
+      "definition": "sure of yourself and your abilities",
+      "example": "After three mock interviews, Neha felt confident about the real one.",
+      "rootId": null,
+      "family": [
+        "confidence",
+        "confidently"
+      ],
+      "synonyms": [
+        "self-assured",
+        "sure"
+      ],
+      "antonyms": [
+        "nervous",
+        "insecure"
+      ],
+      "theme": "communication",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 1,
+      "tags": [
+        "communication",
+        "personality"
+      ],
+      "distractors": [
+        "afraid of making any mistake",
+        "tired after a long journey",
+        "unsure which road to take"
+      ]
+    },
+    {
+      "id": "explain",
+      "word": "explain",
+      "pos": "verb",
+      "pronunciation": "ik-SPLAYN",
+      "definition": "to make something clear by giving details or reasons",
+      "example": "Can you explain the new leave policy to the interns?",
+      "rootId": null,
+      "family": [
+        "explanation"
+      ],
+      "synonyms": [
+        "clarify",
+        "describe"
+      ],
+      "antonyms": [
+        "confuse"
+      ],
+      "theme": "communication",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 1,
+      "tags": [
+        "communication"
+      ],
+      "distractors": [
+        "to hide something from other people",
+        "to repeat something without thinking",
+        "to finish work before time"
+      ]
+    },
+    {
+      "id": "improve",
+      "word": "improve",
+      "pos": "verb",
+      "pronunciation": "im-PROOV",
+      "definition": "to make something better, or to become better",
+      "example": "Reading the newspaper every day will improve your English.",
+      "rootId": null,
+      "family": [
+        "improvement"
+      ],
+      "synonyms": [
+        "get better",
+        "enhance"
+      ],
+      "antonyms": [
+        "worsen"
+      ],
+      "theme": "everyday",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 1,
+      "tags": [
+        "everyday",
+        "learning"
+      ],
+      "distractors": [
+        "to make something more expensive",
+        "to stop something completely",
+        "to move something to a new place"
+      ]
+    },
+    {
+      "id": "prepare",
+      "word": "prepare",
+      "pos": "verb",
+      "pronunciation": "pri-PAIR",
+      "definition": "to get ready for something, or make something ready",
+      "example": "We stayed up all night to prepare for the viva.",
+      "rootId": null,
+      "family": [
+        "preparation",
+        "prepared"
+      ],
+      "synonyms": [
+        "get ready"
+      ],
+      "antonyms": [],
+      "theme": "everyday",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 1,
+      "tags": [
+        "everyday",
+        "exam"
+      ],
+      "distractors": [
+        "to forget something important",
+        "to complain about a decision",
+        "to leave a place in a hurry"
+      ]
+    },
+    {
+      "id": "discuss",
+      "word": "discuss",
+      "pos": "verb",
+      "pronunciation": "dis-KUS",
+      "definition": "to talk about something with others and share ideas",
+      "example": "Let's discuss the project plan after lunch.",
+      "rootId": null,
+      "family": [
+        "discussion"
+      ],
+      "synonyms": [
+        "talk over",
+        "debate"
+      ],
+      "antonyms": [],
+      "theme": "communication",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 1,
+      "tags": [
+        "communication",
+        "workplace"
+      ],
+      "distractors": [
+        "to throw something a long way",
+        "to refuse to listen to someone",
+        "to write something down in secret"
+      ]
+    },
+    {
+      "id": "agree",
+      "word": "agree",
+      "pos": "verb",
+      "pronunciation": "uh-GREE",
+      "definition": "to have the same opinion as someone else",
+      "example": "Everyone in the group agreed to meet at the canteen at four.",
+      "rootId": null,
+      "family": [
+        "agreement"
+      ],
+      "synonyms": [
+        "concur"
+      ],
+      "antonyms": [
+        "disagree"
+      ],
+      "theme": "communication",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 1,
+      "tags": [
+        "communication"
+      ],
+      "distractors": [
+        "to arrive before everyone else",
+        "to lose something by accident",
+        "to speak in a very low voice"
+      ]
+    },
+    {
+      "id": "delay",
+      "word": "delay",
+      "pos": "noun",
+      "pronunciation": "di-LAY",
+      "definition": "a time when something happens later than planned",
+      "example": "The flight had a two-hour delay because of fog in Delhi.",
+      "rootId": null,
+      "family": [
+        "delayed"
+      ],
+      "synonyms": [
+        "hold-up",
+        "wait"
+      ],
+      "antonyms": [],
+      "theme": "everyday",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 1,
+      "tags": [
+        "everyday",
+        "travel"
+      ],
+      "distractors": [
+        "a quick answer to a question",
+        "a present given on a birthday",
+        "a new road built through a city"
+      ]
+    },
+    {
+      "id": "request",
+      "word": "request",
+      "pos": "noun",
+      "pronunciation": "ri-KWEST",
+      "definition": "the act of politely asking for something",
+      "example": "I sent my manager a request for two days' leave.",
+      "rootId": null,
+      "family": [
+        "request (verb)"
+      ],
+      "synonyms": [
+        "appeal",
+        "application"
+      ],
+      "antonyms": [],
+      "theme": "communication",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 1,
+      "tags": [
+        "communication",
+        "workplace"
+      ],
+      "distractors": [
+        "an angry complaint about poor service",
+        "a reply to a letter",
+        "a note saying thank you"
+      ]
+    },
+    {
+      "id": "remind",
+      "word": "remind",
+      "pos": "verb",
+      "pronunciation": "ri-MYND",
+      "definition": "to help someone remember something",
+      "example": "Please remind me to call the electrician tomorrow morning.",
+      "rootId": null,
+      "family": [
+        "reminder"
+      ],
+      "synonyms": [
+        "prompt"
+      ],
+      "antonyms": [],
+      "theme": "communication",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 1,
+      "tags": [
+        "communication",
+        "everyday"
+      ],
+      "distractors": [
+        "to make someone feel sleepy",
+        "to stop someone from talking",
+        "to pay someone back"
+      ]
+    },
+    {
+      "id": "opinion",
+      "word": "opinion",
+      "pos": "noun",
+      "pronunciation": "uh-PIN-yun",
+      "definition": "what you think or believe about something",
+      "example": "In my opinion, the new metro line will ease traffic in the city.",
+      "rootId": null,
+      "family": [],
+      "synonyms": [
+        "view",
+        "belief"
+      ],
+      "antonyms": [],
+      "theme": "communication",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 1,
+      "tags": [
+        "communication"
+      ],
+      "distractors": [
+        "a fact that everyone can prove",
+        "a piece of paper money",
+        "a kind of fast train"
+      ]
+    },
+    {
+      "id": "achieve",
+      "word": "achieve",
+      "pos": "verb",
+      "pronunciation": "uh-CHEEV",
+      "definition": "to succeed in doing something after hard work",
+      "example": "She achieved her goal of running a half marathon in Mumbai.",
+      "rootId": null,
+      "family": [
+        "achievement"
+      ],
+      "synonyms": [
+        "accomplish",
+        "reach"
+      ],
+      "antonyms": [
+        "fail"
+      ],
+      "theme": "everyday",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 1,
+      "tags": [
+        "everyday",
+        "goals"
+      ],
+      "distractors": [
+        "to give up halfway through",
+        "to borrow money from a friend",
+        "to travel without a ticket"
+      ]
+    },
+    {
+      "id": "feedback",
+      "word": "feedback",
+      "pos": "noun",
+      "pronunciation": "FEED-bak",
+      "definition": "comments on how well someone has done something",
+      "example": "My mentor's feedback helped me fix my presentation slides.",
+      "rootId": null,
+      "family": [],
+      "synonyms": [
+        "comments",
+        "response"
+      ],
+      "antonyms": [],
+      "theme": "workplace",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 1,
+      "tags": [
+        "workplace",
+        "communication"
+      ],
+      "distractors": [
+        "food given to animals on a farm",
+        "a backup copy of a computer file",
+        "money returned for a cancelled order"
+      ]
+    },
+    {
+      "id": "concise",
+      "word": "concise",
+      "pos": "adjective",
+      "pronunciation": "kun-SYS",
+      "definition": "short and clear, using only the words that are needed",
+      "example": "Keep your email concise; the client reads only the first three lines.",
+      "rootId": null,
+      "family": [
+        "concisely",
+        "concision"
+      ],
+      "synonyms": [
+        "brief",
+        "to the point"
+      ],
+      "antonyms": [
+        "wordy",
+        "long-winded"
+      ],
+      "theme": "communication",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 2,
+      "tags": [
+        "communication",
+        "writing"
+      ],
+      "distractors": [
+        "polite but not very honest",
+        "loud and full of energy",
+        "written in beautiful handwriting"
+      ]
+    },
+    {
+      "id": "initiative",
+      "word": "initiative",
+      "pos": "noun",
+      "pronunciation": "i-NISH-uh-tiv",
+      "definition": "the ability to act on your own without being told",
+      "example": "Ravi took the initiative and set up the team's shared calendar.",
+      "rootId": null,
+      "family": [
+        "initiate"
+      ],
+      "synonyms": [
+        "drive",
+        "enterprise"
+      ],
+      "antonyms": [],
+      "theme": "workplace",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 2,
+      "tags": [
+        "workplace"
+      ],
+      "distractors": [
+        "a fear of starting new tasks",
+        "a formal letter of resignation",
+        "the habit of copying others"
+      ]
+    },
+    {
+      "id": "negotiate",
+      "word": "negotiate",
+      "pos": "verb",
+      "pronunciation": "ni-GOH-shee-ayt",
+      "definition": "to discuss something with others to reach an agreement",
+      "example": "She negotiated a higher salary before accepting the job in Pune.",
+      "rootId": null,
+      "family": [
+        "negotiation",
+        "negotiator"
+      ],
+      "synonyms": [
+        "bargain"
+      ],
+      "antonyms": [],
+      "theme": "workplace",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 2,
+      "tags": [
+        "workplace",
+        "communication"
+      ],
+      "distractors": [
+        "to refuse any kind of discussion",
+        "to check a document for spelling mistakes",
+        "to travel to another city for work"
+      ]
+    },
+    {
+      "id": "perspective",
+      "word": "perspective",
+      "pos": "noun",
+      "pronunciation": "per-SPEK-tiv",
+      "definition": "a particular way of looking at or thinking about something",
+      "example": "A year in a village clinic gave the young doctor a new perspective on healthcare.",
+      "rootId": null,
+      "family": [],
+      "synonyms": [
+        "viewpoint",
+        "outlook"
+      ],
+      "antonyms": [],
+      "theme": "communication",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 2,
+      "tags": [
+        "communication",
+        "exam"
+      ],
+      "distractors": [
+        "a list of expected costs",
+        "a photograph taken from above",
+        "a fixed rule that cannot change"
+      ]
+    },
+    {
+      "id": "implement",
+      "word": "implement",
+      "pos": "verb",
+      "pronunciation": "IM-pli-ment",
+      "definition": "to put a plan or decision into action",
+      "example": "The college will implement the new attendance app next semester.",
+      "rootId": null,
+      "family": [
+        "implementation"
+      ],
+      "synonyms": [
+        "carry out",
+        "execute"
+      ],
+      "antonyms": [],
+      "theme": "workplace",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 2,
+      "tags": [
+        "workplace",
+        "news"
+      ],
+      "distractors": [
+        "to cancel a plan before it starts",
+        "to praise someone in public",
+        "to borrow a tool from a neighbour"
+      ]
+    },
+    {
+      "id": "priority",
+      "word": "priority",
+      "pos": "noun",
+      "pronunciation": "pry-OR-i-tee",
+      "definition": "something important that must be dealt with first",
+      "example": "Fixing the payment bug is our top priority this week.",
+      "rootId": null,
+      "family": [
+        "prioritise"
+      ],
+      "synonyms": [],
+      "antonyms": [],
+      "theme": "workplace",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 2,
+      "tags": [
+        "workplace"
+      ],
+      "distractors": [
+        "a rule that applies to everyone equally",
+        "a task you can safely ignore",
+        "a reward for finishing early"
+      ]
+    },
+    {
+      "id": "efficient",
+      "word": "efficient",
+      "pos": "adjective",
+      "pronunciation": "i-FISH-unt",
+      "definition": "working well without wasting time, money or energy",
+      "example": "The new billing software is far more efficient than the old registers.",
+      "rootId": null,
+      "family": [
+        "efficiency",
+        "efficiently"
+      ],
+      "synonyms": [
+        "productive"
+      ],
+      "antonyms": [
+        "wasteful",
+        "inefficient"
+      ],
+      "theme": "workplace",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 2,
+      "tags": [
+        "workplace"
+      ],
+      "distractors": [
+        "very expensive but attractive",
+        "slow but very careful",
+        "popular with young people"
+      ]
+    },
+    {
+      "id": "flexible",
+      "word": "flexible",
+      "pos": "adjective",
+      "pronunciation": "FLEK-si-bul",
+      "definition": "able to change easily to suit new situations",
+      "example": "My manager is flexible about work-from-home days.",
+      "rootId": null,
+      "family": [
+        "flexibility"
+      ],
+      "synonyms": [
+        "adaptable"
+      ],
+      "antonyms": [
+        "rigid"
+      ],
+      "theme": "workplace",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 2,
+      "tags": [
+        "workplace",
+        "personality"
+      ],
+      "distractors": [
+        "very heavy and hard to lift",
+        "shiny and newly made",
+        "strict about every small rule"
+      ]
+    },
+    {
+      "id": "summarise",
+      "word": "summarise",
+      "pos": "verb",
+      "pronunciation": "SUM-uh-ryz",
+      "definition": "to give the main points of something in a few words",
+      "example": "Can you summarise the three-hour meeting in one paragraph?",
+      "rootId": null,
+      "family": [
+        "summary"
+      ],
+      "synonyms": [
+        "sum up"
+      ],
+      "antonyms": [
+        "expand"
+      ],
+      "theme": "communication",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 2,
+      "tags": [
+        "communication",
+        "writing"
+      ],
+      "distractors": [
+        "to add many extra details",
+        "to translate into another language",
+        "to add up the total cost"
+      ]
+    },
+    {
+      "id": "collaborate",
+      "word": "collaborate",
+      "pos": "verb",
+      "pronunciation": "kuh-LAB-uh-rayt",
+      "definition": "to work together with others on a shared task",
+      "example": "Students from two colleges collaborated on a low-cost ventilator.",
+      "rootId": null,
+      "family": [
+        "collaboration",
+        "collaborator"
+      ],
+      "synonyms": [
+        "cooperate",
+        "team up"
+      ],
+      "antonyms": [],
+      "theme": "workplace",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 2,
+      "tags": [
+        "workplace"
+      ],
+      "distractors": [
+        "to work alone without any help",
+        "to check someone else's work for errors",
+        "to argue about who gets the credit"
+      ]
+    },
+    {
+      "id": "estimate",
+      "word": "estimate",
+      "pos": "verb",
+      "pronunciation": "ES-ti-mayt",
+      "definition": "to make a rough guess about an amount, size or cost",
+      "example": "The contractor estimated the repairs at forty thousand rupees.",
+      "rootId": null,
+      "family": [
+        "estimate (noun)",
+        "estimation"
+      ],
+      "synonyms": [
+        "gauge",
+        "approximate"
+      ],
+      "antonyms": [],
+      "theme": "workplace",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 2,
+      "tags": [
+        "workplace",
+        "numbers"
+      ],
+      "distractors": [
+        "to pay the full amount at once",
+        "to refuse to give a price",
+        "to deliver goods to a customer"
+      ]
+    },
+    {
+      "id": "punctual",
+      "word": "punctual",
+      "pos": "adjective",
+      "pronunciation": "PUNGK-choo-ul",
+      "definition": "arriving or doing things at the agreed time",
+      "example": "The Shatabdi is usually punctual, so don't be late to the station.",
+      "rootId": null,
+      "family": [
+        "punctuality"
+      ],
+      "synonyms": [
+        "on time",
+        "prompt"
+      ],
+      "antonyms": [
+        "late"
+      ],
+      "theme": "workplace",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 2,
+      "tags": [
+        "workplace",
+        "habits"
+      ],
+      "distractors": [
+        "careful with commas and full stops",
+        "always happy and smiling",
+        "very strong and healthy"
+      ]
+    },
+    {
+      "id": "reliable",
+      "word": "reliable",
+      "pos": "adjective",
+      "pronunciation": "ri-LY-uh-bul",
+      "definition": "able to be trusted to do what is expected",
+      "example": "Sunita is our most reliable teammate; she never misses a deadline.",
+      "rootId": null,
+      "family": [
+        "reliability",
+        "rely"
+      ],
+      "synonyms": [
+        "dependable",
+        "trustworthy"
+      ],
+      "antonyms": [
+        "unreliable"
+      ],
+      "theme": "workplace",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 2,
+      "tags": [
+        "workplace",
+        "personality"
+      ],
+      "distractors": [
+        "often changing their mind",
+        "very rich and powerful",
+        "quick to lose their temper"
+      ]
+    },
+    {
+      "id": "urgent",
+      "word": "urgent",
+      "pos": "adjective",
+      "pronunciation": "UR-junt",
+      "definition": "needing attention or action immediately",
+      "example": "The doctor said the surgery was urgent and could not wait.",
+      "rootId": null,
+      "family": [
+        "urgency",
+        "urgently"
+      ],
+      "synonyms": [
+        "pressing"
+      ],
+      "antonyms": [
+        "unimportant"
+      ],
+      "theme": "workplace",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 2,
+      "tags": [
+        "workplace",
+        "news"
+      ],
+      "distractors": [
+        "able to wait for several weeks",
+        "pleasant and relaxing",
+        "very old and out of date"
+      ]
+    },
+    {
+      "id": "clarify",
+      "word": "clarify",
+      "pos": "verb",
+      "pronunciation": "KLAR-i-fy",
+      "definition": "to make something easier to understand",
+      "example": "Could you clarify whether the report is due on Monday or Tuesday?",
+      "rootId": null,
+      "family": [
+        "clarification",
+        "clarity"
+      ],
+      "synonyms": [
+        "explain"
+      ],
+      "antonyms": [
+        "confuse"
+      ],
+      "theme": "communication",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 2,
+      "tags": [
+        "communication"
+      ],
+      "distractors": [
+        "to make something more confusing",
+        "to sign an official document",
+        "to move a meeting to a later date"
+      ]
+    },
+    {
+      "id": "elaborate",
+      "word": "elaborate",
+      "pos": "verb",
+      "pronunciation": "i-LAB-uh-rayt",
+      "definition": "to explain something in more detail",
+      "example": "The interviewer asked me to elaborate on my final-year project.",
+      "rootId": null,
+      "family": [
+        "elaborate (adjective)",
+        "elaboration"
+      ],
+      "synonyms": [
+        "expand",
+        "explain"
+      ],
+      "antonyms": [
+        "summarise"
+      ],
+      "theme": "communication",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 3,
+      "tags": [
+        "communication",
+        "interview"
+      ],
+      "distractors": [
+        "to shorten something to its main point",
+        "to laugh at someone's mistake",
+        "to hide the real reason"
+      ]
+    },
+    {
+      "id": "consensus",
+      "word": "consensus",
+      "pos": "noun",
+      "pronunciation": "kun-SEN-sus",
+      "definition": "general agreement among all or most people in a group",
+      "example": "After two hours, the committee reached a consensus on the fest budget.",
+      "rootId": null,
+      "family": [],
+      "synonyms": [
+        "agreement",
+        "accord"
+      ],
+      "antonyms": [
+        "disagreement"
+      ],
+      "theme": "news",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 3,
+      "tags": [
+        "news",
+        "workplace"
+      ],
+      "distractors": [
+        "an official count of the population",
+        "a strong disagreement between two sides",
+        "a decision made by one leader alone"
+      ]
+    },
+    {
+      "id": "ambiguous",
+      "word": "ambiguous",
+      "pos": "adjective",
+      "pronunciation": "am-BIG-yoo-us",
+      "definition": "having more than one possible meaning; not clear",
+      "example": "The exam question was ambiguous, so half the class answered it differently.",
+      "rootId": null,
+      "family": [
+        "ambiguity"
+      ],
+      "synonyms": [
+        "unclear",
+        "vague"
+      ],
+      "antonyms": [
+        "clear",
+        "unambiguous"
+      ],
+      "theme": "communication",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 3,
+      "tags": [
+        "communication",
+        "exam"
+      ],
+      "distractors": [
+        "very large and impressive",
+        "full of strong ambition",
+        "difficult to pronounce"
+      ]
+    },
+    {
+      "id": "mitigate",
+      "word": "mitigate",
+      "pos": "verb",
+      "pronunciation": "MIT-i-gayt",
+      "definition": "to make something bad less serious or harmful",
+      "example": "Planting trees along the highway helps mitigate air pollution.",
+      "rootId": null,
+      "family": [
+        "mitigation"
+      ],
+      "synonyms": [
+        "reduce",
+        "lessen"
+      ],
+      "antonyms": [
+        "worsen",
+        "aggravate"
+      ],
+      "theme": "news",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 3,
+      "tags": [
+        "news",
+        "exam"
+      ],
+      "distractors": [
+        "to make a problem much worse",
+        "to move from one place to another",
+        "to pay a fine in court"
+      ]
+    },
+    {
+      "id": "feasible",
+      "word": "feasible",
+      "pos": "adjective",
+      "pronunciation": "FEE-zuh-bul",
+      "definition": "possible and practical to do",
+      "example": "Is it feasible to finish the app before the hackathon ends?",
+      "rootId": null,
+      "family": [
+        "feasibility"
+      ],
+      "synonyms": [
+        "practical",
+        "workable"
+      ],
+      "antonyms": [
+        "impossible",
+        "impractical"
+      ],
+      "theme": "workplace",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 3,
+      "tags": [
+        "workplace",
+        "exam"
+      ],
+      "distractors": [
+        "very expensive to buy",
+        "tasty and healthy to eat",
+        "popular among young people"
+      ]
+    },
+    {
+      "id": "coherent",
+      "word": "coherent",
+      "pos": "adjective",
+      "pronunciation": "koh-HEER-unt",
+      "definition": "clear, logical and well connected",
+      "example": "Her answer was short but coherent, and the panel was impressed.",
+      "rootId": null,
+      "family": [
+        "coherence",
+        "incoherent"
+      ],
+      "synonyms": [
+        "logical",
+        "clear"
+      ],
+      "antonyms": [
+        "confused",
+        "incoherent"
+      ],
+      "theme": "communication",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 3,
+      "tags": [
+        "communication",
+        "writing"
+      ],
+      "distractors": [
+        "sticky and hard to remove",
+        "shy and quiet in groups",
+        "angry and hard to calm"
+      ]
+    },
+    {
+      "id": "advocate",
+      "word": "advocate",
+      "pos": "noun",
+      "pronunciation": "AD-vuh-kut",
+      "definition": "a person who publicly supports a cause; in India, also a lawyer",
+      "example": "As an advocate of girls' education, she visits schools across Bihar.",
+      "rootId": null,
+      "family": [
+        "advocate (verb)",
+        "advocacy"
+      ],
+      "synonyms": [
+        "supporter",
+        "champion"
+      ],
+      "antonyms": [
+        "opponent",
+        "critic"
+      ],
+      "theme": "news",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 3,
+      "tags": [
+        "news",
+        "law"
+      ],
+      "distractors": [
+        "a person who opposes every new idea",
+        "a doctor who treats lung problems",
+        "a shopkeeper who sells fruit"
+      ]
+    },
+    {
+      "id": "scrutiny",
+      "word": "scrutiny",
+      "pos": "noun",
+      "pronunciation": "SKROO-ti-nee",
+      "definition": "careful and detailed examination",
+      "example": "The new budget is under close scrutiny from economists.",
+      "rootId": null,
+      "family": [
+        "scrutinise"
+      ],
+      "synonyms": [
+        "examination",
+        "inspection"
+      ],
+      "antonyms": [],
+      "theme": "news",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 3,
+      "tags": [
+        "news",
+        "exam"
+      ],
+      "distractors": [
+        "a quick glance without interest",
+        "a secret plan to cheat",
+        "a loud public celebration"
+      ]
+    },
+    {
+      "id": "comprehensive",
+      "word": "comprehensive",
+      "pos": "adjective",
+      "pronunciation": "kom-pri-HEN-siv",
+      "definition": "including all or nearly all the details",
+      "example": "The guidebook gives a comprehensive list of hostels in Delhi.",
+      "rootId": null,
+      "family": [
+        "comprehensively"
+      ],
+      "synonyms": [
+        "complete",
+        "thorough"
+      ],
+      "antonyms": [
+        "partial",
+        "limited"
+      ],
+      "theme": "news",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 3,
+      "tags": [
+        "news",
+        "exam"
+      ],
+      "distractors": [
+        "easy for anyone to understand",
+        "short and to the point",
+        "costly and hard to get"
+      ]
+    },
+    {
+      "id": "articulate",
+      "word": "articulate",
+      "pos": "adjective",
+      "pronunciation": "ar-TIK-yoo-lut",
+      "definition": "able to express ideas clearly in words",
+      "example": "The most articulate speaker on the panel was a second-year student.",
+      "rootId": null,
+      "family": [
+        "articulate (verb)",
+        "articulation"
+      ],
+      "synonyms": [
+        "eloquent",
+        "fluent"
+      ],
+      "antonyms": [
+        "inarticulate"
+      ],
+      "theme": "communication",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 3,
+      "tags": [
+        "communication",
+        "interview"
+      ],
+      "distractors": [
+        "unable to stay still for long",
+        "slow to understand jokes",
+        "fond of art and painting"
+      ]
+    },
+    {
+      "id": "pragmatic",
+      "word": "pragmatic",
+      "pos": "adjective",
+      "pronunciation": "prag-MAT-ik",
+      "definition": "dealing with problems in a practical, realistic way",
+      "example": "Instead of a new building, the principal took the pragmatic option of repairing the old one.",
+      "rootId": null,
+      "family": [
+        "pragmatism",
+        "pragmatist"
+      ],
+      "synonyms": [
+        "practical",
+        "realistic"
+      ],
+      "antonyms": [
+        "idealistic"
+      ],
+      "theme": "workplace",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 3,
+      "tags": [
+        "workplace",
+        "personality"
+      ],
+      "distractors": [
+        "full of big dreams and theories",
+        "loud and very dramatic",
+        "fond of following old rituals"
+      ]
+    },
+    {
+      "id": "transparent",
+      "word": "transparent",
+      "pos": "adjective",
+      "pronunciation": "trans-PAIR-unt",
+      "definition": "open and honest, with nothing hidden",
+      "example": "The company is transparent about how it calculates bonuses.",
+      "rootId": null,
+      "family": [
+        "transparency"
+      ],
+      "synonyms": [
+        "open",
+        "honest"
+      ],
+      "antonyms": [
+        "secretive"
+      ],
+      "theme": "news",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 3,
+      "tags": [
+        "news",
+        "workplace"
+      ],
+      "distractors": [
+        "secretive about important decisions",
+        "very thin and easily torn",
+        "brightly coloured and eye-catching"
+      ]
+    },
+    {
+      "id": "assertive",
+      "word": "assertive",
+      "pos": "adjective",
+      "pronunciation": "uh-SUR-tiv",
+      "definition": "confident in stating your views without being rude",
+      "example": "Be assertive in meetings; your ideas deserve to be heard.",
+      "rootId": null,
+      "family": [
+        "assert",
+        "assertiveness"
+      ],
+      "synonyms": [
+        "self-assured",
+        "firm"
+      ],
+      "antonyms": [
+        "timid",
+        "passive"
+      ],
+      "theme": "communication",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 3,
+      "tags": [
+        "communication",
+        "workplace"
+      ],
+      "distractors": [
+        "quiet and afraid to speak up",
+        "quick to agree with everyone",
+        "careless about small details"
+      ]
+    },
+    {
+      "id": "delegate",
+      "word": "delegate",
+      "pos": "verb",
+      "pronunciation": "DEL-i-gayt",
+      "definition": "to give part of your work or authority to someone else",
+      "example": "A good team lead learns to delegate instead of doing everything herself.",
+      "rootId": null,
+      "family": [
+        "delegation",
+        "delegate (noun)"
+      ],
+      "synonyms": [
+        "assign",
+        "hand over"
+      ],
+      "antonyms": [],
+      "theme": "workplace",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 3,
+      "tags": [
+        "workplace"
+      ],
+      "distractors": [
+        "to refuse to share any work",
+        "to put off a task until tomorrow",
+        "to complain about a colleague"
+      ]
+    },
+    {
+      "id": "tentative",
+      "word": "tentative",
+      "pos": "adjective",
+      "pronunciation": "TEN-tuh-tiv",
+      "definition": "not certain or fixed; still open to change",
+      "example": "The fest dates are tentative until the principal approves them.",
+      "rootId": null,
+      "family": [
+        "tentatively"
+      ],
+      "synonyms": [
+        "provisional"
+      ],
+      "antonyms": [
+        "definite",
+        "final"
+      ],
+      "theme": "workplace",
+      "chapter": null,
+      "source": "kastu",
+      "difficulty": 3,
+      "tags": [
+        "workplace",
+        "communication"
+      ],
+      "distractors": [
+        "final and fully confirmed",
+        "angry and impatient",
+        "hidden from public view"
+      ]
+    }
+  ]
+}

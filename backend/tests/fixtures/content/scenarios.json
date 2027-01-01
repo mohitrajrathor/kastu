@@ -1,0 +1,46 @@
+{
+ "scenarios": [
+  {
+   "id": "interview-panel",
+   "title": "Interview panel",
+   "context": "professional",
+   "persona": "Ms. Rao, a calm senior interviewer",
+   "goal": "Introduce yourself clearly",
+   "setup": "You are at a job interview in Pune.",
+   "openingLine": "Good morning. Please, have a seat and tell us a little about yourself.",
+   "tutorInstructions": "Stay in character and ask follow-up questions.",
+   "successCriteria": [
+    "Gave a structured self-introduction"
+   ],
+   "lessonIds": [
+    "introductions"
+   ],
+   "difficulty": 3,
+   "durationMinutes": 5,
+   "tags": [
+    "interview"
+   ]
+  },
+  {
+   "id": "wedding-small-talk",
+   "title": "Small talk at a wedding",
+   "context": "party",
+   "persona": "Meena aunty, a chatty relative",
+   "goal": "Keep a friendly chat going",
+   "setup": "You are at a cousin's wedding.",
+   "openingLine": "Arre, so good to see you! How have you been?",
+   "tutorInstructions": "Be warm and curious.",
+   "successCriteria": [
+    "Asked a question back"
+   ],
+   "lessonIds": [
+    "introductions"
+   ],
+   "difficulty": 1,
+   "durationMinutes": 5,
+   "tags": [
+    "social"
+   ]
+  }
+ ]
+}

@@ -8,6 +8,7 @@ os.environ["GROQ_API_KEYS"] = ""
 os.environ["GROQ_API_KEY"] = ""
 os.environ["AUTO_SEED_DEV_USER"] = "true"
 os.environ["DEV_USER_PASSWORD"] = "Password123!"
+os.environ["CONTENT_DIR"] = os.path.join(os.path.dirname(__file__), "fixtures", "content")
 
 from collections.abc import Iterator  # noqa: E402
 
@@ -46,3 +47,17 @@ def client(services: Services) -> Iterator[TestClient]:
 def user_token() -> tuple[str, str]:
     uid = "user-123"
     return uid, create_access_token({"sub": uid, "email": "u@example.com"})
+
+
+def bearer(
+    uid: str = "user-123", email: str = "asha.k@example.com", role: str | None = None
+) -> dict[str, str]:
+    claims = {"sub": uid, "email": email}
+    if role:
+        claims["role"] = role
+    return {"Authorization": f"Bearer {create_access_token(claims)}"}
+
+
+@pytest.fixture
+def auth() -> dict[str, str]:
+    return bearer()

@@ -1,0 +1,2888 @@
+{
+  "articles": [
+    {
+      "id": "morning-routine-focus",
+      "title": "A 10-minute morning routine for a focused day",
+      "topic": "tips",
+      "difficulty": 1,
+      "readingMinutes": 2,
+      "summary": "Five small steps, done in ten minutes, that help you start the day calm and focused.",
+      "body": "Many students start the day in a rush. The alarm rings, you pick up your phone, and twenty minutes later you are still scrolling. By the time you leave home, your mind already feels tired.\n\nA short morning routine can help. It does not need an hour. Ten minutes is enough, if you use them well.\n\nStart with water. Your body has gone many hours without it. Drink a full glass before you have tea or coffee.\n\nNext, open a window or step outside for two minutes. Morning light tells your body that the day has begun. It can help you feel awake now and sleep better at night.\n\nThen move a little. Stretch your arms, touch your toes, or walk around the room. You do not need a gym. You only need to get your blood moving.\n\nAfter that, sit down with a notebook. Write the three most important things you want to finish today. Keep the list short. Three clear goals are better than ten vague ones.\n\nFinally, keep your phone away for these ten minutes. Messages can wait. This small habit protects your attention.\n\nTry it for one week. It will feel strange at first, but it gets easier every day. Small steps, done daily, make a big difference.",
+      "vocab": [
+        {
+          "id": "morn-routine",
+          "word": "routine",
+          "definition": "a fixed set of things you do in the same order, usually every day",
+          "example": "A short morning routine can help.",
+          "difficulty": 2,
+          "distractors": [
+            "a sudden change in your plans for the day",
+            "a short break you take when you feel tired",
+            "a list of rules that a school gives students"
+          ]
+        },
+        {
+          "id": "morn-scrolling",
+          "word": "scrolling",
+          "definition": "moving up or down through content on a screen, usually with your finger",
+          "example": "The alarm rings, you pick up your phone, and twenty minutes later you are still scrolling.",
+          "difficulty": 2,
+          "distractors": [
+            "typing a long message quickly on a phone",
+            "turning a phone off to save its battery",
+            "taking a photo of a page in a book"
+          ]
+        },
+        {
+          "id": "morn-stretch",
+          "word": "stretch",
+          "definition": "to make your body or a part of it long and straight to loosen the muscles",
+          "example": "Stretch your arms, touch your toes, or walk around the room.",
+          "difficulty": 1,
+          "distractors": [
+            "to sit still and breathe slowly for a few minutes",
+            "to lift something heavy above your head",
+            "to run as fast as you can for a short time"
+          ]
+        },
+        {
+          "id": "morn-vague",
+          "word": "vague",
+          "definition": "not clear or exact, so it is hard to know what is meant",
+          "example": "Three clear goals are better than ten vague ones.",
+          "difficulty": 2,
+          "distractors": [
+            "very difficult and needing a lot of effort",
+            "written down carefully in a neat list",
+            "finished early and without any mistakes"
+          ]
+        },
+        {
+          "id": "morn-habit",
+          "word": "habit",
+          "definition": "something you do often and regularly, often without thinking about it",
+          "example": "This small habit protects your attention.",
+          "difficulty": 2,
+          "distractors": [
+            "something you do once to see if you like it",
+            "a goal that you write down at night",
+            "a rule that other people make you follow"
+          ]
+        },
+        {
+          "id": "morn-attention",
+          "word": "attention",
+          "definition": "your ability to notice and think about one thing carefully",
+          "example": "This small habit protects your attention.",
+          "difficulty": 2,
+          "distractors": [
+            "the amount of sleep your body needs each night",
+            "a message that asks you to reply quickly",
+            "a feeling of being hungry in the morning"
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "id": "morn-p1",
+          "phrase": "in a rush",
+          "meaning": "in a hurry, with not enough time",
+          "example": "Many students start the day in a rush."
+        },
+        {
+          "id": "morn-p2",
+          "phrase": "by the time",
+          "meaning": "when something happens, or before it happens",
+          "example": "By the time you leave home, your mind already feels tired."
+        },
+        {
+          "id": "morn-p3",
+          "phrase": "get your blood moving",
+          "meaning": "do some light exercise so your body feels more awake",
+          "example": "You only need to get your blood moving."
+        },
+        {
+          "id": "morn-p4",
+          "phrase": "at first",
+          "meaning": "at the beginning, before things change",
+          "example": "It will feel strange at first, but it gets easier every day."
+        },
+        {
+          "id": "morn-p5",
+          "phrase": "make a big difference",
+          "meaning": "have a strong, good effect",
+          "example": "Small steps, done daily, make a big difference."
+        }
+      ],
+      "comprehension": [
+        {
+          "id": "morn-q1",
+          "type": "mcq",
+          "question": "Why does the writer suggest keeping your phone away for ten minutes?",
+          "options": [
+            "Phones are bad for your eyes in the morning",
+            "It protects your attention at the start of the day",
+            "You need the phone to be fully charged later",
+            "Messages are usually not important"
+          ],
+          "answer": 1,
+          "explanation": "The article says messages can wait, and that keeping the phone away 'protects your attention'."
+        },
+        {
+          "id": "morn-q2",
+          "type": "mcq",
+          "question": "What is the main reason for stepping outside in the morning?",
+          "options": [
+            "To meet your neighbours",
+            "To check the weather before college",
+            "Morning light tells your body the day has started",
+            "Fresh air helps you drink more water"
+          ],
+          "answer": 2,
+          "explanation": "The writer explains that morning light tells your body that the day has begun."
+        },
+        {
+          "id": "morn-q3",
+          "type": "mcq",
+          "question": "Why does the writer say to write only three goals?",
+          "options": [
+            "Notebooks have only three lines per page",
+            "Ten goals take too long to write",
+            "Teachers only ask for three tasks",
+            "A few clear goals work better than many unclear ones"
+          ],
+          "answer": 3,
+          "explanation": "'Three clear goals are better than ten vague ones.' The point is clarity, not the number itself."
+        },
+        {
+          "id": "morn-q4",
+          "type": "mcq",
+          "question": "How does the writer expect the routine to feel in the first week?",
+          "options": [
+            "Easy from the first day",
+            "Boring, so you should stop after a week",
+            "Strange at first, then easier each day",
+            "Only useful on holidays"
+          ],
+          "answer": 2,
+          "explanation": "The last paragraph says it will feel strange at first but gets easier every day."
+        }
+      ],
+      "discussionPrompts": [
+        "What is the first thing you usually do after you wake up?",
+        "Which step from the article would be easiest for you? Which would be hardest?",
+        "Do you think phones help or hurt your mornings? Why?",
+        "Tell me about a small habit that changed your day.",
+        "If you could add one more step to this routine, what would it be?"
+      ],
+      "tutorBrief": "Help the learner describe their own morning in simple present tense and talk about habits using words like usually, always and sometimes. Ask which steps they would try and why, and encourage full sentences with 'because'.",
+      "lessonIds": [
+        "describing",
+        "wants-needs"
+      ],
+      "tags": [
+        "habits",
+        "productivity",
+        "health",
+        "daily-life"
+      ]
+    },
+    {
+      "id": "metro-rail-indian-cities",
+      "title": "The metro comes to more Indian cities",
+      "topic": "current-affairs",
+      "difficulty": 1,
+      "readingMinutes": 2,
+      "summary": "What a metro is, how it began in India, and what it changes for people who use it.",
+      "body": "For a long time, travel in big Indian cities meant crowded buses, slow traffic and long waits. Today, many cities have another choice: the metro.\n\nA metro is a train that runs inside a city. Some lines run under the ground. Others run on tall bridges above the roads. The trains do not share the road with cars, so they do not get stuck in traffic.\n\nIndia's first metro opened in Kolkata in 1984. Delhi got its metro in the early 2000s, and it grew very quickly. Now cities like Mumbai, Bengaluru, Chennai, Hyderabad, Lucknow and Kochi also have metro lines, and more cities are building them.\n\nThe metro has many benefits. It is fast and usually on time. The coaches are clean and cool. Many trains have a coach only for women, which helps many women feel safe. The metro also reduces pollution, because fewer people need to drive.\n\nBut there are problems too. Building a metro costs a lot of money and takes many years. During construction, roads become narrow and traffic gets worse. Another problem is the \"last mile\". A station may be far from your home or office, so you still need an auto-rickshaw or a long walk.\n\nStill, for millions of people, the metro has made daily travel faster and easier.",
+      "vocab": [
+        {
+          "id": "metro-crowded",
+          "word": "crowded",
+          "definition": "full of too many people",
+          "example": "For a long time, travel in big Indian cities meant crowded buses, slow traffic and long waits.",
+          "difficulty": 2,
+          "distractors": [
+            "empty and very quiet",
+            "painted in bright colours",
+            "old and in need of repair"
+          ]
+        },
+        {
+          "id": "metro-benefits",
+          "word": "benefits",
+          "definition": "good results or advantages that something gives you",
+          "example": "The metro has many benefits.",
+          "difficulty": 2,
+          "distractors": [
+            "rules that you must follow",
+            "costs that you have to pay",
+            "problems that make life harder"
+          ]
+        },
+        {
+          "id": "metro-coaches",
+          "word": "coaches",
+          "definition": "the separate parts of a train where passengers sit",
+          "example": "The coaches are clean and cool.",
+          "difficulty": 2,
+          "distractors": [
+            "the drivers who control a train",
+            "the stops where a train waits",
+            "the tickets you buy for a journey"
+          ]
+        },
+        {
+          "id": "metro-reduces",
+          "word": "reduces",
+          "definition": "makes something smaller or less",
+          "example": "The metro also reduces pollution, because fewer people need to drive.",
+          "difficulty": 2,
+          "distractors": [
+            "makes something much bigger",
+            "keeps something the same",
+            "moves something to a new place"
+          ]
+        },
+        {
+          "id": "metro-pollution",
+          "word": "pollution",
+          "definition": "dirty or harmful things in the air, water or land",
+          "example": "The metro also reduces pollution, because fewer people need to drive.",
+          "difficulty": 2,
+          "distractors": [
+            "the noise made by happy crowds",
+            "the number of people in a city",
+            "a plan for building new roads"
+          ]
+        },
+        {
+          "id": "metro-construction",
+          "word": "construction",
+          "definition": "the work of building something, like a road or a building",
+          "example": "During construction, roads become narrow and traffic gets worse.",
+          "difficulty": 2,
+          "distractors": [
+            "the work of cleaning a city",
+            "the act of selling tickets",
+            "the time when a train is late"
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "id": "metro-p1",
+          "phrase": "for a long time",
+          "meaning": "over many years, in the past",
+          "example": "For a long time, travel in big Indian cities meant crowded buses, slow traffic and long waits."
+        },
+        {
+          "id": "metro-p2",
+          "phrase": "get stuck in traffic",
+          "meaning": "be unable to move because there are too many vehicles",
+          "example": "The trains do not share the road with cars, so they do not get stuck in traffic."
+        },
+        {
+          "id": "metro-p3",
+          "phrase": "on time",
+          "meaning": "at the planned time, not late",
+          "example": "It is fast and usually on time."
+        },
+        {
+          "id": "metro-p4",
+          "phrase": "last mile",
+          "meaning": "the short final part of a journey, from the station to where you really want to go",
+          "example": "Another problem is the \"last mile\"."
+        }
+      ],
+      "comprehension": [
+        {
+          "id": "metro-q1",
+          "type": "mcq",
+          "question": "Why does the metro not get stuck in traffic?",
+          "options": [
+            "It only runs at night",
+            "It does not share the road with cars",
+            "It has fewer stations than buses",
+            "It is driven faster than buses"
+          ],
+          "answer": 1,
+          "explanation": "The article says metro trains run under the ground or above the roads, so they do not share the road with cars."
+        },
+        {
+          "id": "metro-q2",
+          "type": "mcq",
+          "question": "Which city had India's first metro?",
+          "options": [
+            "Bengaluru",
+            "Delhi",
+            "Mumbai",
+            "Kolkata"
+          ],
+          "answer": 3,
+          "explanation": "Kolkata's metro opened in 1984, long before Delhi's."
+        },
+        {
+          "id": "metro-q3",
+          "type": "mcq",
+          "question": "How does the metro help reduce pollution?",
+          "options": [
+            "Fewer people need to drive",
+            "Metro trains plant trees near stations",
+            "The coaches are cleaned every day",
+            "It runs only on sunny days"
+          ],
+          "answer": 0,
+          "explanation": "When people take the metro instead of driving, there are fewer vehicles on the road."
+        },
+        {
+          "id": "metro-q4",
+          "type": "mcq",
+          "question": "What is the 'last mile' problem?",
+          "options": [
+            "The last station is always closed",
+            "Tickets cost more for the last stop",
+            "Trains are slow near the end of a line",
+            "A station may still be far from where you need to go"
+          ],
+          "answer": 3,
+          "explanation": "Even with a metro, you may need an auto-rickshaw or a long walk to reach home or office."
+        }
+      ],
+      "discussionPrompts": [
+        "How do you usually travel to college or work?",
+        "Have you ever taken a metro? Describe the journey.",
+        "What do you like most about public transport in your city? What do you dislike?",
+        "Would you take the metro if the station was a 15-minute walk away? Why or why not?",
+        "If your town got a metro tomorrow, how would your day change?"
+      ],
+      "tutorBrief": "Ask the learner to describe how they travel every day and compare it with the metro, using simple comparatives like faster, cheaper and more crowded. Keep questions short and help them give reasons for their likes and dislikes.",
+      "lessonIds": [
+        "describing",
+        "opinions"
+      ],
+      "tags": [
+        "transport",
+        "cities",
+        "infrastructure",
+        "current-affairs"
+      ]
+    },
+    {
+      "id": "giving-feedback-colleague",
+      "title": "How to give feedback to a colleague without hurting them",
+      "topic": "management",
+      "difficulty": 2,
+      "readingMinutes": 2,
+      "summary": "A simple way to tell a teammate their work needs to improve, so they listen instead of getting upset.",
+      "body": "Sooner or later, every group project and every job puts you in a difficult spot. A teammate's work is not good enough, and you have to say so. Many of us avoid the conversation completely. Others say it so bluntly that the other person stops listening.\n\nThere is a better way, and anyone can learn it.\n\nFirst, choose the right moment. Feedback works best when it is given soon, in private, and when both of you have time. If you point out a mistake in front of the whole group, people usually become defensive, not better.\n\nSecond, talk about the work, not the person. \"You are careless\" is an attack. \"The numbers on slide four don't match the report\" is a fact that someone can fix. Be specific. A comment like \"this needs to be better\" leaves the other person guessing.\n\nThird, explain the impact. Tell your colleague why the issue matters. For example: \"If the client sees these wrong numbers, they may stop trusting the rest of our work.\" When people understand the reason, they are more willing to change.\n\nFourth, listen. Ask a question such as \"What do you think happened here?\" There may be a reason you did not know about, like an unclear instruction or too much work at once. Good feedback is a conversation, not a speech.\n\nFinally, remember the positive side. If something in their work is good, say so honestly. Praise should be genuine, though. People can tell when a compliment is only there to soften the blow.\n\nGiving feedback well is a skill, like public speaking. The first few times will feel awkward. But teams where people can speak honestly to each other tend to do better work, and they are usually happier places to be.",
+      "vocab": [
+        {
+          "id": "fdbk-bluntly",
+          "word": "bluntly",
+          "definition": "in a very direct way, without trying to be polite or gentle",
+          "example": "Others say it so bluntly that the other person stops listening.",
+          "difficulty": 3,
+          "distractors": [
+            "in a soft voice so that nobody else can hear",
+            "slowly and with many long pauses",
+            "in writing rather than face to face"
+          ]
+        },
+        {
+          "id": "fdbk-defensive",
+          "word": "defensive",
+          "definition": "quick to protect yourself because you feel you are being attacked",
+          "example": "If you point out a mistake in front of the whole group, people usually become defensive, not better.",
+          "difficulty": 3,
+          "distractors": [
+            "happy to hear new ideas from other people",
+            "too tired to continue with the work",
+            "ready to take the lead in a group"
+          ]
+        },
+        {
+          "id": "fdbk-specific",
+          "word": "specific",
+          "definition": "clear and exact, about one particular thing",
+          "example": "Be specific.",
+          "difficulty": 3,
+          "distractors": [
+            "general and about many different things",
+            "said loudly so everyone notices",
+            "polite and friendly in tone"
+          ]
+        },
+        {
+          "id": "fdbk-impact",
+          "word": "impact",
+          "definition": "the effect that something has on a person or situation",
+          "example": "Third, explain the impact.",
+          "difficulty": 3,
+          "distractors": [
+            "the first idea that comes into your mind",
+            "the time when a task must be finished",
+            "a mistake that nobody has noticed yet"
+          ]
+        },
+        {
+          "id": "fdbk-genuine",
+          "word": "genuine",
+          "definition": "real and honest, not pretended",
+          "example": "Praise should be genuine, though.",
+          "difficulty": 3,
+          "distractors": [
+            "copied from somebody else's words",
+            "said only to make someone laugh",
+            "short and quickly forgotten"
+          ]
+        },
+        {
+          "id": "fdbk-awkward",
+          "word": "awkward",
+          "definition": "uncomfortable and a little embarrassing",
+          "example": "The first few times will feel awkward.",
+          "difficulty": 3,
+          "distractors": [
+            "exciting and full of energy",
+            "very easy and natural",
+            "boring because nothing happens"
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "id": "fdbk-p1",
+          "phrase": "sooner or later",
+          "meaning": "at some time in the future, certainly",
+          "example": "Sooner or later, every group project and every job puts you in a difficult spot."
+        },
+        {
+          "id": "fdbk-p2",
+          "phrase": "point out",
+          "meaning": "tell someone about something they may not have noticed",
+          "example": "If you point out a mistake in front of the whole group, people usually become defensive, not better."
+        },
+        {
+          "id": "fdbk-p3",
+          "phrase": "in front of",
+          "meaning": "where other people can see or hear",
+          "example": "If you point out a mistake in front of the whole group, people usually become defensive, not better."
+        },
+        {
+          "id": "fdbk-p4",
+          "phrase": "soften the blow",
+          "meaning": "make bad news feel less painful",
+          "example": "People can tell when a compliment is only there to soften the blow."
+        },
+        {
+          "id": "fdbk-p5",
+          "phrase": "tend to",
+          "meaning": "usually do something, or are likely to",
+          "example": "But teams where people can speak honestly to each other tend to do better work, and they are usually happier places to be."
+        }
+      ],
+      "comprehension": [
+        {
+          "id": "fdbk-q1",
+          "type": "mcq",
+          "question": "According to the article, why is it better to give feedback in private?",
+          "options": [
+            "People are less likely to become defensive",
+            "Managers do not allow public feedback",
+            "It is easier to forget later",
+            "It saves time for the whole group"
+          ],
+          "answer": 0,
+          "explanation": "Pointing out a mistake in front of the group usually makes people defensive, so private feedback works better."
+        },
+        {
+          "id": "fdbk-q2",
+          "type": "mcq",
+          "question": "What is the difference between the two examples about slide four and being careless?",
+          "options": [
+            "One is polite and one is rude, but both are facts",
+            "Both attack the person",
+            "One describes a fixable problem, the other attacks the person",
+            "One is about numbers, so it is less important"
+          ],
+          "answer": 2,
+          "explanation": "'You are careless' is about the person. The comment about slide four describes a specific problem that can be fixed."
+        },
+        {
+          "id": "fdbk-q3",
+          "type": "mcq",
+          "question": "Why does the writer suggest explaining the impact of a problem?",
+          "options": [
+            "People are more willing to change when they understand why it matters",
+            "It makes the conversation longer",
+            "It shows that you are the boss",
+            "It helps you avoid listening"
+          ],
+          "answer": 0,
+          "explanation": "The article says that when people understand the reason, they are more willing to change."
+        },
+        {
+          "id": "fdbk-q4",
+          "type": "mcq",
+          "question": "Why does the writer say feedback is 'a conversation, not a speech'?",
+          "options": [
+            "Because feedback should always be spoken, not written",
+            "Because the listener should not ask questions",
+            "Because you should speak for a long time",
+            "Because the other person may have a reason you did not know"
+          ],
+          "answer": 3,
+          "explanation": "The writer suggests asking questions, because there may be a reason like an unclear instruction."
+        },
+        {
+          "id": "fdbk-q5",
+          "type": "mcq",
+          "question": "What does the writer say about praise?",
+          "options": [
+            "You should avoid praise completely",
+            "Praise works best when it is exaggerated",
+            "Praise should always come first",
+            "Praise should be honest, not just a trick to soften criticism"
+          ],
+          "answer": 3,
+          "explanation": "The article says praise should be genuine; people can tell when a compliment is only there to soften the blow."
+        }
+      ],
+      "discussionPrompts": [
+        "Have you ever received feedback that really helped you? What made it useful?",
+        "Is it harder for you to give feedback or to receive it? Why?",
+        "Imagine a teammate keeps missing deadlines. What would you say to them?",
+        "Do you think feedback works differently with friends than with colleagues?",
+        "Which tip from the article do you think is most important?"
+      ],
+      "tutorBrief": "Role-play a short feedback conversation: the learner gives polite, specific feedback to a teammate and the tutor plays the colleague. Coach softening language such as 'I noticed that...', 'Could we...?' and 'What do you think?'.",
+      "lessonIds": [
+        "opinions"
+      ],
+      "tags": [
+        "workplace",
+        "communication",
+        "teamwork",
+        "soft-skills"
+      ]
+    },
+    {
+      "id": "upi-digital-payments",
+      "title": "How UPI changed the way India pays",
+      "topic": "current-affairs",
+      "difficulty": 2,
+      "readingMinutes": 3,
+      "summary": "What UPI is, why it spread so fast, and how to stay safe while using it.",
+      "body": "Not long ago, buying vegetables in India meant carrying cash and hoping the seller had change. Today, in cities and in many villages, you can scan a small printed QR code and pay in a few seconds. The system behind this is called UPI, short for Unified Payments Interface.\n\nUPI was launched in 2016 by the National Payments Corporation of India, an organisation set up under the guidance of the Reserve Bank of India. The idea was simple. Instead of typing long account numbers and bank codes, people could send money using a mobile number or a short UPI ID. The money moves directly from one bank account to another, almost instantly.\n\nOne important choice made UPI popular: it is open. Many different apps, from banks and private companies, connect to the same system. A person using one app can pay a shopkeeper who uses a completely different one. This gave people freedom and kept the competition between apps healthy.\n\nFor ordinary users, most UPI payments cost nothing. That is a big reason why small shopkeepers, auto drivers and street vendors adopted it so quickly. They do not need an expensive card machine. A printed QR code stuck on the wall is enough.\n\nToday, hundreds of millions of Indians use UPI, and it handles billions of transactions every month. Other countries have studied it, and some now accept UPI payments from Indian visitors.\n\nThere are challenges too. Fraud is a real problem. Scammers may call pretending to be bank staff and trick people into sharing their PIN. Remember one simple rule: you never need to enter your PIN to receive money. Some people, especially older citizens, still find digital payments confusing.\n\nEven so, UPI has changed everyday life. For many Indians, paying with a phone now feels as normal as paying with a note.",
+      "vocab": [
+        {
+          "id": "upi-instantly",
+          "word": "instantly",
+          "definition": "immediately, without any delay",
+          "example": "The money moves directly from one bank account to another, almost instantly.",
+          "difficulty": 3,
+          "distractors": [
+            "after waiting for several working days",
+            "only at certain hours of the day",
+            "slowly and in small parts"
+          ]
+        },
+        {
+          "id": "upi-competition",
+          "word": "competition",
+          "definition": "a situation where businesses try to be more successful than each other",
+          "example": "This gave people freedom and kept the competition between apps healthy.",
+          "difficulty": 3,
+          "distractors": [
+            "an agreement between companies to charge the same price",
+            "a rule that stops new businesses from starting",
+            "a meeting where banks share their profits"
+          ]
+        },
+        {
+          "id": "upi-vendors",
+          "word": "vendors",
+          "definition": "people who sell things, often from a stall or cart in the street",
+          "example": "That is a big reason why small shopkeepers, auto drivers and street vendors adopted it so quickly.",
+          "difficulty": 3,
+          "distractors": [
+            "people who repair phones and computers",
+            "officers who check tickets on trains",
+            "people who lend money to others"
+          ]
+        },
+        {
+          "id": "upi-adopted",
+          "word": "adopted",
+          "definition": "started to use a new method, idea or tool",
+          "example": "That is a big reason why small shopkeepers, auto drivers and street vendors adopted it so quickly.",
+          "difficulty": 3,
+          "distractors": [
+            "refused to try something new",
+            "sold something to another person",
+            "forgot how to use something"
+          ]
+        },
+        {
+          "id": "upi-transactions",
+          "word": "transactions",
+          "definition": "single acts of buying, selling or moving money",
+          "example": "Today, hundreds of millions of Indians use UPI, and it handles billions of transactions every month.",
+          "difficulty": 3,
+          "distractors": [
+            "messages sent between friends on a phone",
+            "the rules written by a bank",
+            "the fees charged for opening an account"
+          ]
+        },
+        {
+          "id": "upi-fraud",
+          "word": "fraud",
+          "definition": "the crime of tricking people to get their money or information",
+          "example": "Fraud is a real problem.",
+          "difficulty": 3,
+          "distractors": [
+            "a mistake made by a bank computer",
+            "a new type of mobile payment app",
+            "a discount offered to new customers"
+          ]
+        },
+        {
+          "id": "upi-scammers",
+          "word": "scammers",
+          "definition": "people who cheat others, often by lying to them, to steal money",
+          "example": "Scammers may call pretending to be bank staff and trick people into sharing their PIN.",
+          "difficulty": 3,
+          "distractors": [
+            "people who help customers at a bank",
+            "engineers who build payment apps",
+            "shopkeepers who sell on credit"
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "id": "upi-p1",
+          "phrase": "not long ago",
+          "meaning": "a short time in the past",
+          "example": "Not long ago, buying vegetables in India meant carrying cash and hoping the seller had change."
+        },
+        {
+          "id": "upi-p2",
+          "phrase": "set up",
+          "meaning": "start or create an organisation",
+          "example": "UPI was launched in 2016 by the National Payments Corporation of India, an organisation set up under the guidance of the Reserve Bank of India."
+        },
+        {
+          "id": "upi-p3",
+          "phrase": "trick people into",
+          "meaning": "make people do something by lying to them",
+          "example": "Scammers may call pretending to be bank staff and trick people into sharing their PIN."
+        },
+        {
+          "id": "upi-p4",
+          "phrase": "even so",
+          "meaning": "despite what was just said",
+          "example": "Even so, UPI has changed everyday life."
+        },
+        {
+          "id": "upi-p5",
+          "phrase": "as normal as",
+          "meaning": "just as ordinary and usual as",
+          "example": "For many Indians, paying with a phone now feels as normal as paying with a note."
+        }
+      ],
+      "comprehension": [
+        {
+          "id": "upi-q1",
+          "type": "mcq",
+          "question": "What made UPI different from typing in bank account numbers?",
+          "options": [
+            "It only works with one bank",
+            "People can send money with a phone number or a short ID",
+            "It needs a card machine",
+            "It works only in big cities"
+          ],
+          "answer": 1,
+          "explanation": "The article says people can use a mobile number or a short UPI ID instead of long account numbers and codes."
+        },
+        {
+          "id": "upi-q2",
+          "type": "mcq",
+          "question": "Why did being 'open' help UPI grow?",
+          "options": [
+            "People using different apps could still pay each other",
+            "It made the apps free to download",
+            "It allowed banks to charge higher fees",
+            "It meant no app was needed"
+          ],
+          "answer": 0,
+          "explanation": "Because many apps connect to one system, a customer and a shopkeeper can use different apps."
+        },
+        {
+          "id": "upi-q3",
+          "type": "mcq",
+          "question": "Why did small shopkeepers and street vendors adopt UPI so quickly?",
+          "options": [
+            "The government made it compulsory",
+            "They were given free phones",
+            "It usually costs them nothing and needs only a printed QR code",
+            "Customers stopped carrying cash completely"
+          ],
+          "answer": 2,
+          "explanation": "Most payments cost nothing for ordinary users, and no expensive card machine is needed."
+        },
+        {
+          "id": "upi-q4",
+          "type": "mcq",
+          "question": "A caller says you must enter your PIN to receive a refund. What does the article suggest?",
+          "options": [
+            "Enter the PIN quickly before the offer ends",
+            "Ask the caller for their name and then enter it",
+            "Share the PIN only if the caller is from a bank",
+            "It is a warning sign, because you never need a PIN to receive money"
+          ],
+          "answer": 3,
+          "explanation": "The article's rule is that a PIN is never needed to receive money, so this is likely a scam."
+        }
+      ],
+      "discussionPrompts": [
+        "When did you last pay with UPI? What did you buy?",
+        "Do you prefer paying with cash or with your phone? Why?",
+        "Has anyone you know been targeted by a payment scam? What happened?",
+        "How would you explain UPI to an older relative who has never used it?",
+        "Do you think India should become completely cashless? Why or why not?"
+      ],
+      "tutorBrief": "Discuss the learner's own experience with UPI and cash, then ask them to explain how UPI works in simple steps, as if teaching a grandparent. Check that they understand the safety rule about PINs and push them to give a clear opinion on cash versus digital payments.",
+      "lessonIds": [
+        "opinions",
+        "describing"
+      ],
+      "tags": [
+        "economy",
+        "technology",
+        "banking",
+        "digital-india",
+        "current-affairs"
+      ]
+    },
+    {
+      "id": "small-town-shop-goes-online",
+      "title": "A small-town saree shop learns to sell online",
+      "topic": "case-study",
+      "difficulty": 2,
+      "readingMinutes": 3,
+      "summary": "How a family shop used WhatsApp, Instagram and Google Maps to reach new customers without losing old ones.",
+      "body": "This story is a composite. It is based on the kind of change many family businesses in small Indian towns have gone through in recent years.\n\nRavi's family has run a saree shop in a small town in Madhya Pradesh for more than thirty years. His father knows almost every customer by name. For decades, business came from walk-in customers, weddings and festivals.\n\nThen things began to change. Younger customers started buying clothes on their phones. Big online stores offered discounts that the shop could not match. During the pandemic, when shops had to close for weeks, sales dropped sharply. Ravi, who had studied commerce in a nearby city, knew the shop had to try something new.\n\nHe started small. First, he listed the shop on Google Maps so that people searching nearby could find it. Then he created a WhatsApp Business account and began sending photos of new sarees to regular customers. To his surprise, many of them ordered without visiting the shop. They paid by UPI, and Ravi sent the parcel through a local courier.\n\nNext, he opened an Instagram page. He filmed short videos of his mother explaining the difference between handloom and machine-made fabric. These videos felt honest and personal, and they reached people far outside the town.\n\nNot everything worked. A listing on a large shopping website brought orders, but the commission and return costs began to eat into his profit. Some customers sent back sarees because the colour looked different on their screens. Ravi learned to take photos in natural light and describe each piece carefully.\n\nToday, a good part of the shop's sales come from online orders. The family has kept its loyal walk-in customers. The shop now serves both.\n\nThe lesson is simple. Going online does not mean copying big companies. It means taking your own strengths, like trust, local knowledge and personal service, to a new place.",
+      "vocab": [
+        {
+          "id": "shop-composite",
+          "word": "composite",
+          "definition": "made by putting together parts from several different things or people",
+          "example": "This story is a composite.",
+          "difficulty": 4,
+          "distractors": [
+            "copied exactly from one real event",
+            "written by many authors at the same time",
+            "told only to close family members"
+          ]
+        },
+        {
+          "id": "shop-discounts",
+          "word": "discounts",
+          "definition": "reductions in the usual price of something",
+          "example": "Big online stores offered discounts that the shop could not match.",
+          "difficulty": 2,
+          "distractors": [
+            "extra charges added to a bill",
+            "gifts given to loyal workers",
+            "taxes paid to the government"
+          ]
+        },
+        {
+          "id": "shop-sharply",
+          "word": "sharply",
+          "definition": "suddenly and by a large amount",
+          "example": "During the pandemic, when shops had to close for weeks, sales dropped sharply.",
+          "difficulty": 3,
+          "distractors": [
+            "slowly and by a very small amount",
+            "in a way that was easy to predict",
+            "only for a day or two"
+          ]
+        },
+        {
+          "id": "shop-fabric",
+          "word": "fabric",
+          "definition": "cloth, the material that clothes are made from",
+          "example": "He filmed short videos of his mother explaining the difference between handloom and machine-made fabric.",
+          "difficulty": 3,
+          "distractors": [
+            "the colour pattern printed on a box",
+            "a machine used to sew clothes",
+            "the price tag on a piece of clothing"
+          ]
+        },
+        {
+          "id": "shop-commission",
+          "word": "commission",
+          "definition": "money a company takes for each sale it helps to make",
+          "example": "A listing on a large shopping website brought orders, but the commission and return costs began to eat into his profit.",
+          "difficulty": 3,
+          "distractors": [
+            "a free sample sent to a new customer",
+            "the rent a shop pays each month",
+            "a thank-you note from a buyer"
+          ]
+        },
+        {
+          "id": "shop-loyal",
+          "word": "loyal",
+          "definition": "continuing to support a person or business for a long time",
+          "example": "The family has kept its loyal walk-in customers.",
+          "difficulty": 3,
+          "distractors": [
+            "buying from a shop only once",
+            "very careful about spending money",
+            "always looking for a new place to shop"
+          ]
+        },
+        {
+          "id": "shop-strengths",
+          "word": "strengths",
+          "definition": "qualities or abilities that make someone or something good or successful",
+          "example": "It means taking your own strengths, like trust, local knowledge and personal service, to a new place.",
+          "difficulty": 3,
+          "distractors": [
+            "weak points that need to be fixed",
+            "rules that a business must follow",
+            "costs that a shop cannot avoid"
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "id": "shop-p1",
+          "phrase": "by name",
+          "meaning": "personally, well enough to know someone's name",
+          "example": "His father knows almost every customer by name."
+        },
+        {
+          "id": "shop-p2",
+          "phrase": "try something new",
+          "meaning": "do something you have not done before",
+          "example": "Ravi, who had studied commerce in a nearby city, knew the shop had to try something new."
+        },
+        {
+          "id": "shop-p3",
+          "phrase": "to his surprise",
+          "meaning": "in a way that he did not expect",
+          "example": "To his surprise, many of them ordered without visiting the shop."
+        },
+        {
+          "id": "shop-p4",
+          "phrase": "eat into",
+          "meaning": "slowly use up or reduce something, like money or time",
+          "example": "A listing on a large shopping website brought orders, but the commission and return costs began to eat into his profit."
+        }
+      ],
+      "comprehension": [
+        {
+          "id": "shop-q1",
+          "type": "mcq",
+          "question": "What was the main problem the shop faced?",
+          "options": [
+            "The family wanted to close the shop",
+            "Customers were moving to online shopping and sales fell",
+            "The town had no internet connection",
+            "The shop's sarees were too cheap"
+          ],
+          "answer": 1,
+          "explanation": "Younger customers bought online, big stores offered discounts, and sales dropped during the pandemic."
+        },
+        {
+          "id": "shop-q2",
+          "type": "mcq",
+          "question": "Why did the Instagram videos work well?",
+          "options": [
+            "They felt honest and personal",
+            "They were very long and detailed",
+            "They were made by a professional company",
+            "They showed big discounts"
+          ],
+          "answer": 0,
+          "explanation": "The article says the videos of Ravi's mother explaining fabric felt honest and personal."
+        },
+        {
+          "id": "shop-q3",
+          "type": "mcq",
+          "question": "What went wrong with the large shopping website?",
+          "options": [
+            "Its fees and return costs reduced his profit",
+            "It did not bring any orders",
+            "Customers could not pay by UPI",
+            "The website closed down"
+          ],
+          "answer": 0,
+          "explanation": "It brought orders, but commission and return costs began to eat into his profit."
+        },
+        {
+          "id": "shop-q4",
+          "type": "mcq",
+          "question": "What is the main lesson of the story?",
+          "options": [
+            "Small shops should copy big online stores",
+            "Online selling is only for large companies",
+            "Walk-in customers are no longer important",
+            "A small business can take its own strengths online"
+          ],
+          "answer": 3,
+          "explanation": "The last paragraph says going online means using trust, local knowledge and personal service in a new place."
+        }
+      ],
+      "discussionPrompts": [
+        "Is there a local shop you always go back to? Why?",
+        "Do you prefer shopping online or in a shop? What do you like and dislike about each?",
+        "If you helped a small business near your home go online, what would you do first?",
+        "Why do you think customers trusted Ravi's shop on WhatsApp?",
+        "What are the risks for a small business that sells online?"
+      ],
+      "tutorBrief": "Ask the learner to retell the shop's story in their own words in the past tense, then compare online and offline shopping from their own life. Encourage them to suggest ideas for a local business using 'I would...' and 'They could...'.",
+      "lessonIds": [
+        "opinions",
+        "describing"
+      ],
+      "tags": [
+        "business",
+        "small-business",
+        "digital-india",
+        "marketing",
+        "case-study"
+      ]
+    },
+    {
+      "id": "monsoon-indian-agriculture",
+      "title": "Why the monsoon still matters so much to India",
+      "topic": "current-affairs",
+      "difficulty": 3,
+      "readingMinutes": 3,
+      "summary": "How the southwest monsoon works, why farmers depend on it, and how its effects spread across the economy.",
+      "body": "Every year, around the beginning of June, farmers and weather reporters across India watch the coast of Kerala with the same question: has the monsoon arrived? The answer affects far more than whether you need an umbrella. It shapes food prices, rural incomes and, to a surprising extent, the wider economy.\n\nThe word \"monsoon\" describes a seasonal shift in winds. In summer, the Indian landmass heats up faster than the surrounding ocean. This creates low pressure over the land, which pulls in moist winds from the sea. As these winds rise over the Western Ghats and later the Himalayas, they cool and release their moisture as rain. This southwest monsoon usually lasts from June to September and brings most of the country's yearly rainfall.\n\nFor agriculture, the timing is crucial. Crops sown at the start of the monsoon, such as rice, cotton, soybean and many pulses, are called kharif crops. A large share of India's farmland still depends on rain rather than irrigation, so a late or weak monsoon can ruin a season's work. The rain also refills reservoirs, rivers and groundwater, which farmers later use for winter crops like wheat, known as rabi crops.\n\nA good monsoon is not only about the total amount of rain. How it is spread out matters just as much. Heavy rain in a few days can cause floods and wash away young plants, while long dry spells in between can leave fields cracked and empty. In recent years, scientists have observed that extreme rainfall events appear to be becoming more frequent, a pattern many link to climate change.\n\nWhen farm output falls, the effects ripple outward. Prices of vegetables and pulses can rise in city markets. Rural families spend less on tractors, motorcycles and other goods, which hurts businesses far from the village.\n\nIndia has tools to reduce this vulnerability. The India Meteorological Department issues forecasts that help farmers plan. Drip irrigation, rainwater harvesting and seeds that survive dry weather make farms less dependent on a single season. Crop insurance schemes aim to protect farmers from the worst losses.\n\nStill, the monsoon is a reminder that, even in a modern economy, the sky has a say in how the year turns out.",
+      "vocab": [
+        {
+          "id": "mons-seasonal",
+          "word": "seasonal",
+          "definition": "happening at, or connected with, a particular time of the year",
+          "example": "The word \"monsoon\" describes a seasonal shift in winds.",
+          "difficulty": 3,
+          "distractors": [
+            "lasting for many years without change",
+            "happening only once in a lifetime",
+            "caused directly by human activity"
+          ]
+        },
+        {
+          "id": "mons-crucial",
+          "word": "crucial",
+          "definition": "extremely important, because other things depend on it",
+          "example": "For agriculture, the timing is crucial.",
+          "difficulty": 4,
+          "distractors": [
+            "slightly useful but easy to ignore",
+            "difficult to measure or count",
+            "popular with most people"
+          ]
+        },
+        {
+          "id": "mons-irrigation",
+          "word": "irrigation",
+          "definition": "supplying water to land or crops using canals, pipes or wells",
+          "example": "A large share of India's farmland still depends on rain rather than irrigation, so a late or weak monsoon can ruin a season's work.",
+          "difficulty": 4,
+          "distractors": [
+            "removing weeds from a field by hand",
+            "storing harvested grain in a dry place",
+            "testing soil to see which crop suits it"
+          ]
+        },
+        {
+          "id": "mons-reservoirs",
+          "word": "reservoirs",
+          "definition": "large natural or artificial lakes used to store water",
+          "example": "The rain also refills reservoirs, rivers and groundwater, which farmers later use for winter crops like wheat, known as rabi crops.",
+          "difficulty": 4,
+          "distractors": [
+            "machines that pump water out of the ground",
+            "government offices that measure rainfall",
+            "deep cracks that form in dry soil"
+          ]
+        },
+        {
+          "id": "mons-frequent",
+          "word": "frequent",
+          "definition": "happening often",
+          "example": "In recent years, scientists have observed that extreme rainfall events appear to be becoming more frequent, a pattern many link to climate change.",
+          "difficulty": 3,
+          "distractors": [
+            "happening very rarely",
+            "lasting a very long time",
+            "happening at the same hour every day"
+          ]
+        },
+        {
+          "id": "mons-ripple",
+          "word": "ripple",
+          "definition": "spread gradually outwards, affecting more and more things",
+          "example": "When farm output falls, the effects ripple outward.",
+          "difficulty": 4,
+          "distractors": [
+            "stop suddenly without any warning",
+            "fall quickly to a very low level",
+            "stay fixed in one small place"
+          ]
+        },
+        {
+          "id": "mons-vulnerability",
+          "word": "vulnerability",
+          "definition": "the state of being easily harmed or affected by something",
+          "example": "India has tools to reduce this vulnerability.",
+          "difficulty": 5,
+          "distractors": [
+            "the ability to recover quickly from any problem",
+            "a plan made well in advance",
+            "a sudden increase in prices"
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "id": "mons-p1",
+          "phrase": "to a surprising extent",
+          "meaning": "more than you might expect",
+          "example": "It shapes food prices, rural incomes and, to a surprising extent, the wider economy."
+        },
+        {
+          "id": "mons-p2",
+          "phrase": "wash away",
+          "meaning": "carry something off with the force of water",
+          "example": "Heavy rain in a few days can cause floods and wash away young plants, while long dry spells in between can leave fields cracked and empty."
+        },
+        {
+          "id": "mons-p3",
+          "phrase": "in recent years",
+          "meaning": "during the last few years",
+          "example": "In recent years, scientists have observed that extreme rainfall events appear to be becoming more frequent, a pattern many link to climate change."
+        },
+        {
+          "id": "mons-p4",
+          "phrase": "has a say in",
+          "meaning": "has some power to influence a decision or result",
+          "example": "Still, the monsoon is a reminder that, even in a modern economy, the sky has a say in how the year turns out."
+        }
+      ],
+      "comprehension": [
+        {
+          "id": "mons-q1",
+          "type": "mcq",
+          "question": "Why does the monsoon bring rain to India?",
+          "options": [
+            "Cold winds blow from the Himalayas towards the sea",
+            "The land heats up, draws in moist sea winds, and the rising air cools and drops rain",
+            "The ocean heats faster than the land in summer",
+            "Rivers overflow and the water evaporates over the fields"
+          ],
+          "answer": 1,
+          "explanation": "The land heats faster than the ocean, creating low pressure that pulls in moist winds; as they rise, they cool and release rain."
+        },
+        {
+          "id": "mons-q2",
+          "type": "mcq",
+          "question": "Why can a weak monsoon also hurt winter crops?",
+          "options": [
+            "Winter crops are sown in June",
+            "Farmers stop buying seeds after a bad year",
+            "The monsoon refills the reservoirs and groundwater used later for rabi crops",
+            "Rabi crops need heavy rain in winter"
+          ],
+          "answer": 2,
+          "explanation": "The article explains that monsoon rain refills reservoirs, rivers and groundwater that farmers later use for winter crops."
+        },
+        {
+          "id": "mons-q3",
+          "type": "mcq",
+          "question": "According to the article, what makes a monsoon 'good'?",
+          "options": [
+            "Only the total amount of rain",
+            "How early it reaches Kerala",
+            "Rain falling mostly in a few heavy days",
+            "Both the amount and how evenly the rain is spread out"
+          ],
+          "answer": 3,
+          "explanation": "The writer says spread matters as much as the total, since heavy bursts and long dry spells both cause damage."
+        },
+        {
+          "id": "mons-q4",
+          "type": "mcq",
+          "question": "How can a poor monsoon affect a motorcycle dealer in a small town?",
+          "options": [
+            "Motorcycles cannot be used in the rain",
+            "Fuel prices fall during the monsoon",
+            "The dealer must close during floods by law",
+            "Rural families earn less and spend less on such goods"
+          ],
+          "answer": 3,
+          "explanation": "When farm output falls, rural families spend less on tractors, motorcycles and other goods."
+        },
+        {
+          "id": "mons-q5",
+          "type": "mcq",
+          "question": "What is the purpose of tools like drip irrigation and crop insurance?",
+          "options": [
+            "To make the monsoon arrive earlier",
+            "To reduce farmers' dependence on, and losses from, one uncertain season",
+            "To replace kharif crops with rabi crops",
+            "To lower food prices in cities directly"
+          ],
+          "answer": 1,
+          "explanation": "The article presents them as ways to reduce vulnerability by making farms less dependent on a single season."
+        }
+      ],
+      "discussionPrompts": [
+        "What does the monsoon mean to you personally? Describe a monsoon day you remember.",
+        "Have you noticed the rains changing in your region in recent years?",
+        "Why do you think so much farmland still depends on rain? What could change that?",
+        "If vegetable prices rose sharply after a bad monsoon, who do you think would be hurt most?",
+        "Should farmers get more government support in a bad year, or should they rely on insurance? Why?"
+      ],
+      "tutorBrief": "Check that the learner can explain, in their own words, how the monsoon forms and why it matters to farmers and to city prices. Push them to link cause and effect with 'because', 'so' and 'as a result', and to give an opinion on how India can reduce its dependence on rain.",
+      "lessonIds": [
+        "describing",
+        "opinions"
+      ],
+      "tags": [
+        "agriculture",
+        "climate",
+        "geography",
+        "economy",
+        "upsc",
+        "current-affairs"
+      ]
+    },
+    {
+      "id": "running-a-good-meeting",
+      "title": "How to run a meeting people don't dread",
+      "topic": "management",
+      "difficulty": 3,
+      "readingMinutes": 3,
+      "summary": "A practical guide to agendas, timekeeping and action items, for anyone leading a team or a club.",
+      "body": "Most people have sat through a meeting that could have been an email. Twelve people join a call, the discussion wanders, two people do all the talking, and an hour later nobody is sure what was decided. Multiply that by every week of a working life and you get an enormous amount of lost time.\n\nA good meeting is not an accident. It is designed. Here is how to do it, whether you are leading a college club, a project team or, one day, a whole department.\n\nStart by asking whether you need a meeting at all. If the goal is only to share information, a short written update may work better. Meetings are most useful when people need to discuss, decide or solve a problem together.\n\nIf a meeting is necessary, send an agenda in advance. An agenda is a short list of the topics you will cover and, ideally, what you want to achieve for each one. \"Discuss the budget\" is vague. \"Agree on how to split the budget between marketing and events\" is clear. An agenda also lets people prepare, so the meeting time is spent thinking rather than catching up.\n\nInvite only the people who need to be there. Every extra person makes the conversation slower and makes it easier for some to stay silent. Others can read the notes later.\n\nDuring the meeting, the person in charge has two jobs: keeping time and keeping everyone involved. When the discussion drifts, gently bring it back: \"That's a good point, but let's park it for now and return to it at the end.\" If someone hasn't spoken, invite them by name. Quiet team members often have the most thoughtful ideas.\n\nBefore everyone leaves, spend the last five minutes on a summary. What did we decide? Who will do what, and by when? These \"action items\" are the real output of a meeting. Without them, even a lively discussion can end up going nowhere.\n\nFinally, send short notes within a day. They remind people of their tasks and give a record to anyone who could not attend.\n\nRunning meetings well is a quiet skill. Nobody praises a meeting that ends on time with clear decisions. But people notice, and they start to trust the person who runs them.",
+      "vocab": [
+        {
+          "id": "meet-wanders",
+          "word": "wanders",
+          "definition": "moves away from the main subject without a clear direction",
+          "example": "Twelve people join a call, the discussion wanders, two people do all the talking, and an hour later nobody is sure what was decided.",
+          "difficulty": 4,
+          "distractors": [
+            "comes quickly to a firm decision",
+            "is recorded for people to watch later",
+            "is cancelled at the last minute"
+          ]
+        },
+        {
+          "id": "meet-enormous",
+          "word": "enormous",
+          "definition": "extremely large",
+          "example": "Multiply that by every week of a working life and you get an enormous amount of lost time.",
+          "difficulty": 3,
+          "distractors": [
+            "surprisingly small",
+            "difficult to explain",
+            "exactly the right amount"
+          ]
+        },
+        {
+          "id": "meet-agenda",
+          "word": "agenda",
+          "definition": "a list of topics to be discussed at a meeting, in order",
+          "example": "If a meeting is necessary, send an agenda in advance.",
+          "difficulty": 4,
+          "distractors": [
+            "a record of what was said after a meeting",
+            "the room where a meeting takes place",
+            "a list of people who were absent"
+          ]
+        },
+        {
+          "id": "meet-ideally",
+          "word": "ideally",
+          "definition": "in the best possible situation",
+          "example": "An agenda is a short list of the topics you will cover and, ideally, what you want to achieve for each one.",
+          "difficulty": 4,
+          "distractors": [
+            "only if there is no other option",
+            "in a careless or hurried way",
+            "according to a strict rule"
+          ]
+        },
+        {
+          "id": "meet-drifts",
+          "word": "drifts",
+          "definition": "slowly moves away from where it should be, without anyone meaning it to",
+          "example": "When the discussion drifts, gently bring it back: \"That's a good point, but let's park it for now and return to it at the end.\"",
+          "difficulty": 4,
+          "distractors": [
+            "ends suddenly because of a problem",
+            "becomes much louder and angrier",
+            "speeds up so that time is saved"
+          ]
+        },
+        {
+          "id": "meet-thoughtful",
+          "word": "thoughtful",
+          "definition": "showing careful thinking about something",
+          "example": "Quiet team members often have the most thoughtful ideas.",
+          "difficulty": 3,
+          "distractors": [
+            "said very quickly without thinking",
+            "funny and meant to entertain",
+            "copied from another person's work"
+          ]
+        },
+        {
+          "id": "meet-lively",
+          "word": "lively",
+          "definition": "full of energy, interest and activity",
+          "example": "Without them, even a lively discussion can end up going nowhere.",
+          "difficulty": 3,
+          "distractors": [
+            "quiet and very formal",
+            "short and poorly planned",
+            "boring and hard to follow"
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "id": "meet-p1",
+          "phrase": "sat through",
+          "meaning": "stayed until the end of something long or boring",
+          "example": "Most people have sat through a meeting that could have been an email."
+        },
+        {
+          "id": "meet-p2",
+          "phrase": "in advance",
+          "meaning": "before something happens",
+          "example": "If a meeting is necessary, send an agenda in advance."
+        },
+        {
+          "id": "meet-p3",
+          "phrase": "in charge",
+          "meaning": "responsible for leading or controlling something",
+          "example": "During the meeting, the person in charge has two jobs: keeping time and keeping everyone involved."
+        },
+        {
+          "id": "meet-p4",
+          "phrase": "park it for now",
+          "meaning": "put a topic aside to deal with later",
+          "example": "When the discussion drifts, gently bring it back: \"That's a good point, but let's park it for now and return to it at the end.\""
+        },
+        {
+          "id": "meet-p5",
+          "phrase": "end up going nowhere",
+          "meaning": "finally achieve no result",
+          "example": "Without them, even a lively discussion can end up going nowhere."
+        }
+      ],
+      "comprehension": [
+        {
+          "id": "meet-q1",
+          "type": "mcq",
+          "question": "When does the writer think a meeting is most useful?",
+          "options": [
+            "When a manager wants to share news",
+            "When people need to discuss, decide or solve something together",
+            "When there are more than twelve people",
+            "At the start of every week"
+          ],
+          "answer": 1,
+          "explanation": "The article says written updates can replace meetings that only share information; meetings are for discussing, deciding or solving."
+        },
+        {
+          "id": "meet-q2",
+          "type": "mcq",
+          "question": "Why is 'Agree on how to split the budget between marketing and events' a better agenda item than 'Discuss the budget'?",
+          "options": [
+            "It is shorter",
+            "It includes more people",
+            "It states a clear outcome the meeting should reach",
+            "It avoids talking about money"
+          ],
+          "answer": 2,
+          "explanation": "The clearer version says what the group needs to achieve, not just what it will talk about."
+        },
+        {
+          "id": "meet-q3",
+          "type": "mcq",
+          "question": "What should the leader do when someone raises a useful but off-topic point?",
+          "options": [
+            "Note it and return to it later",
+            "Ignore it completely",
+            "End the meeting early",
+            "Discuss it fully at once"
+          ],
+          "answer": 0,
+          "explanation": "The suggested line is 'let's park it for now and return to it at the end'."
+        },
+        {
+          "id": "meet-q4",
+          "type": "mcq",
+          "question": "Why does the writer call action items 'the real output' of a meeting?",
+          "options": [
+            "They turn discussion into clear tasks with owners and deadlines",
+            "They make the meeting last longer",
+            "They are sent to the senior manager",
+            "They replace the need for an agenda"
+          ],
+          "answer": 0,
+          "explanation": "Without knowing who will do what and by when, even a lively meeting can go nowhere."
+        }
+      ],
+      "discussionPrompts": [
+        "Describe the worst meeting or group call you have been part of. What went wrong?",
+        "Have you ever led a meeting or a group project? How did it go?",
+        "How would you politely stop someone who is talking too much in a meeting?",
+        "Do you think online meetings are better or worse than meeting in person? Why?",
+        "If you could make one rule for every meeting in your college or office, what would it be?"
+      ],
+      "tutorBrief": "Have the learner plan a short meeting with the tutor: set a time, state the purpose and propose an agenda. Practise useful meeting language such as 'Let's move on to...', 'Could we come back to that?' and 'So, to sum up...'.",
+      "lessonIds": [
+        "appointments",
+        "opinions"
+      ],
+      "tags": [
+        "workplace",
+        "leadership",
+        "communication",
+        "productivity"
+      ]
+    },
+    {
+      "id": "preparing-group-discussion",
+      "title": "How to prepare for a group discussion",
+      "topic": "tips",
+      "difficulty": 3,
+      "readingMinutes": 3,
+      "summary": "What evaluators look for in a GD and how to practise reading, speaking and disagreeing well.",
+      "body": "If you are applying to a management school, a government job or many campus placements, there is a good chance you will face a group discussion, or GD. Eight to twelve candidates sit around a table, they are given a topic, and for fifteen or twenty minutes they discuss it while evaluators watch and take notes.\n\nMany candidates believe the loudest person wins. That is a misunderstanding. Evaluators are usually looking for a mix of qualities: clear thinking, relevant knowledge, the ability to listen, and the ability to move the discussion forward. Shouting over others usually counts against you.\n\nPreparation starts long before the day itself. Read widely. Common GD topics include current affairs, the economy, technology, education and social issues. Reading one good newspaper regularly gives you examples and facts you can use. Keep a notebook of key points on popular topics, with arguments for and against each.\n\nNext, practise speaking, not just reading. Knowing something and saying it clearly under pressure are different skills. Form a small group with friends and hold mock GDs on random topics. Record yourselves if you can. You will quickly notice habits like saying \"basically\" too often or speaking too fast.\n\nOn the day, a strong opening can help, but only if you have something meaningful to say. You might define the key term, give a relevant fact, or explain why the topic matters. If you are not ready, it is fine to listen first and enter a little later with a well-made point.\n\nWhen you disagree, do it politely and with reasons. Phrases such as \"I see your point, but I'd look at it differently\" or \"Building on what she said\" show that you are listening. Refer to other speakers' ideas. Evaluators notice candidates who connect ideas instead of only adding their own.\n\nIf the discussion becomes chaotic, you can help. Bring it back to the topic, or invite a quiet member to share their view. This shows leadership without being aggressive.\n\nFinally, if there is time, offer to summarise. A fair summary includes the main views raised, not just your own.\n\nA GD is not a fight to be won. It is a test of how well you think and work with others. That is good news, because both can be practised.",
+      "vocab": [
+        {
+          "id": "gd-evaluators",
+          "word": "evaluators",
+          "definition": "people whose job is to judge how well someone performs",
+          "example": "Eight to twelve candidates sit around a table, they are given a topic, and for fifteen or twenty minutes they discuss it while evaluators watch and take notes.",
+          "difficulty": 4,
+          "distractors": [
+            "people who organise the seating in a room",
+            "candidates who speak first in a discussion",
+            "teachers who write the discussion topics"
+          ]
+        },
+        {
+          "id": "gd-misunderstanding",
+          "word": "misunderstanding",
+          "definition": "a wrong idea about what something means or how it works",
+          "example": "That is a misunderstanding.",
+          "difficulty": 3,
+          "distractors": [
+            "a rule that everybody agrees to follow",
+            "a fact that is proven by research",
+            "a question asked at the end of a talk"
+          ]
+        },
+        {
+          "id": "gd-relevant",
+          "word": "relevant",
+          "definition": "closely connected to the subject being discussed",
+          "example": "Evaluators are usually looking for a mix of qualities: clear thinking, relevant knowledge, the ability to listen, and the ability to move the discussion forward.",
+          "difficulty": 4,
+          "distractors": [
+            "amusing and meant to make people laugh",
+            "old and no longer true",
+            "personal and private"
+          ]
+        },
+        {
+          "id": "gd-mock",
+          "word": "mock",
+          "definition": "done for practice, copying the real thing",
+          "example": "Form a small group with friends and hold mock GDs on random topics.",
+          "difficulty": 4,
+          "distractors": [
+            "official and counted in the final result",
+            "held in secret without permission",
+            "cancelled before it begins"
+          ]
+        },
+        {
+          "id": "gd-meaningful",
+          "word": "meaningful",
+          "definition": "having real value or a clear purpose",
+          "example": "On the day, a strong opening can help, but only if you have something meaningful to say.",
+          "difficulty": 4,
+          "distractors": [
+            "very long and full of detail",
+            "said loudly to get attention",
+            "repeated from what others said"
+          ]
+        },
+        {
+          "id": "gd-chaotic",
+          "word": "chaotic",
+          "definition": "completely confused and without any order",
+          "example": "If the discussion becomes chaotic, you can help.",
+          "difficulty": 4,
+          "distractors": [
+            "calm and very well organised",
+            "quiet because nobody is speaking",
+            "slow but steady"
+          ]
+        },
+        {
+          "id": "gd-aggressive",
+          "word": "aggressive",
+          "definition": "behaving in a forceful or angry way towards others",
+          "example": "This shows leadership without being aggressive.",
+          "difficulty": 4,
+          "distractors": [
+            "shy and unwilling to speak",
+            "careful to agree with everyone",
+            "prepared with many notes"
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "id": "gd-p1",
+          "phrase": "there is a good chance",
+          "meaning": "it is quite likely",
+          "example": "If you are applying to a management school, a government job or many campus placements, there is a good chance you will face a group discussion, or GD."
+        },
+        {
+          "id": "gd-p2",
+          "phrase": "counts against you",
+          "meaning": "gives others a worse opinion of you",
+          "example": "Shouting over others usually counts against you."
+        },
+        {
+          "id": "gd-p3",
+          "phrase": "for and against",
+          "meaning": "supporting and opposing an idea",
+          "example": "Keep a notebook of key points on popular topics, with arguments for and against each."
+        },
+        {
+          "id": "gd-p4",
+          "phrase": "under pressure",
+          "meaning": "in a stressful situation, often with little time",
+          "example": "Knowing something and saying it clearly under pressure are different skills."
+        },
+        {
+          "id": "gd-p5",
+          "phrase": "I see your point",
+          "meaning": "a polite way to show you understand someone before disagreeing",
+          "example": "Phrases such as \"I see your point, but I'd look at it differently\" or \"Building on what she said\" show that you are listening."
+        }
+      ],
+      "comprehension": [
+        {
+          "id": "gd-q1",
+          "type": "mcq",
+          "question": "What is the main misunderstanding many candidates have about GDs?",
+          "options": [
+            "That the topic is given in advance",
+            "That speaking the loudest helps you win",
+            "That evaluators take notes",
+            "That reading newspapers is useful"
+          ],
+          "answer": 1,
+          "explanation": "The article says many believe the loudest person wins, and calls that a misunderstanding."
+        },
+        {
+          "id": "gd-q2",
+          "type": "mcq",
+          "question": "Why does the writer recommend holding mock GDs with friends?",
+          "options": [
+            "Friends can tell you the real GD topic",
+            "Evaluators prefer candidates who practise in groups",
+            "It replaces the need to read",
+            "Knowing facts and expressing them clearly under pressure are different skills"
+          ],
+          "answer": 3,
+          "explanation": "The writer says knowing something and saying it clearly under pressure are different skills, so speaking must be practised."
+        },
+        {
+          "id": "gd-q3",
+          "type": "mcq",
+          "question": "According to the article, when is it acceptable not to speak first?",
+          "options": [
+            "Never, because the first speaker always wins",
+            "Only if the topic is about the economy",
+            "When you do not yet have something meaningful to say",
+            "When the evaluators ask you to wait"
+          ],
+          "answer": 2,
+          "explanation": "A strong opening helps only if it is meaningful; otherwise it is fine to listen first and enter later."
+        },
+        {
+          "id": "gd-q4",
+          "type": "mcq",
+          "question": "How can a candidate show leadership in a chaotic GD?",
+          "options": [
+            "By speaking over everyone until they stop",
+            "By leaving the discussion",
+            "By repeating their first point",
+            "By bringing the group back to the topic or inviting a quiet member in"
+          ],
+          "answer": 3,
+          "explanation": "The article suggests these actions show leadership without being aggressive."
+        },
+        {
+          "id": "gd-q5",
+          "type": "mcq",
+          "question": "What does the writer mean by 'A GD is not a fight to be won'?",
+          "options": [
+            "Candidates should stay silent",
+            "Only the summary counts",
+            "It tests thinking and teamwork rather than defeating others",
+            "Nobody is ever selected after a GD"
+          ],
+          "answer": 2,
+          "explanation": "The final paragraph says a GD tests how well you think and work with others."
+        }
+      ],
+      "discussionPrompts": [
+        "Have you ever taken part in a group discussion or debate? How did you feel?",
+        "What do you find hardest in a group conversation: starting, disagreeing or staying calm?",
+        "Let's try a short practice. Give me your opinion on this: should college attendance be compulsory?",
+        "How do you disagree with someone without sounding rude? Show me a sentence you might use.",
+        "Which topic would you most like to get in a GD, and which would you least like?"
+      ],
+      "tutorBrief": "Run a mini-GD: give the learner a simple topic, let them open, then disagree politely and ask them to respond using linking phrases such as 'I see your point, but...' and 'Building on that...'. End by asking them to summarise both sides fairly.",
+      "lessonIds": [
+        "opinions"
+      ],
+      "tags": [
+        "exams",
+        "interviews",
+        "communication",
+        "careers",
+        "upsc"
+      ]
+    },
+    {
+      "id": "isro-low-cost-missions",
+      "title": "How ISRO does more with less",
+      "topic": "current-affairs",
+      "difficulty": 3,
+      "readingMinutes": 3,
+      "summary": "The design choices and habits behind India's low-cost space missions, from Mangalyaan to Chandrayaan-3.",
+      "body": "In 2014, India became the first Asian country to put a spacecraft into orbit around Mars, and the first country anywhere to manage it on its first attempt. What surprised many people was not only the success but the cost. The Mars Orbiter Mission, often called Mangalyaan, was famously compared with the budget of a Hollywood space film, and it cost less.\n\nThe Indian Space Research Organisation, or ISRO, has built a reputation for this kind of frugal engineering: the ability to do more with less. Understanding how it works says something useful about solving problems with limited resources.\n\nPart of the answer is design. ISRO often reuses proven technology instead of building everything from scratch. The Mars mission, for example, borrowed heavily from the design of Chandrayaan-1, India's earlier mission to the Moon. Engineers also kept the spacecraft small and limited the number of expensive test models, relying more on careful computer simulation.\n\nAnother part is cost. Much of the work is done in India, by Indian engineers and suppliers, where salaries and manufacturing costs are lower than in many other countries with space programmes. Over the decades, ISRO also built a dependable workhorse rocket, the PSLV, which has launched many satellites for India and for other countries. In 2017, a single PSLV flight carried more than a hundred satellites, a world record at the time.\n\nIn 2023, the Chandrayaan-3 mission landed near the Moon's south pole, making India the first country to land in that region. Later that year, ISRO launched Aditya-L1, a mission to study the Sun.\n\nBut \"low cost\" does not mean \"cheap\". These missions are serious engineering achievements, and ISRO has had setbacks too. The lander of Chandrayaan-2 crashed in 2019, and engineers studied that failure closely before the next attempt succeeded. Learning from failure is part of the method.\n\nSpace is also changing. In recent years, India has opened the sector to private companies, and startups are now building their own rockets and satellites. ISRO is also working towards sending Indian astronauts into space under its Gaganyaan programme.\n\nFor students, ISRO's story offers a practical lesson. Big budgets help, but clear goals, smart reuse and patience can take you surprisingly far.",
+      "vocab": [
+        {
+          "id": "isro-orbit",
+          "word": "orbit",
+          "definition": "the curved path of an object moving around a planet, moon or star",
+          "example": "In 2014, India became the first Asian country to put a spacecraft into orbit around Mars, and the first country anywhere to manage it on its first attempt.",
+          "difficulty": 3,
+          "distractors": [
+            "the surface of a planet where a lander touches down",
+            "the fuel that powers a large rocket",
+            "the signal sent from a satellite to Earth"
+          ]
+        },
+        {
+          "id": "isro-reputation",
+          "word": "reputation",
+          "definition": "the opinion that people generally have of someone or something",
+          "example": "The Indian Space Research Organisation, or ISRO, has built a reputation for this kind of frugal engineering: the ability to do more with less.",
+          "difficulty": 4,
+          "distractors": [
+            "a prize given for the best work of the year",
+            "a written report about a finished project",
+            "a rule that an organisation must obey"
+          ]
+        },
+        {
+          "id": "isro-frugal",
+          "word": "frugal",
+          "definition": "using money and resources carefully, without waste",
+          "example": "The Indian Space Research Organisation, or ISRO, has built a reputation for this kind of frugal engineering: the ability to do more with less.",
+          "difficulty": 4,
+          "distractors": [
+            "spending freely on the most expensive options",
+            "working very quickly under pressure",
+            "depending on help from other countries"
+          ]
+        },
+        {
+          "id": "isro-simulation",
+          "word": "simulation",
+          "definition": "a model, often on a computer, that imitates how something real will behave",
+          "example": "Engineers also kept the spacecraft small and limited the number of expensive test models, relying more on careful computer simulation.",
+          "difficulty": 4,
+          "distractors": [
+            "a photograph taken from far above the Earth",
+            "a meeting held to plan a budget",
+            "a physical copy built for museums"
+          ]
+        },
+        {
+          "id": "isro-dependable",
+          "word": "dependable",
+          "definition": "able to be trusted to work well every time",
+          "example": "Over the decades, ISRO also built a dependable workhorse rocket, the PSLV, which has launched many satellites for India and for other countries.",
+          "difficulty": 4,
+          "distractors": [
+            "new and not yet tested",
+            "powerful but often broken",
+            "cheap but difficult to use"
+          ]
+        },
+        {
+          "id": "isro-setbacks",
+          "word": "setbacks",
+          "definition": "problems that delay progress or make a situation worse",
+          "example": "These missions are serious engineering achievements, and ISRO has had setbacks too.",
+          "difficulty": 4,
+          "distractors": [
+            "rewards given after a success",
+            "plans made for the future",
+            "tests that always pass"
+          ]
+        },
+        {
+          "id": "isro-achievements",
+          "word": "achievements",
+          "definition": "things done successfully, especially with effort or skill",
+          "example": "These missions are serious engineering achievements, and ISRO has had setbacks too.",
+          "difficulty": 3,
+          "distractors": [
+            "mistakes that are kept secret",
+            "ideas that were never tried",
+            "duties that nobody wanted to do"
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "id": "isro-p1",
+          "phrase": "do more with less",
+          "meaning": "achieve a lot while using few resources",
+          "example": "The Indian Space Research Organisation, or ISRO, has built a reputation for this kind of frugal engineering: the ability to do more with less."
+        },
+        {
+          "id": "isro-p2",
+          "phrase": "from scratch",
+          "meaning": "from the very beginning, without using anything already made",
+          "example": "ISRO often reuses proven technology instead of building everything from scratch."
+        },
+        {
+          "id": "isro-p3",
+          "phrase": "at the time",
+          "meaning": "at that particular moment in the past",
+          "example": "In 2017, a single PSLV flight carried more than a hundred satellites, a world record at the time."
+        },
+        {
+          "id": "isro-p4",
+          "phrase": "working towards",
+          "meaning": "making efforts to reach a goal in the future",
+          "example": "ISRO is also working towards sending Indian astronauts into space under its Gaganyaan programme."
+        }
+      ],
+      "comprehension": [
+        {
+          "id": "isro-q1",
+          "type": "mcq",
+          "question": "What made the Mars Orbiter Mission especially remarkable, according to the article?",
+          "options": [
+            "It was built entirely by private companies",
+            "It was the first mission to land on Mars",
+            "It reached Mars orbit on its first attempt at a very low cost",
+            "It carried astronauts to Mars"
+          ],
+          "answer": 2,
+          "explanation": "India was the first to reach Mars orbit on its first attempt, and the cost was lower than a Hollywood space film."
+        },
+        {
+          "id": "isro-q2",
+          "type": "mcq",
+          "question": "How did reusing the design of Chandrayaan-1 help the Mars mission?",
+          "options": [
+            "It saved the cost and time of designing everything from scratch",
+            "It made the spacecraft much larger",
+            "It allowed the mission to skip all testing",
+            "It meant the same spacecraft flew twice"
+          ],
+          "answer": 0,
+          "explanation": "ISRO reuses proven technology instead of building everything from scratch, which keeps costs down."
+        },
+        {
+          "id": "isro-q3",
+          "type": "mcq",
+          "question": "What does the writer mean by \"'low cost' does not mean 'cheap'\"?",
+          "options": [
+            "ISRO's missions are actually very expensive",
+            "Other countries pay for ISRO's missions",
+            "The missions are low budget but still serious, high-quality engineering",
+            "Cheap parts are never used"
+          ],
+          "answer": 2,
+          "explanation": "The writer stresses that the missions are serious achievements; low cost reflects smart choices, not poor quality."
+        },
+        {
+          "id": "isro-q4",
+          "type": "mcq",
+          "question": "How does the article present the Chandrayaan-2 lander crash?",
+          "options": [
+            "As the end of India's Moon programme",
+            "As a secret that ISRO hid",
+            "As proof that frugal engineering fails",
+            "As a failure that engineers learned from before succeeding"
+          ],
+          "answer": 3,
+          "explanation": "Engineers studied that failure closely before Chandrayaan-3 succeeded; learning from failure is part of the method."
+        }
+      ],
+      "discussionPrompts": [
+        "Which ISRO mission do you find most exciting, and why?",
+        "Do you think a developing country should spend money on space? Give reasons.",
+        "Can you think of a time when you did more with less, in a project or at home?",
+        "Would you like to work in the space sector, for ISRO or a private startup? Why?",
+        "What can other Indian institutions learn from how ISRO works?"
+      ],
+      "tutorBrief": "Check that the learner can explain, in their own words, at least two reasons ISRO's missions cost less, and that they understand low cost is not the same as low quality. Then move to opinion: ask whether space spending is worth it for India and push for a reasoned answer with examples.",
+      "lessonIds": [
+        "opinions",
+        "describing"
+      ],
+      "tags": [
+        "science",
+        "space",
+        "technology",
+        "upsc",
+        "current-affairs"
+      ]
+    },
+    {
+      "id": "heatwaves-urban-planning",
+      "title": "Cooling the Indian city: heatwaves and how we build",
+      "topic": "current-affairs",
+      "difficulty": 4,
+      "readingMinutes": 4,
+      "summary": "Why cities trap heat, who suffers most, and how planning and design can keep urban India liveable.",
+      "body": "Summer in much of India has always been hot, but in recent years heatwaves have been arriving earlier, lasting longer and reaching temperatures that strain the human body. In cities the heat often feels worse than in the surrounding countryside, and the reason lies partly in how those cities are built.\n\nScientists call this the urban heat island effect. Concrete, asphalt and brick absorb sunlight during the day and release it slowly at night, so city neighbourhoods may stay uncomfortably warm long after sunset. Air conditioners, while cooling the inside of homes and offices, pump hot air outside. Meanwhile, the trees, lakes and open ground that once moderated temperatures have often been replaced by roads and buildings.\n\nThe consequences are serious. Extreme heat can cause heatstroke, which can be fatal, and it puts extra stress on people with heart or kidney conditions. The burden falls unevenly. Construction workers, delivery riders, street vendors and traffic police cannot simply stay indoors. Families in crowded homes with tin roofs may find that their rooms barely cool down at night, which makes recovery from the day's heat difficult. Humidity makes things worse, because sweat evaporates less readily and the body struggles to cool itself.\n\nCities are starting to respond. Ahmedabad is widely recognised for creating one of the first heat action plans in South Asia, after a deadly heatwave in 2010. Such plans combine early warnings, public awareness campaigns, preparation in hospitals and changes to working hours for outdoor labourers. Many other cities and states have since developed plans of their own, and the India Meteorological Department issues heatwave alerts that help authorities act in time.\n\nUrban design offers longer-term solutions. Cool roofs, painted with reflective white coatings, can noticeably lower the temperature inside homes. Trees along streets provide shade and cool the air through the moisture their leaves release. Protecting lakes and wetlands, instead of building over them, helps too. Traditional Indian architecture, with its thick walls, inner courtyards and shaded verandas, contains ideas that modern builders are rediscovering.\n\nNone of this is simple. Land in cities is expensive, and green space is often the first thing sacrificed for new development. Air conditioning brings relief to those who can afford it, but it increases electricity demand and, if that electricity comes from coal, adds to the emissions that warm the planet further. Planners therefore face a genuine trade-off between short-term comfort and long-term sustainability.\n\nWhat is becoming clear is that heat is no longer just a matter of weather. It is a question of planning, fairness and public health, and the way Indian cities are designed over the coming decades will shape how liveable they are for hundreds of millions of people.",
+      "vocab": [
+        {
+          "id": "heat-strain",
+          "word": "strain",
+          "definition": "put heavy pressure on something, close to the limit of what it can bear",
+          "example": "Summer in much of India has always been hot, but in recent years heatwaves have been arriving earlier, lasting longer and reaching temperatures that strain the human body.",
+          "difficulty": 5,
+          "distractors": [
+            "cool something down gradually",
+            "measure something very precisely",
+            "protect something from damage"
+          ]
+        },
+        {
+          "id": "heat-moderated",
+          "word": "moderated",
+          "definition": "made less extreme or intense",
+          "example": "Meanwhile, the trees, lakes and open ground that once moderated temperatures have often been replaced by roads and buildings.",
+          "difficulty": 5,
+          "distractors": [
+            "made much more extreme than before",
+            "recorded and reported to the public",
+            "moved from one place to another"
+          ]
+        },
+        {
+          "id": "heat-consequences",
+          "word": "consequences",
+          "definition": "results or effects of an action or situation, often bad ones",
+          "example": "The consequences are serious.",
+          "difficulty": 4,
+          "distractors": [
+            "reasons given before something happens",
+            "rules written to prevent a problem",
+            "guesses about what might happen"
+          ]
+        },
+        {
+          "id": "heat-unevenly",
+          "word": "unevenly",
+          "definition": "in a way that is not equal or the same for everyone",
+          "example": "The burden falls unevenly.",
+          "difficulty": 5,
+          "distractors": [
+            "in exactly the same amount for all",
+            "at a steady and predictable speed",
+            "for a short time only"
+          ]
+        },
+        {
+          "id": "heat-readily",
+          "word": "readily",
+          "definition": "easily and quickly, without difficulty",
+          "example": "Humidity makes things worse, because sweat evaporates less readily and the body struggles to cool itself.",
+          "difficulty": 5,
+          "distractors": [
+            "slowly and with great effort",
+            "only under special conditions",
+            "in a way that causes damage"
+          ]
+        },
+        {
+          "id": "heat-sacrificed",
+          "word": "sacrificed",
+          "definition": "given up or lost in order to get something else",
+          "example": "Land in cities is expensive, and green space is often the first thing sacrificed for new development.",
+          "difficulty": 5,
+          "distractors": [
+            "protected carefully by law",
+            "improved with new investment",
+            "divided equally among people"
+          ]
+        },
+        {
+          "id": "heat-trade-off",
+          "word": "trade-off",
+          "definition": "a balance between two things you cannot fully have at the same time",
+          "example": "Planners therefore face a genuine trade-off between short-term comfort and long-term sustainability.",
+          "difficulty": 5,
+          "distractors": [
+            "an agreement where both sides get everything they want",
+            "a tax paid on imported goods",
+            "a problem that has one obvious solution"
+          ]
+        },
+        {
+          "id": "heat-sustainability",
+          "word": "sustainability",
+          "definition": "the ability to continue over a long time without harming the environment",
+          "example": "Planners therefore face a genuine trade-off between short-term comfort and long-term sustainability.",
+          "difficulty": 5,
+          "distractors": [
+            "the speed at which a city grows",
+            "the cost of building new housing",
+            "a short-term fix for an urgent problem"
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "id": "heat-p1",
+          "phrase": "lies partly in",
+          "meaning": "is partly caused by or found in",
+          "example": "In cities the heat often feels worse than in the surrounding countryside, and the reason lies partly in how those cities are built."
+        },
+        {
+          "id": "heat-p2",
+          "phrase": "the burden falls",
+          "meaning": "the cost or difficulty is carried by certain people",
+          "example": "The burden falls unevenly."
+        },
+        {
+          "id": "heat-p3",
+          "phrase": "act in time",
+          "meaning": "take action early enough to prevent harm",
+          "example": "Many other cities and states have since developed plans of their own, and the India Meteorological Department issues heatwave alerts that help authorities act in time."
+        },
+        {
+          "id": "heat-p4",
+          "phrase": "a matter of",
+          "meaning": "a question or issue connected with",
+          "example": "What is becoming clear is that heat is no longer just a matter of weather."
+        }
+      ],
+      "comprehension": [
+        {
+          "id": "heat-q1",
+          "type": "mcq",
+          "question": "What is the main idea behind the 'urban heat island effect'?",
+          "options": [
+            "Cities are built in naturally hotter regions",
+            "Building materials and lost greenery make cities hotter than their surroundings",
+            "Heatwaves begin in cities and spread to villages",
+            "Cities receive more sunlight than rural areas"
+          ],
+          "answer": 1,
+          "explanation": "Concrete and asphalt store heat, AC units pump heat outside, and trees and lakes that moderated temperatures have been lost."
+        },
+        {
+          "id": "heat-q2",
+          "type": "mcq",
+          "question": "Why does the writer say 'the burden falls unevenly'?",
+          "options": [
+            "Some cities are hotter than others",
+            "Older buildings suffer more damage",
+            "Outdoor workers and poorer households face more heat with fewer ways to escape it",
+            "Hospitals receive more patients in summer"
+          ],
+          "answer": 2,
+          "explanation": "The article lists outdoor workers and families in crowded tin-roofed homes as the most exposed."
+        },
+        {
+          "id": "heat-q3",
+          "type": "mcq",
+          "question": "What role does humidity play, according to the article?",
+          "options": [
+            "It protects people from heatstroke",
+            "It has no real effect on health",
+            "It makes it harder for sweat to cool the body",
+            "It lowers the temperature at night"
+          ],
+          "answer": 2,
+          "explanation": "Sweat evaporates less readily in humid air, so the body struggles to cool itself."
+        },
+        {
+          "id": "heat-q4",
+          "type": "mcq",
+          "question": "What is the 'trade-off' that planners face?",
+          "options": [
+            "Choosing between trees and lakes",
+            "Choosing between hospitals and schools",
+            "Choosing between early and late warnings",
+            "Air conditioning gives comfort now but can add to long-term warming"
+          ],
+          "answer": 3,
+          "explanation": "AC brings relief but raises electricity demand and, with coal power, emissions."
+        },
+        {
+          "id": "heat-q5",
+          "type": "mcq",
+          "question": "What does the writer suggest about traditional Indian architecture?",
+          "options": [
+            "It is too expensive to build today",
+            "Its features like thick walls and courtyards hold useful cooling ideas",
+            "It made heatwaves worse in the past",
+            "It should replace all modern buildings"
+          ],
+          "answer": 1,
+          "explanation": "The article says modern builders are rediscovering these design ideas."
+        }
+      ],
+      "discussionPrompts": [
+        "How does summer heat affect your daily routine, your studies or your work?",
+        "Describe the coolest and the hottest places in your town or city. What makes them different?",
+        "Should cities limit new construction to protect trees and lakes, even if housing becomes more expensive?",
+        "Is air conditioning a solution or a problem? Argue your position.",
+        "If you were the mayor of your city for a year, what would you do about heat?"
+      ],
+      "tutorBrief": "Ask the learner to describe how heat affects their own city and who suffers most, then explain the heat island effect in their own words. Move to a debate on trade-offs (AC, housing versus green space) and push for balanced arguments using 'on the one hand... on the other hand'.",
+      "lessonIds": [
+        "describing",
+        "opinions"
+      ],
+      "tags": [
+        "climate",
+        "cities",
+        "environment",
+        "public-health",
+        "upsc",
+        "current-affairs"
+      ]
+    },
+    {
+      "id": "gig-economy-delivery-workers",
+      "title": "The gig economy: freedom and uncertainty on two wheels",
+      "topic": "current-affairs",
+      "difficulty": 4,
+      "readingMinutes": 4,
+      "summary": "Who gig workers are, why the work appeals, what risks they carry, and how policy is responding.",
+      "body": "Open a food delivery app in almost any Indian city and, within half an hour, a rider on a motorcycle arrives at your door. Behind that convenience is a large and growing workforce that rarely appears in traditional employment figures: gig workers.\n\nA gig is a single piece of paid work, such as a delivery, a ride or a cleaning job, arranged through a digital platform. The worker is usually described not as an employee but as a \"partner\" or independent contractor. In India, gig work has expanded rapidly over the past decade, driven by cheap smartphones, inexpensive mobile data, digital payments and a large number of young people looking for work.\n\nFor many workers, the appeal is real. There is no formal interview, no degree required and, in theory, no boss. A student can deliver orders in the evening, and someone between jobs can start earning within days. The freedom to choose one's hours is something many riders genuinely value.\n\nYet this flexibility comes with considerable uncertainty. Earnings are typically paid per task, and the rates and incentives can change with little notice. Because workers are not classified as employees, they have generally not been entitled to benefits such as paid leave, health insurance or provident fund contributions that salaried workers receive. Fuel and vehicle maintenance are usually the rider's own expense. Long hours on busy roads, often in extreme heat or heavy rain, carry obvious physical risks.\n\nAnother concern is what researchers call algorithmic management. Instead of a human supervisor, software allocates orders, sets targets and tracks performance. A low customer rating or a few rejected orders can reduce a worker's access to jobs, sometimes without a clear explanation or an easy way to appeal. Promises of very fast delivery can also put pressure on riders to hurry.\n\nPolicy is slowly catching up. The Code on Social Security, passed by Parliament in 2020, recognised gig and platform workers as a category for the first time and made room for social security schemes for them. Workers have been encouraged to register on the government's e-Shram portal for unorganised workers, and some states have begun passing their own laws on gig workers' welfare. How well these measures work in practice will depend on funding and enforcement.\n\nThe debate is not simply for or against platforms. Gig work has created income for millions of people who might otherwise struggle to find any. The harder question is how to keep the flexibility that workers value while giving them a reasonable floor of security, so that a single accident or illness does not push a family into crisis.\n\nAs customers, we are part of this system too. The next time an order arrives a few minutes late in the rain, it may be worth remembering the person who carried it.",
+      "vocab": [
+        {
+          "id": "gig-convenience",
+          "word": "convenience",
+          "definition": "the quality of being easy, quick and requiring little effort",
+          "example": "Behind that convenience is a large and growing workforce that rarely appears in traditional employment figures: gig workers.",
+          "difficulty": 4,
+          "distractors": [
+            "the feeling of being worried about the future",
+            "a high price paid for good quality",
+            "a rule that protects workers"
+          ]
+        },
+        {
+          "id": "gig-appeal",
+          "word": "appeal",
+          "definition": "the quality that makes something attractive or interesting",
+          "example": "For many workers, the appeal is real.",
+          "difficulty": 5,
+          "distractors": [
+            "a formal written contract between two sides",
+            "the total money earned in a month",
+            "a fine paid for breaking a rule"
+          ]
+        },
+        {
+          "id": "gig-classified",
+          "word": "classified",
+          "definition": "officially put into a particular group or category",
+          "example": "Because workers are not classified as employees, they have generally not been entitled to benefits such as paid leave, health insurance or provident fund contributions that salaried workers receive.",
+          "difficulty": 5,
+          "distractors": [
+            "paid a fixed monthly salary",
+            "trained for a specific job",
+            "kept completely secret from the public"
+          ]
+        },
+        {
+          "id": "gig-entitled",
+          "word": "entitled",
+          "definition": "having a legal or official right to something",
+          "example": "Because workers are not classified as employees, they have generally not been entitled to benefits such as paid leave, health insurance or provident fund contributions that salaried workers receive.",
+          "difficulty": 5,
+          "distractors": [
+            "forced to pay for something yourself",
+            "unwilling to accept an offer",
+            "hired for a short period only"
+          ]
+        },
+        {
+          "id": "gig-allocates",
+          "word": "allocates",
+          "definition": "decides how something is shared out and gives it to people",
+          "example": "Instead of a human supervisor, software allocates orders, sets targets and tracks performance.",
+          "difficulty": 5,
+          "distractors": [
+            "cancels something without warning",
+            "checks whether something is correct",
+            "sells something at a lower price"
+          ]
+        },
+        {
+          "id": "gig-enforcement",
+          "word": "enforcement",
+          "definition": "the process of making sure that laws or rules are obeyed",
+          "example": "How well these measures work in practice will depend on funding and enforcement.",
+          "difficulty": 5,
+          "distractors": [
+            "the act of writing a new law",
+            "money raised through taxes",
+            "a public discussion about a policy"
+          ]
+        },
+        {
+          "id": "gig-otherwise",
+          "word": "otherwise",
+          "definition": "in a different situation; if things were not as they are",
+          "example": "Gig work has created income for millions of people who might otherwise struggle to find any.",
+          "difficulty": 4,
+          "distractors": [
+            "at exactly the same time",
+            "because of a new law",
+            "with a lot of help from others"
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "id": "gig-p1",
+          "phrase": "in theory",
+          "meaning": "according to the idea, though reality may be different",
+          "example": "There is no formal interview, no degree required and, in theory, no boss."
+        },
+        {
+          "id": "gig-p2",
+          "phrase": "with little notice",
+          "meaning": "with almost no warning",
+          "example": "Earnings are typically paid per task, and the rates and incentives can change with little notice."
+        },
+        {
+          "id": "gig-p3",
+          "phrase": "catching up",
+          "meaning": "reaching the same level as something that moved ahead",
+          "example": "Policy is slowly catching up."
+        },
+        {
+          "id": "gig-p4",
+          "phrase": "in practice",
+          "meaning": "in real life, as opposed to on paper",
+          "example": "How well these measures work in practice will depend on funding and enforcement."
+        },
+        {
+          "id": "gig-p5",
+          "phrase": "worth remembering",
+          "meaning": "useful or important to keep in mind",
+          "example": "The next time an order arrives a few minutes late in the rain, it may be worth remembering the person who carried it."
+        }
+      ],
+      "comprehension": [
+        {
+          "id": "gig-q1",
+          "type": "mcq",
+          "question": "According to the article, what helped gig work expand in India?",
+          "options": [
+            "New labour laws that required it",
+            "Cheap phones and data, digital payments and many young job seekers",
+            "A fall in the number of restaurants",
+            "Companies offering permanent contracts"
+          ],
+          "answer": 1,
+          "explanation": "The second paragraph lists cheap smartphones, inexpensive data, digital payments and a large number of young people."
+        },
+        {
+          "id": "gig-q2",
+          "type": "mcq",
+          "question": "Why does the writer say there is 'in theory, no boss'?",
+          "options": [
+            "Workers must report to many managers",
+            "Riders elect their own supervisors",
+            "Software still directs and judges their work",
+            "Customers hire the riders directly"
+          ],
+          "answer": 2,
+          "explanation": "The section on algorithmic management explains that software allocates orders, sets targets and tracks performance."
+        },
+        {
+          "id": "gig-q3",
+          "type": "mcq",
+          "question": "Why have gig workers generally not received benefits like paid leave?",
+          "options": [
+            "They are not classified as employees",
+            "They work fewer hours than other workers",
+            "They choose not to apply",
+            "Platforms are too small to afford them"
+          ],
+          "answer": 0,
+          "explanation": "Because they are treated as partners or contractors rather than employees, they are not entitled to these benefits."
+        },
+        {
+          "id": "gig-q4",
+          "type": "mcq",
+          "question": "What did the Code on Social Security (2020) do for gig workers?",
+          "options": [
+            "It made all gig workers full employees",
+            "It banned algorithmic management",
+            "It fixed a minimum price per delivery",
+            "It recognised them as a category and allowed social security schemes for them"
+          ],
+          "answer": 3,
+          "explanation": "The Code recognised gig and platform workers for the first time and made room for schemes for them."
+        },
+        {
+          "id": "gig-q5",
+          "type": "mcq",
+          "question": "What is the writer's overall position on the gig economy?",
+          "options": [
+            "It creates real opportunity, but workers need a basic level of security",
+            "It is perfect as it is",
+            "Customers alone are responsible for fixing it",
+            "It should be banned because it harms workers"
+          ],
+          "answer": 0,
+          "explanation": "The writer says the debate is not simply for or against, and the real question is keeping flexibility while adding security."
+        }
+      ],
+      "discussionPrompts": [
+        "Would you ever take up gig work, for example while studying? Why or why not?",
+        "Which matters more to you in a job: flexibility or security? Explain.",
+        "Should platforms be required to give riders health insurance, even if delivery becomes more expensive?",
+        "How do you feel about software deciding who gets work and who doesn't?",
+        "Has this article changed how you think about the person delivering your order?"
+      ],
+      "tutorBrief": "Discuss the balance between flexibility and security, asking the learner to weigh both sides before giving a clear personal view. Encourage contrast language ('while', 'whereas', 'yet') and check they can explain algorithmic management in simple terms.",
+      "lessonIds": [
+        "opinions",
+        "wants-needs"
+      ],
+      "tags": [
+        "labour",
+        "economy",
+        "technology",
+        "policy",
+        "upsc",
+        "current-affairs"
+      ]
+    },
+    {
+      "id": "amul-cooperative-brand",
+      "title": "How Amul built a brand owned by farmers",
+      "topic": "case-study",
+      "difficulty": 4,
+      "readingMinutes": 4,
+      "summary": "The story of the Anand cooperative model, Operation Flood and the marketing that made Amul a household name.",
+      "body": "Almost every Indian household knows Amul. Its butter sits in fridges across the country, and its cartoon girl in a polka-dot dress has commented on news and cricket for decades. What many people do not realise is that the brand is not owned by a single businessman or a listed corporation. It belongs, through a chain of cooperatives, to millions of dairy farmers in Gujarat.\n\nThe story begins in the 1940s in Kaira district, around the town of Anand. Local farmers were selling milk to private traders who controlled the supply to Bombay, as the city was then called, and who paid them very low prices. With encouragement from Sardar Vallabhbhai Patel and the leadership of local organiser Tribhuvandas Patel, the farmers formed their own cooperative in 1946. Instead of selling to middlemen, they would collect, process and sell their milk themselves.\n\nA young engineer named Verghese Kurien joined the effort a few years later. He helped build modern processing plants and pushed for technical innovation; the Anand dairy became known for making milk powder from buffalo milk, which had long been considered impractical at scale. Kurien later led the National Dairy Development Board and Operation Flood, a national programme launched in 1970 to copy the Anand model across India. Over the following decades, India became the world's largest milk producer, and Kurien came to be known as the father of the White Revolution.\n\nThe structure behind Amul is often described as a three-tier model. At the village level, farmers pour milk into a cooperative society, where it is tested for fat content and paid for fairly and transparently. Village societies form a district union, which runs the processing plants. District unions together form a state federation, which markets the products under the Amul name. Because there are few intermediaries, a large share of what consumers pay returns to the farmers.\n\nMarketing has been just as important. Amul's topical advertisements, featuring the Amul girl's witty take on current events, have run since the 1960s and are among the longest-running campaigns in Indian advertising. They made a cooperative feel like a lively, modern brand rather than a government office.\n\nAmul has faced challenges. Competing with well-funded private and multinational companies requires constant investment, and cooperatives can be slow to make decisions when many members must agree. Questions about governance and politics on cooperative boards have also surfaced over the years.\n\nStill, Amul offers a rare lesson for management students. It shows that a business can compete at national scale while keeping ownership with the people who produce its raw material. Scale, quality control and clever branding, it turns out, are not the monopoly of private capital.",
+      "vocab": [
+        {
+          "id": "amul-middlemen",
+          "word": "middlemen",
+          "definition": "traders who buy from producers and sell to others, taking a profit in between",
+          "example": "Instead of selling to middlemen, they would collect, process and sell their milk themselves.",
+          "difficulty": 4,
+          "distractors": [
+            "government officers who set fair prices",
+            "farmers who share one large field",
+            "workers who repair factory machines"
+          ]
+        },
+        {
+          "id": "amul-impractical",
+          "word": "impractical",
+          "definition": "not sensible or realistic to do in real conditions",
+          "example": "He helped build modern processing plants and pushed for technical innovation; the Anand dairy became known for making milk powder from buffalo milk, which had long been considered impractical at scale.",
+          "difficulty": 5,
+          "distractors": [
+            "very cheap and simple to achieve",
+            "popular with most customers",
+            "required by law"
+          ]
+        },
+        {
+          "id": "amul-transparently",
+          "word": "transparently",
+          "definition": "in an open way that lets people see exactly what is happening",
+          "example": "At the village level, farmers pour milk into a cooperative society, where it is tested for fat content and paid for fairly and transparently.",
+          "difficulty": 5,
+          "distractors": [
+            "in secret, hidden from the people affected",
+            "very quickly, without any checks",
+            "only once every few years"
+          ]
+        },
+        {
+          "id": "amul-intermediaries",
+          "word": "intermediaries",
+          "definition": "people or organisations that act as a link between two sides",
+          "example": "Because there are few intermediaries, a large share of what consumers pay returns to the farmers.",
+          "difficulty": 5,
+          "distractors": [
+            "the final customers who buy a product",
+            "machines that package milk",
+            "the owners of the land where cows graze"
+          ]
+        },
+        {
+          "id": "amul-topical",
+          "word": "topical",
+          "definition": "connected with events that are happening now or are in the news",
+          "example": "Amul's topical advertisements, featuring the Amul girl's witty take on current events, have run since the 1960s and are among the longest-running campaigns in Indian advertising.",
+          "difficulty": 5,
+          "distractors": [
+            "based only on old historical events",
+            "aimed mainly at very young children",
+            "shown only on special festivals"
+          ]
+        },
+        {
+          "id": "amul-witty",
+          "word": "witty",
+          "definition": "clever and funny in the way words or ideas are used",
+          "example": "Amul's topical advertisements, featuring the Amul girl's witty take on current events, have run since the 1960s and are among the longest-running campaigns in Indian advertising.",
+          "difficulty": 4,
+          "distractors": [
+            "serious and very formal",
+            "hard to understand and confusing",
+            "rude and likely to upset people"
+          ]
+        },
+        {
+          "id": "amul-governance",
+          "word": "governance",
+          "definition": "the way an organisation is controlled, run and held responsible",
+          "example": "Questions about governance and politics on cooperative boards have also surfaced over the years.",
+          "difficulty": 5,
+          "distractors": [
+            "the daily delivery of products to shops",
+            "the design of a company's logo",
+            "the money paid to farmers each week"
+          ]
+        },
+        {
+          "id": "amul-monopoly",
+          "word": "monopoly",
+          "definition": "complete control of something by one person, group or company",
+          "example": "Scale, quality control and clever branding, it turns out, are not the monopoly of private capital.",
+          "difficulty": 5,
+          "distractors": [
+            "a fair share divided among many people",
+            "a small loan given to a new business",
+            "a short advertisement on television"
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "id": "amul-p1",
+          "phrase": "pushed for",
+          "meaning": "tried hard to make something happen",
+          "example": "He helped build modern processing plants and pushed for technical innovation; the Anand dairy became known for making milk powder from buffalo milk, which had long been considered impractical at scale."
+        },
+        {
+          "id": "amul-p2",
+          "phrase": "at scale",
+          "meaning": "in large amounts or across a large area",
+          "example": "He helped build modern processing plants and pushed for technical innovation; the Anand dairy became known for making milk powder from buffalo milk, which had long been considered impractical at scale."
+        },
+        {
+          "id": "amul-p3",
+          "phrase": "take on",
+          "meaning": "a particular view or way of treating a subject",
+          "example": "Amul's topical advertisements, featuring the Amul girl's witty take on current events, have run since the 1960s and are among the longest-running campaigns in Indian advertising."
+        },
+        {
+          "id": "amul-p4",
+          "phrase": "over the years",
+          "meaning": "during a long period of time",
+          "example": "Questions about governance and politics on cooperative boards have also surfaced over the years."
+        },
+        {
+          "id": "amul-p5",
+          "phrase": "it turns out",
+          "meaning": "it is found or discovered that",
+          "example": "Scale, quality control and clever branding, it turns out, are not the monopoly of private capital."
+        }
+      ],
+      "comprehension": [
+        {
+          "id": "amul-q1",
+          "type": "mcq",
+          "question": "Why did the Kaira farmers form a cooperative in 1946?",
+          "options": [
+            "They wanted to stop selling milk",
+            "Bombay had banned private dairies",
+            "The government ordered them to",
+            "Private traders controlled the supply and paid them very low prices"
+          ],
+          "answer": 3,
+          "explanation": "The farmers wanted to stop selling to middlemen who paid them poorly and instead sell their milk themselves."
+        },
+        {
+          "id": "amul-q2",
+          "type": "mcq",
+          "question": "What was the purpose of Operation Flood?",
+          "options": [
+            "To protect farms from floods",
+            "To import milk from other countries",
+            "To copy the Anand cooperative model across India",
+            "To close private dairies"
+          ],
+          "answer": 2,
+          "explanation": "The article describes it as a national programme launched in 1970 to copy the Anand model."
+        },
+        {
+          "id": "amul-q3",
+          "type": "mcq",
+          "question": "Why do farmers receive a large share of what consumers pay for Amul products?",
+          "options": [
+            "The three-tier structure has few intermediaries between farmer and market",
+            "Amul products are more expensive than others",
+            "The government pays farmers directly",
+            "Amul does not spend on advertising"
+          ],
+          "answer": 0,
+          "explanation": "With few intermediaries, more of the consumer's money flows back to the farmers who own the system."
+        },
+        {
+          "id": "amul-q4",
+          "type": "mcq",
+          "question": "What role did the Amul girl advertisements play?",
+          "options": [
+            "They made a cooperative feel like a lively, modern brand",
+            "They explained how milk is tested for fat",
+            "They were used only in Gujarat",
+            "They replaced the need for quality control"
+          ],
+          "answer": 0,
+          "explanation": "The topical, witty ads gave the cooperative a modern image rather than that of a government office."
+        },
+        {
+          "id": "amul-q5",
+          "type": "mcq",
+          "question": "Which challenge of the cooperative model does the article mention?",
+          "options": [
+            "Decisions can be slow when many members must agree",
+            "Farmers are not allowed to join",
+            "Milk cannot be processed at scale",
+            "The brand is unknown outside Gujarat"
+          ],
+          "answer": 0,
+          "explanation": "The article notes cooperatives can be slow to decide and that governance questions have surfaced."
+        }
+      ],
+      "discussionPrompts": [
+        "What comes to your mind when you hear the name Amul?",
+        "Do you remember any Amul advertisement? What made it memorable?",
+        "Could the cooperative model work in another industry, such as handicrafts or software? How?",
+        "What are the advantages and disadvantages of a business owned by its producers?",
+        "If you were advising Amul today, what would be its biggest challenge?"
+      ],
+      "tutorBrief": "Have the learner summarise how Amul's three-tier cooperative works and why farmers benefit, in their own words. Then discuss whether the model could work in other sectors, pushing them to support their view with reasons and examples.",
+      "lessonIds": [
+        "opinions",
+        "describing"
+      ],
+      "tags": [
+        "business",
+        "agriculture",
+        "marketing",
+        "history",
+        "upsc",
+        "case-study"
+      ]
+    },
+    {
+      "id": "india-startup-ecosystem",
+      "title": "Beyond the unicorn: understanding India's startup boom",
+      "topic": "current-affairs",
+      "difficulty": 5,
+      "readingMinutes": 5,
+      "summary": "What drove India's startup growth, why the headlines mislead, and what the ecosystem has really built.",
+      "body": "Over little more than a decade, India has gone from a country where a bright engineering graduate was expected to take a safe job at an established company to one where founding a startup is a plausible, even admired, career choice. India is now regularly counted among the largest startup ecosystems in the world, and the word \"unicorn\", meaning a privately held startup valued at a billion dollars or more, has entered everyday conversation. Yet the headlines about valuations tell only part of the story, and arguably not the most instructive part.\n\nSeveral forces converged to make this possible. Cheap mobile data and affordable smartphones brought hundreds of millions of Indians online within a few years, creating a vast market that had previously been out of reach. Public digital infrastructure, particularly Aadhaar-based identity verification and UPI payments, dramatically lowered the cost of reaching customers and collecting money from them. The government's Startup India initiative, launched in 2016, offered recognition, tax benefits and simpler compliance for eligible firms. Meanwhile, a generation of founders and early employees who had worked at early successes became investors and mentors themselves, recycling both capital and experience back into the system.\n\nThe resulting boom has not been confined to one sector. Alongside the familiar consumer apps for food, shopping and transport, Indian startups now work in financial technology, education, healthcare, agriculture, logistics, software for global businesses and, increasingly, deep technology such as space. Bengaluru, Delhi NCR and Mumbai remain dominant hubs, but a growing share of new ventures originate in smaller cities, where costs are lower and local problems are often better understood by local founders. Many of these younger firms build products for Indian conditions, such as payment tools for small shops or farm advice in regional languages, rather than imitating models designed for wealthier markets.\n\nIt would be misleading, however, to present this as an uninterrupted success. Startup funding is notoriously cyclical. After an exceptional surge in investment around 2021, a so-called \"funding winter\" followed, during which investors became far more cautious, valuations were revised downward and many firms laid off staff in an effort to conserve cash. Several high-profile companies faced scrutiny over governance and accounting, a reminder that rapid growth can outpace the systems meant to keep it honest.\n\nThere is also a subtler distortion worth recognising. Because successful founders are the ones who give interviews and write books, public discussion tends to suffer from survivorship bias: we hear constantly about the companies that made it and rarely about the far larger number that quietly shut down. For an aspiring entrepreneur, the lesson is not that startups are futile but that failure is the statistical norm, something to be planned for rather than treated as a personal disgrace.\n\nPerhaps the more durable contribution of the ecosystem lies not in any single company but in the capabilities it has built: engineers comfortable with ambiguity, managers who have scaled operations quickly, and investors who understand Indian consumers. Even founders whose ventures fail frequently carry these skills into new firms or established ones.\n\nFor students weighing their options, then, the startup world offers neither a guaranteed fortune nor a reckless gamble. It offers an unusually intense education, whose value depends heavily on what a person chooses to learn from it.",
+      "vocab": [
+        {
+          "id": "start-plausible",
+          "word": "plausible",
+          "definition": "reasonable and likely enough to be believed or accepted",
+          "example": "Over little more than a decade, India has gone from a country where a bright engineering graduate was expected to take a safe job at an established company to one where founding a startup is a plausible, even admired, career choice.",
+          "difficulty": 5,
+          "distractors": [
+            "completely impossible to achieve",
+            "officially approved by the government",
+            "popular only among older people"
+          ]
+        },
+        {
+          "id": "start-instructive",
+          "word": "instructive",
+          "definition": "giving useful knowledge or a lesson",
+          "example": "Yet the headlines about valuations tell only part of the story, and arguably not the most instructive part.",
+          "difficulty": 5,
+          "distractors": [
+            "likely to cause confusion",
+            "expensive to produce",
+            "written in a humorous way"
+          ]
+        },
+        {
+          "id": "start-converged",
+          "word": "converged",
+          "definition": "came together from different directions to meet at one point",
+          "example": "Several forces converged to make this possible.",
+          "difficulty": 5,
+          "distractors": [
+            "moved further apart over time",
+            "failed one after another",
+            "were replaced by newer ideas"
+          ]
+        },
+        {
+          "id": "start-notoriously",
+          "word": "notoriously",
+          "definition": "in a way that is well known, usually for something bad",
+          "example": "Startup funding is notoriously cyclical.",
+          "difficulty": 5,
+          "distractors": [
+            "in a secret way known to very few",
+            "in a calm and predictable manner",
+            "only in the early years"
+          ]
+        },
+        {
+          "id": "start-cyclical",
+          "word": "cyclical",
+          "definition": "happening in repeated patterns of rise and fall",
+          "example": "Startup funding is notoriously cyclical.",
+          "difficulty": 5,
+          "distractors": [
+            "growing steadily without any decline",
+            "happening once and never again",
+            "controlled completely by law"
+          ]
+        },
+        {
+          "id": "start-scrutiny",
+          "word": "scrutiny",
+          "definition": "close and careful examination, often critical",
+          "example": "Several high-profile companies faced scrutiny over governance and accounting, a reminder that rapid growth can outpace the systems meant to keep it honest.",
+          "difficulty": 5,
+          "distractors": [
+            "quick approval without any questions",
+            "public praise for good results",
+            "a reward for loyal employees"
+          ]
+        },
+        {
+          "id": "start-futile",
+          "word": "futile",
+          "definition": "having no chance of success; pointless",
+          "example": "For an aspiring entrepreneur, the lesson is not that startups are futile but that failure is the statistical norm, something to be planned for rather than treated as a personal disgrace.",
+          "difficulty": 5,
+          "distractors": [
+            "certain to bring large profits",
+            "difficult but always rewarding",
+            "new and not yet tested"
+          ]
+        },
+        {
+          "id": "start-ambiguity",
+          "word": "ambiguity",
+          "definition": "a situation where things are unclear and open to more than one meaning",
+          "example": "Perhaps the more durable contribution of the ecosystem lies not in any single company but in the capabilities it has built: engineers comfortable with ambiguity, managers who have scaled operations quickly, and investors who understand Indian consumers.",
+          "difficulty": 5,
+          "distractors": [
+            "a fixed plan that never changes",
+            "a high salary paid to experts",
+            "a very strict set of rules"
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "id": "start-p1",
+          "phrase": "out of reach",
+          "meaning": "impossible to get or reach",
+          "example": "Cheap mobile data and affordable smartphones brought hundreds of millions of Indians online within a few years, creating a vast market that had previously been out of reach."
+        },
+        {
+          "id": "start-p2",
+          "phrase": "laid off",
+          "meaning": "lost their jobs because the employer cut staff",
+          "example": "After an exceptional surge in investment around 2021, a so-called \"funding winter\" followed, during which investors became far more cautious, valuations were revised downward and many firms laid off staff in an effort to conserve cash."
+        },
+        {
+          "id": "start-p3",
+          "phrase": "made it",
+          "meaning": "succeeded",
+          "example": "Because successful founders are the ones who give interviews and write books, public discussion tends to suffer from survivorship bias: we hear constantly about the companies that made it and rarely about the far larger number that quietly shut down."
+        },
+        {
+          "id": "start-p4",
+          "phrase": "shut down",
+          "meaning": "closed permanently",
+          "example": "Because successful founders are the ones who give interviews and write books, public discussion tends to suffer from survivorship bias: we hear constantly about the companies that made it and rarely about the far larger number that quietly shut down."
+        },
+        {
+          "id": "start-p5",
+          "phrase": "weighing their options",
+          "meaning": "thinking carefully about the choices available",
+          "example": "For students weighing their options, then, the startup world offers neither a guaranteed fortune nor a reckless gamble."
+        }
+      ],
+      "comprehension": [
+        {
+          "id": "start-q1",
+          "type": "mcq",
+          "question": "Which combination of factors does the article credit for India's startup boom?",
+          "options": [
+            "Only generous government funding",
+            "Cheap data and phones, public digital infrastructure, policy support and experienced founders reinvesting",
+            "Foreign companies leaving India",
+            "A fall in the number of engineering graduates"
+          ],
+          "answer": 1,
+          "explanation": "The second paragraph describes several forces that 'converged': connectivity, Aadhaar and UPI, Startup India, and recycled capital and experience."
+        },
+        {
+          "id": "start-q2",
+          "type": "mcq",
+          "question": "What does the writer mean by calling startup funding 'cyclical'?",
+          "options": [
+            "Investment rises and falls in repeated waves, as the 2021 surge and the funding winter showed",
+            "Startups receive money every year on the same date",
+            "Funding moves from city to city",
+            "Only cycling and transport startups get funding"
+          ],
+          "answer": 0,
+          "explanation": "The article uses the surge around 2021 followed by a funding winter as an example."
+        },
+        {
+          "id": "start-q3",
+          "type": "mcq",
+          "question": "How does 'survivorship bias' distort public discussion of startups?",
+          "options": [
+            "It means only old companies survive",
+            "We hear mostly about successes, so failure seems rarer than it is",
+            "It causes investors to fund only large companies",
+            "It makes failed founders more famous than successful ones"
+          ],
+          "answer": 1,
+          "explanation": "Successful founders give interviews and write books, while the many that shut down are rarely discussed."
+        },
+        {
+          "id": "start-q4",
+          "type": "mcq",
+          "question": "According to the writer, what may be the ecosystem's most lasting contribution?",
+          "options": [
+            "The valuations of its largest companies",
+            "Tax revenue for the government",
+            "The number of unicorns",
+            "The skills and experience built in people, which outlast individual firms"
+          ],
+          "answer": 3,
+          "explanation": "The writer argues the durable contribution lies in capabilities, carried even by founders whose ventures fail."
+        },
+        {
+          "id": "start-q5",
+          "type": "mcq",
+          "question": "What is the writer's advice to students, implied in the final paragraph?",
+          "options": [
+            "Avoid startups because they usually fail",
+            "Treat a startup as an intense learning experience, not a lottery ticket",
+            "Join only startups that are already unicorns",
+            "Wait for the next funding surge before deciding"
+          ],
+          "answer": 1,
+          "explanation": "It offers 'neither a guaranteed fortune nor a reckless gamble' but an education whose value depends on what you learn."
+        }
+      ],
+      "discussionPrompts": [
+        "Would you rather join a startup or an established company after graduating? Defend your choice.",
+        "Why do you think society often treats business failure as a personal disgrace? Is that changing?",
+        "Can you think of a local problem in your town that a startup could solve?",
+        "Do unicorn valuations matter, or are they a distraction? What would you measure instead?",
+        "Has the startup boom changed what your family expects from your career?"
+      ],
+      "tutorBrief": "Explore the learner's understanding of the article's deeper arguments, especially survivorship bias and the idea that the ecosystem's value lies in skills rather than valuations. Push for nuanced, hedged opinions ('it could be argued that...', 'to some extent') and ask them to defend a career choice with evidence.",
+      "lessonIds": [
+        "opinions"
+      ],
+      "tags": [
+        "economy",
+        "business",
+        "entrepreneurship",
+        "technology",
+        "careers",
+        "current-affairs"
+      ]
+    },
+    {
+      "id": "ai-at-the-workplace",
+      "title": "Working alongside AI: what changes and what doesn't",
+      "topic": "management",
+      "difficulty": 5,
+      "readingMinutes": 5,
+      "summary": "How generative AI is reshaping tasks rather than whole jobs, and which human skills become more valuable.",
+      "body": "Within a remarkably short period, tools that can draft emails, summarise reports, write computer code and answer questions in fluent prose have moved from research laboratories into ordinary offices. For students about to enter the workforce, the arrival of generative artificial intelligence raises an understandably anxious question: which parts of my future job will a machine do instead of me?\n\nThe honest answer is that nobody knows precisely, and confident predictions in either direction deserve some scepticism. What can be said with reasonable assurance is that the effect tends to fall on tasks rather than entire occupations. Most jobs are bundles of many activities. A junior analyst gathers data, cleans it, builds a spreadsheet, interprets the results, writes them up and presents them to a demanding manager. AI may accelerate some of these steps considerably while leaving others, particularly judgement, persuasion and accountability, largely in human hands.\n\nThis distinction matters because it changes which skills are rewarded. When producing a competent first draft becomes cheap, the scarce abilities become knowing what to ask for, recognising when an output is subtly wrong, and understanding the context well enough to improve it. In practice, a well-framed question, a sceptical second reading and a clear sense of the intended audience often contribute more to the final quality of a piece of work than the speed at which the first version appeared. These systems can generate text that sounds authoritative while containing fabricated facts or flawed reasoning, so the ability to verify information becomes more valuable, not less. A professional who accepts machine output uncritically merely transfers the risk to their employer and to their own reputation.\n\nOrganisations face their own dilemmas. Managers must decide which tasks to automate, how to protect confidential data that employees might paste into external tools, and how to evaluate work when it is unclear how much of it a person produced. Some firms have rushed to adopt AI without clear policies, while others have banned it outright, only to find employees using it quietly anyway. The more thoughtful approach tends to involve explicit guidelines, training, and an insistence that a named person remains responsible for every decision, whatever tools were used along the way.\n\nThere is a wider social dimension too. Routine tasks have traditionally served as the training ground for beginners: the junior lawyer reviewing documents, the young engineer writing simple code. If those tasks are increasingly automated, organisations will need to rethink how newcomers acquire the experience that eventually makes them experts. For a country like India, with a large young workforce and a substantial services industry, how this transition is managed carries significant economic consequences.\n\nNone of this implies that students should either panic or ignore the technology. A more productive stance is deliberate experimentation: using these tools to learn faster, while insisting on understanding the underlying material rather than outsourcing it entirely. Communication skills become more important, because explaining a problem clearly, to a colleague or to a machine, is often the first step towards solving it.\n\nThe workplace has absorbed transformative technologies before, from the spreadsheet to the internet. Each time, the people who thrived were rarely those who resisted change entirely or those who trusted it blindly, but those who learned to combine new tools with sound human judgement.",
+      "vocab": [
+        {
+          "id": "ai-scepticism",
+          "word": "scepticism",
+          "definition": "an attitude of doubting whether something is true or reliable",
+          "example": "The honest answer is that nobody knows precisely, and confident predictions in either direction deserve some scepticism.",
+          "difficulty": 5,
+          "distractors": [
+            "complete trust in what experts say",
+            "a feeling of excitement about the future",
+            "a habit of agreeing with the majority"
+          ]
+        },
+        {
+          "id": "ai-accountability",
+          "word": "accountability",
+          "definition": "the responsibility to explain and answer for your decisions and actions",
+          "example": "AI may accelerate some of these steps considerably while leaving others, particularly judgement, persuasion and accountability, largely in human hands.",
+          "difficulty": 5,
+          "distractors": [
+            "the ability to calculate numbers quickly",
+            "a system that hides who made a decision",
+            "the freedom to act without any rules"
+          ]
+        },
+        {
+          "id": "ai-scarce",
+          "word": "scarce",
+          "definition": "in short supply and therefore valuable",
+          "example": "When producing a competent first draft becomes cheap, the scarce abilities become knowing what to ask for, recognising when an output is subtly wrong, and understanding the context well enough to improve it.",
+          "difficulty": 5,
+          "distractors": [
+            "available everywhere in large amounts",
+            "cheap and easy to replace",
+            "out of date and no longer used"
+          ]
+        },
+        {
+          "id": "ai-fabricated",
+          "word": "fabricated",
+          "definition": "invented and presented as true when it is not",
+          "example": "These systems can generate text that sounds authoritative while containing fabricated facts or flawed reasoning, so the ability to verify information becomes more valuable, not less.",
+          "difficulty": 5,
+          "distractors": [
+            "carefully checked against reliable sources",
+            "copied word for word from a textbook",
+            "shared only with senior managers"
+          ]
+        },
+        {
+          "id": "ai-uncritically",
+          "word": "uncritically",
+          "definition": "without questioning or judging whether something is right",
+          "example": "A professional who accepts machine output uncritically merely transfers the risk to their employer and to their own reputation.",
+          "difficulty": 5,
+          "distractors": [
+            "after examining every detail carefully",
+            "with a strong feeling of anger",
+            "only after asking other people first"
+          ]
+        },
+        {
+          "id": "ai-dilemmas",
+          "word": "dilemmas",
+          "definition": "situations where you must choose between options that each have drawbacks",
+          "example": "Organisations face their own dilemmas.",
+          "difficulty": 5,
+          "distractors": [
+            "simple problems with one obvious answer",
+            "rules that everybody is happy to follow",
+            "rewards given for good decisions"
+          ]
+        },
+        {
+          "id": "ai-outright",
+          "word": "outright",
+          "definition": "completely and openly, all at once",
+          "example": "Some firms have rushed to adopt AI without clear policies, while others have banned it outright, only to find employees using it quietly anyway.",
+          "difficulty": 5,
+          "distractors": [
+            "partly and only for a short while",
+            "secretly, without telling anyone",
+            "slowly, step by step over years"
+          ]
+        },
+        {
+          "id": "ai-deliberate",
+          "word": "deliberate",
+          "definition": "done on purpose, after careful thought",
+          "example": "A more productive stance is deliberate experimentation: using these tools to learn faster, while insisting on understanding the underlying material rather than outsourcing it entirely.",
+          "difficulty": 5,
+          "distractors": [
+            "happening by accident",
+            "done in a hurry without planning",
+            "forced on someone against their will"
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "id": "ai-p1",
+          "phrase": "in either direction",
+          "meaning": "towards one extreme or the opposite one",
+          "example": "The honest answer is that nobody knows precisely, and confident predictions in either direction deserve some scepticism."
+        },
+        {
+          "id": "ai-p2",
+          "phrase": "in human hands",
+          "meaning": "under the control of people rather than machines",
+          "example": "AI may accelerate some of these steps considerably while leaving others, particularly judgement, persuasion and accountability, largely in human hands."
+        },
+        {
+          "id": "ai-p3",
+          "phrase": "along the way",
+          "meaning": "during the process of doing something",
+          "example": "The more thoughtful approach tends to involve explicit guidelines, training, and an insistence that a named person remains responsible for every decision, whatever tools were used along the way."
+        },
+        {
+          "id": "ai-p4",
+          "phrase": "training ground",
+          "meaning": "a place or situation where people learn and practise skills",
+          "example": "Routine tasks have traditionally served as the training ground for beginners: the junior lawyer reviewing documents, the young engineer writing simple code."
+        },
+        {
+          "id": "ai-p5",
+          "phrase": "the first step towards",
+          "meaning": "the beginning of a process that leads to a goal",
+          "example": "Communication skills become more important, because explaining a problem clearly, to a colleague or to a machine, is often the first step towards solving it."
+        }
+      ],
+      "comprehension": [
+        {
+          "id": "ai-q1",
+          "type": "mcq",
+          "question": "What is the writer's main claim about how AI affects jobs?",
+          "options": [
+            "AI will soon replace most entire occupations",
+            "AI mainly changes specific tasks within jobs rather than whole jobs",
+            "AI has no real effect on office work",
+            "AI only affects engineering jobs"
+          ],
+          "answer": 1,
+          "explanation": "The article says the effect 'tends to fall on tasks rather than entire occupations', since jobs are bundles of activities."
+        },
+        {
+          "id": "ai-q2",
+          "type": "mcq",
+          "question": "Why does the ability to verify information become more valuable?",
+          "options": [
+            "Because verification is required by law",
+            "Because AI can produce confident-sounding text with invented facts or faulty reasoning",
+            "Because managers no longer read reports",
+            "Because AI refuses to answer difficult questions"
+          ],
+          "answer": 1,
+          "explanation": "AI text can sound authoritative while containing fabricated facts, so checking it becomes a key skill."
+        },
+        {
+          "id": "ai-q3",
+          "type": "mcq",
+          "question": "What does the writer see as the problem with banning AI outright?",
+          "options": [
+            "It is too expensive to enforce",
+            "It makes data less secure by design",
+            "Employees may simply use it quietly anyway, without guidelines",
+            "It stops managers from evaluating work"
+          ],
+          "answer": 2,
+          "explanation": "The article notes that firms banning it found employees using it quietly, which suggests clear guidelines work better."
+        },
+        {
+          "id": "ai-q4",
+          "type": "mcq",
+          "question": "Why might automating routine tasks be a problem for newcomers?",
+          "options": [
+            "Newcomers prefer routine work",
+            "Experts will have to do all the routine work",
+            "Routine tasks pay better than complex ones",
+            "Those tasks have been how beginners gained the experience to become experts"
+          ],
+          "answer": 3,
+          "explanation": "Routine work has been the training ground for beginners, so organisations must rethink how newcomers learn."
+        },
+        {
+          "id": "ai-q5",
+          "type": "mcq",
+          "question": "Which stance does the writer recommend for students?",
+          "options": [
+            "Avoid AI until it is fully reliable",
+            "Rely on AI for all assignments to save time",
+            "Experiment deliberately while still understanding the material themselves",
+            "Panic and change careers"
+          ],
+          "answer": 2,
+          "explanation": "The article recommends 'deliberate experimentation' without outsourcing understanding."
+        }
+      ],
+      "discussionPrompts": [
+        "How do you currently use AI tools, if at all, in your studies or work?",
+        "Which parts of the job you want could AI do, and which parts should stay in human hands?",
+        "Is it cheating to use AI for a college assignment? Where would you draw the line?",
+        "Should companies be allowed to ban AI tools at work? Argue one side.",
+        "Why might communication skills matter more, not less, when AI is everywhere?",
+        "How would you check whether an AI-generated answer is actually correct?"
+      ],
+      "tutorBrief": "Probe the learner's grasp of the article's central distinction between tasks and whole jobs, and of why verification and judgement become more valuable. Encourage complex, hedged arguments and ask follow-up 'why' and 'what if' questions, especially on where they would draw ethical lines in their own use of AI.",
+      "lessonIds": [
+        "opinions"
+      ],
+      "tags": [
+        "technology",
+        "ai",
+        "workplace",
+        "careers",
+        "ethics"
+      ]
+    }
+  ]
+}

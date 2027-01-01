@@ -169,7 +169,9 @@ async def test_tts_batching_saves_requests_but_keeps_first_sentence_alone() -> N
 
 
 async def test_tts_batches_respect_char_limit() -> None:
-    long = "That is a really interesting first sentence. " + " ".join(f"Sentence number {i} is here." for i in range(12))
+    long = "That is a really interesting first sentence. " + " ".join(
+        f"Sentence number {i} is here." for i in range(12)
+    )
     tts = MockTTS()
     await make_turn(Recorder(), tts=tts, llm=MockReplyLLM(long)).run(b"a", "s", [])
     assert tts.calls[0] == "That is a really interesting first sentence."

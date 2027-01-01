@@ -1,0 +1,170 @@
+{
+ "source": {
+  "book": "fixture",
+  "chapters": [
+   "1"
+  ],
+  "note": "test fixture"
+ },
+ "lessons": [
+  {
+   "id": "introductions",
+   "title": "Introducing yourself and others",
+   "function": "introductions",
+   "chapter": "EC-1",
+   "difficulty": 1,
+   "summary": "How to introduce yourself and other people.",
+   "keyPhrases": [
+    {
+     "id": "intro-nice",
+     "phrase": "Nice to meet you.",
+     "use": "when you meet someone for the first time",
+     "register": "neutral",
+     "example": "Hi, I'm Priya. Nice to meet you."
+    },
+    {
+     "id": "intro-this-is",
+     "phrase": "This is my colleague, Ravi.",
+     "use": "when you present someone to another person",
+     "register": "neutral",
+     "example": "This is my colleague, Ravi."
+    },
+    {
+     "id": "intro-call-me",
+     "phrase": "Please call me Anu.",
+     "use": "when you want people to use a short name for you",
+     "register": "casual",
+     "example": "My name is Anuradha, but please call me Anu."
+    },
+    {
+     "id": "intro-pleasure",
+     "phrase": "It's a pleasure to meet you.",
+     "use": "when you meet someone senior at a formal event",
+     "register": "formal",
+     "example": "It's a pleasure to meet you, Dr. Mehta."
+    }
+   ],
+   "structures": [
+    {
+     "pattern": "This is + name (+ role)",
+     "explanation": "Use it to present someone.",
+     "examples": [
+      "This is Arjun, my manager."
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Asha",
+     "line": "Hi, I'm Asha."
+    },
+    {
+     "speaker": "Vikram",
+     "line": "Nice to meet you, Asha."
+    }
+   ],
+   "commonMistakes": [
+    {
+     "wrong": "Myself Asha.",
+     "right": "I'm Asha.",
+     "why": "Start with I'm or My name is."
+    }
+   ],
+   "speakingPrompts": [
+    "Introduce yourself as you would at a job interview."
+   ],
+   "exercises": [
+    {
+     "id": "introductions-ex1",
+     "type": "mcq",
+     "question": "Which is the most natural way to start?",
+     "options": [
+      "Myself Asha.",
+      "I'm Asha.",
+      "Me Asha.",
+      "Asha is me."
+     ],
+     "answer": 1,
+     "explanation": "I'm Asha is natural."
+    },
+    {
+     "id": "introductions-ex2",
+     "type": "fill",
+     "sentence": "I'd like you to ___ my colleague, Ravi.",
+     "answer": "meet",
+     "accept": [
+      "meet"
+     ],
+     "explanation": "We say meet someone."
+    }
+   ],
+   "tags": [
+    "social"
+   ]
+  },
+  {
+   "id": "expressing-opinions",
+   "title": "Giving your opinion",
+   "function": "opinions",
+   "chapter": "EC-4",
+   "difficulty": 3,
+   "summary": "Ways to share what you think, politely.",
+   "keyPhrases": [
+    {
+     "id": "op-i-think",
+     "phrase": "I think that...",
+     "use": "when you share a simple view",
+     "register": "neutral",
+     "example": "I think that the plan is fine."
+    },
+    {
+     "id": "op-if-you-ask-me",
+     "phrase": "If you ask me...",
+     "use": "when a friend asks what you really feel",
+     "register": "casual",
+     "example": "If you ask me, the film was too long."
+    },
+    {
+     "id": "op-in-my-view",
+     "phrase": "In my view...",
+     "use": "when you give an opinion in a meeting",
+     "register": "formal",
+     "example": "In my view, we should wait a month."
+    },
+    {
+     "id": "op-see-your-point",
+     "phrase": "I see your point, but...",
+     "use": "when you disagree politely",
+     "register": "neutral",
+     "example": "I see your point, but the cost is high."
+    }
+   ],
+   "structures": [],
+   "dialogue": [],
+   "commonMistakes": [],
+   "speakingPrompts": [],
+   "exercises": [
+    {
+     "id": "opinions-ex1",
+     "type": "mcq",
+     "question": "Which is the politest way to disagree?",
+     "options": [
+      "You are wrong.",
+      "I see your point, but...",
+      "No.",
+      "Stop it."
+     ],
+     "answer": 1,
+     "explanation": "It shows you listened."
+    }
+   ],
+   "tags": [
+    "professional"
+   ]
+  },
+  {
+   "id": "broken-lesson",
+   "title": "Missing difficulty"
+  }
+ ]
+}

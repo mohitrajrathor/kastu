@@ -1,0 +1,314 @@
+{
+ "articles": [
+  {
+   "id": "upi-digital-payments",
+   "title": "How UPI changed the way India pays",
+   "topic": "current-affairs",
+   "difficulty": 2,
+   "readingMinutes": 2,
+   "summary": "How UPI changed the way India pays.",
+   "body": "Paying for chai with a phone is now ubiquitous in India. A vendor in Pune can accept money at the click of a button.\n\nThe system is simple for most users and has become a habit. Banks saw transactions surge after 2016.\n\nSome people remain skeptical about fraud, so they use cash as a fallback for small amounts.",
+   "vocab": [
+    {
+     "id": "upi-ubiquitous",
+     "word": "ubiquitous",
+     "definition": "found everywhere",
+     "example": "Paying for chai with a phone is now ubiquitous in India.",
+     "difficulty": 4,
+     "distractors": [
+      "a kind of fruit",
+      "a loud noise",
+      "a short holiday"
+     ]
+    },
+    {
+     "id": "upi-vendor",
+     "word": "vendor",
+     "definition": "a person who sells things",
+     "example": "A vendor in Pune can accept money.",
+     "difficulty": 1,
+     "distractors": [
+      "a kind of fruit",
+      "a loud noise",
+      "a short holiday"
+     ]
+    },
+    {
+     "id": "upi-habit",
+     "word": "habit",
+     "definition": "something you do regularly",
+     "example": "It has become a habit.",
+     "difficulty": 1,
+     "distractors": [
+      "a kind of fruit",
+      "a loud noise",
+      "a short holiday"
+     ]
+    },
+    {
+     "id": "upi-surge",
+     "word": "surge",
+     "definition": "rise suddenly and strongly",
+     "example": "Banks saw transactions surge after 2016.",
+     "difficulty": 3,
+     "distractors": [
+      "a kind of fruit",
+      "a loud noise",
+      "a short holiday"
+     ]
+    },
+    {
+     "id": "upi-skeptical",
+     "word": "skeptical",
+     "definition": "not easily convinced",
+     "example": "Some people remain skeptical about fraud.",
+     "difficulty": 3,
+     "distractors": [
+      "a kind of fruit",
+      "a loud noise",
+      "a short holiday"
+     ]
+    }
+   ],
+   "phrases": [
+    {
+     "id": "upi-p1",
+     "phrase": "at the click of a button",
+     "meaning": "very quickly and easily",
+     "example": "You can book a ticket at the click of a button."
+    },
+    {
+     "id": "upi-p2",
+     "phrase": "become a habit",
+     "meaning": "start doing something regularly without thinking",
+     "example": "Walking after dinner became a habit."
+    },
+    {
+     "id": "upi-p3",
+     "phrase": "as a fallback",
+     "meaning": "as a backup if the first plan fails",
+     "example": "Keep some cash as a fallback."
+    }
+   ],
+   "comprehension": [
+    {
+     "id": "upi-q1",
+     "type": "mcq",
+     "question": "Where does the vendor work?",
+     "options": [
+      "Delhi",
+      "Chennai",
+      "Pune",
+      "Goa"
+     ],
+     "answer": 2,
+     "explanation": "See the article."
+    },
+    {
+     "id": "upi-q2",
+     "type": "mcq",
+     "question": "When did transactions surge?",
+     "options": [
+      "After 2016",
+      "In 1990",
+      "Last week",
+      "Never"
+     ],
+     "answer": 0,
+     "explanation": "See the article."
+    },
+    {
+     "id": "upi-q3",
+     "type": "mcq",
+     "question": "Why do some people use cash?",
+     "options": [
+      "It is faster",
+      "They fear fraud",
+      "Phones are banned",
+      "Banks ask them to"
+     ],
+     "answer": 1,
+     "explanation": "See the article."
+    },
+    {
+     "id": "upi-q4",
+     "type": "mcq",
+     "question": "What is ubiquitous?",
+     "options": [
+      "Paying by phone",
+      "Paying by cheque",
+      "Bartering",
+      "Gold coins"
+     ],
+     "answer": 0,
+     "explanation": "See the article."
+    }
+   ],
+   "discussionPrompts": [
+    "What do you think about this?"
+   ],
+   "tutorBrief": "Talk about the main idea and ask for the learner's experience.",
+   "lessonIds": [
+    "expressing-opinions"
+   ],
+   "tags": [
+    "test"
+   ]
+  },
+  {
+   "id": "remote-work-tips",
+   "title": "Working well from home",
+   "topic": "tips",
+   "difficulty": 4,
+   "readingMinutes": 2,
+   "summary": "Working well from home.",
+   "body": "Working from home demands discipline. A dedicated corner helps you focus.\n\nTake deliberate breaks and keep a routine so your evenings stay yours.",
+   "vocab": [
+    {
+     "id": "rw-discipline",
+     "word": "discipline",
+     "definition": "the ability to keep to rules you set",
+     "example": "Working from home demands discipline.",
+     "difficulty": 3,
+     "distractors": [
+      "a kind of fruit",
+      "a loud noise",
+      "a short holiday"
+     ]
+    },
+    {
+     "id": "rw-dedicated",
+     "word": "dedicated",
+     "definition": "used only for one purpose",
+     "example": "A dedicated corner helps you focus.",
+     "difficulty": 3,
+     "distractors": [
+      "a kind of fruit",
+      "a loud noise",
+      "a short holiday"
+     ]
+    },
+    {
+     "id": "rw-deliberate",
+     "word": "deliberate",
+     "definition": "done on purpose",
+     "example": "Take deliberate breaks.",
+     "difficulty": 4,
+     "distractors": [
+      "a kind of fruit",
+      "a loud noise",
+      "a short holiday"
+     ]
+    },
+    {
+     "id": "rw-routine",
+     "word": "routine",
+     "definition": "the usual order in which you do things",
+     "example": "Keep a routine.",
+     "difficulty": 2,
+     "distractors": [
+      "a kind of fruit",
+      "a loud noise",
+      "a short holiday"
+     ]
+    },
+    {
+     "id": "rw-focus",
+     "word": "focus",
+     "definition": "give all your attention to something",
+     "example": "A dedicated corner helps you focus.",
+     "difficulty": 2,
+     "distractors": [
+      "a kind of fruit",
+      "a loud noise",
+      "a short holiday"
+     ]
+    }
+   ],
+   "phrases": [
+    {
+     "id": "rw-p1",
+     "phrase": "stay yours",
+     "meaning": "remain under your control",
+     "example": "Keep weekends so they stay yours."
+    },
+    {
+     "id": "rw-p2",
+     "phrase": "take a break",
+     "meaning": "stop working for a short time",
+     "example": "Let's take a break at four."
+    },
+    {
+     "id": "rw-p3",
+     "phrase": "keep a routine",
+     "meaning": "do things in the same order each day",
+     "example": "Kids do better when they keep a routine."
+    }
+   ],
+   "comprehension": [
+    {
+     "id": "rw-q1",
+     "type": "mcq",
+     "question": "What helps you focus?",
+     "options": [
+      "A dedicated corner",
+      "Loud music",
+      "More coffee",
+      "A bigger phone"
+     ],
+     "answer": 0,
+     "explanation": "See the article."
+    },
+    {
+     "id": "rw-q2",
+     "type": "mcq",
+     "question": "What kind of breaks?",
+     "options": [
+      "Long",
+      "Deliberate",
+      "None",
+      "Random"
+     ],
+     "answer": 1,
+     "explanation": "See the article."
+    },
+    {
+     "id": "rw-q3",
+     "type": "mcq",
+     "question": "Why keep a routine?",
+     "options": [
+      "To earn more",
+      "So evenings stay yours",
+      "To please the boss",
+      "No reason"
+     ],
+     "answer": 1,
+     "explanation": "See the article."
+    },
+    {
+     "id": "rw-q4",
+     "type": "mcq",
+     "question": "What does home working demand?",
+     "options": [
+      "Discipline",
+      "Travel",
+      "A car",
+      "A garden"
+     ],
+     "answer": 0,
+     "explanation": "See the article."
+    }
+   ],
+   "discussionPrompts": [
+    "What do you think about this?"
+   ],
+   "tutorBrief": "Talk about the main idea and ask for the learner's experience.",
+   "lessonIds": [
+    "expressing-opinions"
+   ],
+   "tags": [
+    "test"
+   ]
+  }
+ ]
+}

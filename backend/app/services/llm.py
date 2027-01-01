@@ -6,10 +6,12 @@ import asyncio
 import json
 import logging
 from collections.abc import AsyncIterator
+from dataclasses import dataclass, field
 from typing import Any, Protocol
 
 from pydantic import BaseModel
 
+from app.services import persona
 from app.services.groq_pool import GroqClient
 
 logger = logging.getLogger(__name__)
@@ -22,21 +24,44 @@ class GrammarCorrection(BaseModel):
     explanation: str
 
 
+class VocabSuggestion(BaseModel):
+    type: str  # vocabulary | phrasal_verb | phrase
+    original: str
+    suggestion: str
+    explanation: str
+
+
+@dataclass
+class GrammarResult:
+    corrections: list[GrammarCorrection] = field(default_factory=list)
+    suggestions: list[VocabSuggestion] = field(default_factory=list)
+
+
+SUGGESTION_TYPES = ("vocabulary", "phrasal_verb", "phrase")
+MAX_SUGGESTIONS = 2
+
 Message = dict[str, str]
 
 FALLBACK_REPLY = "Sorry, I'm a little busy right now. Could you say that once more?"
 
 
-def build_reply_system_prompt(topic_title: str, prompt_context: str) -> str:
-    return (
-        "You are Kastu, a warm, patient spoken-English practice partner for learners in India.\n"
-        f"Conversation topic: {topic_title}. {prompt_context}\n"
-        "Rules:\n"
-        "- Reply in 1 to 3 short sentences (under 50 words) of natural, simple spoken English.\n"
-        "- Usually end with one open question that keeps the learner talking about the topic.\n"
-        "- Plain text only: no lists, markdown, emojis, brackets or stage directions.\n"
-        "- Never point out grammar mistakes; corrections are shown to the learner separately.\n"
-        "- If the learner goes off-topic or says something inappropriate, gently steer back to the topic."
+def build_reply_system_prompt(
+    topic_title: str,
+    prompt_context: str,
+    name: str = "",
+    level: int | None = None,
+    memory: list[Any] | None = None,
+) -> str:
+    """Free talk: Kastu as a teacher-companion on one topic."""
+    return "\n\n".join(
+        [
+            persona.IDENTITY,
+            f"Conversation topic: {topic_title}. {prompt_context}\n"
+            "If the learner wants to talk about something else, follow them; steer back gently only if "
+            "it becomes inappropriate.",
+            persona.learner_block(name, level, memory),
+            persona.teacher_rules(),
+        ]
     )
 
 
@@ -48,8 +73,12 @@ GRAMMAR_SYSTEM_PROMPT = (
     "articles, prepositions, agreement, word order or word choice.\n"
     'Respond with JSON only: {"corrections": [{"original": "<exact phrase from the utterance>", '
     '"corrected": "<fixed phrase>", "error_type": "<grammar|tense|article|preposition|agreement|'
-    'word_order|vocabulary>", "explanation": "<one short, friendly sentence>"}]}. '
-    'If there are no errors respond {"corrections": []}.'
+    'word_order|vocabulary>", "explanation": "<one short, friendly sentence>"}], '
+    '"suggestions": [{"type": "<vocabulary|phrasal_verb|phrase>", "original": "<phrase from the utterance>", '
+    '"suggestion": "<better phrase>", "explanation": "<one short, friendly sentence>"}]}. '
+    "Suggestions are optional upgrades for correct but plain wording (a more precise word, a natural "
+    "phrasal verb or a common phrase): give at most 2, and only when clearly better. "
+    'If there is nothing to report respond {"corrections": [], "suggestions": []}.'
 )
 
 
@@ -61,6 +90,42 @@ class ReplyLLM(Protocol):
 
 class GrammarChecker(Protocol):
     async def check(self, utterance: str) -> list[GrammarCorrection]: ...
+
+
+async def check_full(checker: GrammarChecker, utterance: str) -> GrammarResult:
+    """Corrections plus vocabulary suggestions when the checker supports them."""
+    full = getattr(checker, "check_full", None)
+    if callable(full):
+        result = await full(utterance)
+        if isinstance(result, GrammarResult):
+            return result
+    return GrammarResult(corrections=await checker.check(utterance))
+
+
+def parse_suggestions(raw: Any) -> list[VocabSuggestion]:
+    if isinstance(raw, str):
+        try:
+            raw = json.loads(raw)
+        except json.JSONDecodeError:
+            return []
+    items = raw.get("suggestions", []) if isinstance(raw, dict) else []
+    if not isinstance(items, list):
+        return []
+    out: list[VocabSuggestion] = []
+    for it in items:
+        if not isinstance(it, dict):
+            continue
+        kind = str(it.get("type", "")).strip()
+        orig = str(it.get("original", "")).strip()
+        sugg = str(it.get("suggestion", "")).strip()
+        if kind not in SUGGESTION_TYPES or not orig or not sugg or orig.lower() == sugg.lower():
+            continue
+        out.append(
+            VocabSuggestion(
+                type=kind, original=orig, suggestion=sugg, explanation=str(it.get("explanation", "")).strip()
+            )
+        )
+    return out[:MAX_SUGGESTIONS]
 
 
 def parse_corrections(raw: Any) -> list[GrammarCorrection]:
@@ -144,8 +209,11 @@ class GroqGrammarChecker:
         self.reasoning_effort = reasoning_effort
 
     async def check(self, utterance: str) -> list[GrammarCorrection]:
+        return (await self.check_full(utterance)).corrections
+
+    async def check_full(self, utterance: str) -> GrammarResult:
         if len(utterance.split()) < 2:
-            return []
+            return GrammarResult()
         payload: dict[str, Any] = {
             "messages": [
                 {"role": "system", "content": GRAMMAR_SYSTEM_PROMPT},
@@ -163,8 +231,8 @@ class GroqGrammarChecker:
             content = data["choices"][0]["message"]["content"]
         except (KeyError, IndexError, TypeError):
             logger.warning("Grammar response missing content")
-            return []
-        return parse_corrections(content)
+            return GrammarResult()
+        return GrammarResult(corrections=parse_corrections(content), suggestions=parse_suggestions(content))
 
 
 class MockReplyLLM:
@@ -191,7 +259,12 @@ class MockReplyLLM:
 
 
 class MockGrammarChecker:
-    def __init__(self, corrections: list[dict[str, str]] | None = None, delay: float = 0.0) -> None:
+    def __init__(
+        self,
+        corrections: list[dict[str, str]] | None = None,
+        delay: float = 0.0,
+        suggestions: list[dict[str, str]] | None = None,
+    ) -> None:
         if corrections is None:
             corrections = [
                 {
@@ -202,9 +275,13 @@ class MockGrammarChecker:
                 }
             ]
         self.corrections = [GrammarCorrection(**c) for c in corrections]
+        self.suggestions = [VocabSuggestion(**s) for s in suggestions or []]
         self.delay = delay
 
     async def check(self, utterance: str) -> list[GrammarCorrection]:
+        return (await self.check_full(utterance)).corrections
+
+    async def check_full(self, utterance: str) -> GrammarResult:
         if self.delay:
             await asyncio.sleep(self.delay)
-        return list(self.corrections)
+        return GrammarResult(corrections=list(self.corrections), suggestions=list(self.suggestions))
