@@ -1,0 +1,322 @@
+{
+ "source": {
+  "book": "fixture",
+  "chapters": [
+   "1"
+  ],
+  "note": "test fixture"
+ },
+ "roots": [
+  {
+   "id": "ego",
+   "root": "ego",
+   "meaning": "I, self",
+   "origin": "Latin",
+   "examples": [
+    "egoist"
+   ]
+  }
+ ],
+ "words": [
+  {
+   "id": "chai",
+   "word": "chai",
+   "pos": "noun",
+   "pronunciation": "",
+   "definition": "a sweet, milky tea cooked with spices",
+   "example": "The word chai came up in class.",
+   "rootId": null,
+   "family": [],
+   "synonyms": [],
+   "antonyms": [],
+   "theme": "personality",
+   "chapter": "WP-3",
+   "source": "kastu",
+   "difficulty": 1,
+   "tags": [
+    "test"
+   ],
+   "distractors": [
+    "a cold fruit drink",
+    "a kind of flatbread",
+    "a short afternoon nap"
+   ],
+   "someFutureField": 1
+  },
+  {
+   "id": "punctual",
+   "word": "punctual",
+   "pos": "adjective",
+   "pronunciation": "",
+   "definition": "arriving or doing things at the agreed time",
+   "example": "The word punctual came up in class.",
+   "rootId": null,
+   "family": [],
+   "synonyms": [],
+   "antonyms": [],
+   "theme": "personality",
+   "chapter": "WP-3",
+   "source": "kastu",
+   "difficulty": 1,
+   "tags": [
+    "test"
+   ],
+   "distractors": [
+    "talking very loudly",
+    "eating very slowly",
+    "feeling sleepy in the evening"
+   ],
+   "someFutureField": 1
+  },
+  {
+   "id": "reluctant",
+   "word": "reluctant",
+   "pos": "adjective",
+   "pronunciation": "",
+   "definition": "not keen to do something",
+   "example": "The word reluctant came up in class.",
+   "rootId": null,
+   "family": [],
+   "synonyms": [],
+   "antonyms": [],
+   "theme": "personality",
+   "chapter": "WP-3",
+   "source": "kastu",
+   "difficulty": 2,
+   "tags": [
+    "test"
+   ],
+   "distractors": [
+    "very happy to help",
+    "quick to get angry",
+    "easy to see through"
+   ],
+   "someFutureField": 1
+  },
+  {
+   "id": "frugal",
+   "word": "frugal",
+   "pos": "adjective",
+   "pronunciation": "",
+   "definition": "careful not to spend more money than needed",
+   "example": "The word frugal came up in class.",
+   "rootId": null,
+   "family": [],
+   "synonyms": [],
+   "antonyms": [],
+   "theme": "personality",
+   "chapter": "WP-3",
+   "source": "kastu",
+   "difficulty": 2,
+   "tags": [
+    "test"
+   ],
+   "distractors": [
+    "fond of bright colours",
+    "always in a hurry",
+    "unable to keep secrets"
+   ],
+   "someFutureField": 1
+  },
+  {
+   "id": "candid",
+   "word": "candid",
+   "pos": "adjective",
+   "pronunciation": "",
+   "definition": "honest and direct, even when it is awkward",
+   "example": "The word candid came up in class.",
+   "rootId": null,
+   "family": [],
+   "synonyms": [],
+   "antonyms": [],
+   "theme": "personality",
+   "chapter": "WP-3",
+   "source": "kastu",
+   "difficulty": 3,
+   "tags": [
+    "test"
+   ],
+   "distractors": [
+    "hidden from view",
+    "sweet to the taste",
+    "tired after a long day"
+   ],
+   "someFutureField": 1
+  },
+  {
+   "id": "meticulous",
+   "word": "meticulous",
+   "pos": "adjective",
+   "pronunciation": "",
+   "definition": "paying close attention to every small detail",
+   "example": "The word meticulous came up in class.",
+   "rootId": null,
+   "family": [],
+   "synonyms": [],
+   "antonyms": [],
+   "theme": "personality",
+   "chapter": "WP-3",
+   "source": "kastu",
+   "difficulty": 3,
+   "tags": [
+    "test"
+   ],
+   "distractors": [
+    "quick and careless",
+    "loud and cheerful",
+    "lazy about chores"
+   ],
+   "someFutureField": 1
+  },
+  {
+   "id": "egoist",
+   "word": "egoist",
+   "pos": "noun",
+   "pronunciation": "",
+   "definition": "someone who puts their own interests first",
+   "example": "The word egoist came up in class.",
+   "rootId": "ego",
+   "family": [],
+   "synonyms": [],
+   "antonyms": [],
+   "theme": "personality",
+   "chapter": "WP-3",
+   "source": "book",
+   "difficulty": 4,
+   "tags": [
+    "test"
+   ],
+   "distractors": [
+    "someone who fears crowds",
+    "a person who loves learning",
+    "someone who hates change"
+   ],
+   "someFutureField": 1
+  },
+  {
+   "id": "altruist",
+   "word": "altruist",
+   "pos": "noun",
+   "pronunciation": "",
+   "definition": "someone who cares about the good of others",
+   "example": "The word altruist came up in class.",
+   "rootId": null,
+   "family": [],
+   "synonyms": [],
+   "antonyms": [],
+   "theme": "personality",
+   "chapter": "WP-3",
+   "source": "book",
+   "difficulty": 4,
+   "tags": [
+    "test"
+   ],
+   "distractors": [
+    "someone who collects old coins",
+    "a person who avoids work",
+    "someone who lives alone"
+   ],
+   "someFutureField": 1
+  },
+  {
+   "id": "introvert",
+   "word": "introvert",
+   "pos": "noun",
+   "pronunciation": "",
+   "definition": "a person who recharges by spending time alone",
+   "example": "The word introvert came up in class.",
+   "rootId": null,
+   "family": [],
+   "synonyms": [],
+   "antonyms": [],
+   "theme": "personality",
+   "chapter": "WP-3",
+   "source": "book",
+   "difficulty": 4,
+   "tags": [
+    "test"
+   ],
+   "distractors": [
+    "a person who talks to crowds",
+    "someone who travels a lot",
+    "a person who sleeps late"
+   ],
+   "someFutureField": 1
+  },
+  {
+   "id": "misanthrope",
+   "word": "misanthrope",
+   "pos": "noun",
+   "pronunciation": "",
+   "definition": "a person who dislikes people in general",
+   "example": "The word misanthrope came up in class.",
+   "rootId": null,
+   "family": [],
+   "synonyms": [],
+   "antonyms": [],
+   "theme": "personality",
+   "chapter": "WP-3",
+   "source": "book",
+   "difficulty": 5,
+   "tags": [
+    "test"
+   ],
+   "distractors": [
+    "a person who loves animals",
+    "someone who studies stars",
+    "a person who fixes watches"
+   ],
+   "someFutureField": 1
+  },
+  {
+   "id": "ambivert",
+   "word": "ambivert",
+   "pos": "noun",
+   "pronunciation": "",
+   "definition": "someone who is comfortable both alone and in company",
+   "example": "The word ambivert came up in class.",
+   "rootId": null,
+   "family": [],
+   "synonyms": [],
+   "antonyms": [],
+   "theme": "personality",
+   "chapter": "WP-3",
+   "source": "book",
+   "difficulty": 5,
+   "tags": [
+    "test"
+   ],
+   "distractors": [
+    "someone who writes with both hands",
+    "a person who fears heights",
+    "someone who never changes plans"
+   ],
+   "someFutureField": 1
+  },
+  {
+   "id": "gregarious",
+   "word": "gregarious",
+   "pos": "adjective",
+   "pronunciation": "",
+   "definition": "fond of company and other people",
+   "example": "The word gregarious came up in class.",
+   "rootId": null,
+   "family": [],
+   "synonyms": [],
+   "antonyms": [],
+   "theme": "personality",
+   "chapter": "WP-3",
+   "source": "book",
+   "difficulty": 5,
+   "tags": [
+    "test"
+   ],
+   "distractors": [
+    "fond of sweet food",
+    "afraid of the dark",
+    "slow to make decisions"
+   ],
+   "someFutureField": 1
+  }
+ ]
+}

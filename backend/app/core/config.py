@@ -75,6 +75,17 @@ class Settings(BaseSettings):
     admin_days_cache_s: float = 60.0  # cache of persisted usage_daily docs for the overview
     admin_user_count_cache_s: float = 300.0  # cache of the users count() aggregation
 
+    # Learning app: content, plans and voice-session limits
+    content_dir: str = ""  # default: app/content/data
+    free_voice_seconds_per_day: int = 180  # free "taste" of the practice / scenario tutor
+    practice_voice_seconds: int = 480  # Pro practice tutor session length
+    scenario_voice_seconds: int = 300
+    assessment_voice_seconds: int = 90
+    pro_trial_days: int = 7
+    session_timer_interval_s: float = 15.0  # session_timer event cadence
+    public_api_url: str = ""  # base for MCP links; default: the request base URL
+    mcp_rate_limit_per_min: int = 60
+
     model_config = SettingsConfigDict(
         env_file=(".env", "../.env"),
         env_file_encoding="utf-8",
@@ -108,6 +119,12 @@ class Settings(BaseSettings):
     @property
     def use_mocks(self) -> bool:
         return self.environment == "test" or not self.groq_key_list
+
+    @property
+    def resolved_content_dir(self) -> str:
+        if self.content_dir:
+            return self.content_dir
+        return os.path.join(os.path.dirname(os.path.dirname(__file__)), "content", "data")
 
     @property
     def gcp_project(self) -> str:

@@ -16,7 +16,16 @@ from typing import Any
 
 from app.services.chunker import SentenceChunker, clean_for_speech, split_long
 from app.services.groq_pool import RateLimited, begin_call_stats
-from app.services.llm import FALLBACK_REPLY, GrammarChecker, GrammarCorrection, Message, ReplyLLM
+from app.services.llm import (
+    FALLBACK_REPLY,
+    GrammarChecker,
+    GrammarCorrection,
+    GrammarResult,
+    Message,
+    ReplyLLM,
+    VocabSuggestion,
+    check_full,
+)
 from app.services.stt import STTService
 from app.services.tts import TTSService
 
@@ -43,6 +52,7 @@ class TurnResult:
     transcript: str = ""
     reply: str = ""
     corrections: list[GrammarCorrection] = field(default_factory=list)
+    suggestions: list[VocabSuggestion] = field(default_factory=list)
     metrics: dict[str, Any] = field(default_factory=dict)
     interrupted: bool = False
     tts_fallbacks: int = 0  # sentences sent as text because TTS failed
@@ -72,6 +82,7 @@ class Turn:
         self._first_audio_ms: int | None = None
         self._tts_fallbacks = 0
         self._sem = asyncio.Semaphore(max(1, self.opts.tts_concurrency))
+        self._suggestions: list[VocabSuggestion] = []
 
     # ------------------------------------------------------------------ helpers
     def _ms(self) -> int:
@@ -130,13 +141,128 @@ class Turn:
 
     async def _run_grammar(self, transcript: str, metrics: dict[str, Any]) -> list[GrammarCorrection]:
         try:
-            corrections = await self.grammar.check(transcript)
+            result = await check_full(self.grammar, transcript)
         except Exception as e:
             logger.warning("Grammar check failed: %s", type(e).__name__)
-            corrections = []
+            result = GrammarResult()
         metrics["grammarMs"] = self._ms()
-        await self.emit({"type": "suggestion", "corrections": [c.model_dump() for c in corrections]})
-        return corrections
+        self._suggestions = result.suggestions
+        await self.emit(
+            {
+                "type": "suggestion",
+                "corrections": [c.model_dump() for c in result.corrections],
+                "suggestions": [x.model_dump() for x in result.suggestions],
+            }
+        )
+        return result.corrections
+
+    async def _reply_phase(
+        self, messages: list[Message] | None, metrics: dict[str, Any], text: str | None = None
+    ) -> tuple[str, bool]:
+        """Stream the reply (or speak ``text``) sentence by sentence through TTS, then ``audio_end``.
+        Returns (full reply, whether the canned fallback was used)."""
+        queue: asyncio.Queue[tuple[str, asyncio.Task[bytes]] | None] = asyncio.Queue()
+        self._worker = asyncio.create_task(self._tts_worker(queue))
+        chunker = SentenceChunker(max_chars=self.opts.max_tts_chars)
+        sentences: list[str] = []
+
+        pending: list[str] = []  # sentences waiting to be packed into one TTS call
+
+        def flush_pending() -> None:
+            if pending:
+                self._enqueue_tts(queue, " ".join(pending))
+                pending.clear()
+
+        async def on_sentence(s: str) -> None:
+            sentences.append(s)
+            await self.emit({"type": "agent_text", "text": s, "isFinal": False})
+            if not self.opts.per_sentence_tts:
+                return
+            if not self.opts.batch_tts or len(sentences) == 1:
+                self._enqueue_tts(queue, s)
+                return
+            if pending and len(" ".join([*pending, s])) > self.opts.max_tts_chars:
+                flush_pending()
+            pending.append(s)
+
+        reply_fallback = False
+        if text is not None:
+            for s in chunker.feed(text):
+                await on_sentence(s)
+            for s in chunker.flush():
+                await on_sentence(s)
+        else:
+            got_token = False
+            try:
+                async for delta in self.llm.stream_reply(messages or []):
+                    if not got_token:
+                        got_token = True
+                        metrics["llmFirstTokenMs"] = self._ms()
+                    for s in chunker.feed(delta):
+                        await on_sentence(s)
+                for s in chunker.flush():
+                    await on_sentence(s)
+            except Exception as e:
+                logger.warning("Reply LLM failed: %s", type(e).__name__)
+                for s in chunker.flush():
+                    await on_sentence(s)
+                if not sentences:
+                    reply_fallback = True
+                    await on_sentence(FALLBACK_REPLY)
+
+        if not sentences:  # model returned nothing
+            reply_fallback = True
+            await on_sentence(FALLBACK_REPLY)
+        flush_pending()
+        reply = " ".join(sentences)
+        if not self.opts.per_sentence_tts:
+            for part in split_long(clean_for_speech(reply), self.opts.max_tts_chars):
+                self._enqueue_tts(queue, part)
+        await self.emit({"type": "agent_text", "text": reply, "isFinal": True})
+
+        queue.put_nowait(None)
+        await asyncio.wait([self._worker])
+        if not self._worker.cancelled() and (exc := self._worker.exception()) is not None:
+            raise exc
+        await self.emit({"type": "audio_end"})
+        return reply, reply_fallback
+
+    def _cleanup_tasks(self) -> None:
+        for t in self._tts_tasks:
+            t.cancel()
+        if self._worker is not None and not self._worker.done():
+            self._worker.cancel()
+
+    async def speak(
+        self,
+        system_prompt: str,
+        history: list[Message],
+        instruction: str | None = None,
+        text: str | None = None,
+    ) -> TurnResult:
+        """A tutor turn with no learner input: speak ``text`` as is, or generate a reply to
+        ``instruction`` (a stage direction sent as the user message). Ends with ``voice_state IDLE``."""
+        self._t0 = time.perf_counter()
+        metrics: dict[str, Any] = {"llmFirstTokenMs": None, "firstAudioMs": None}
+        try:
+            messages: list[Message] | None = None
+            if text is None:
+                messages = [{"role": "system", "content": system_prompt}]
+                messages += history[-self.opts.history_messages :]
+                messages.append({"role": "user", "content": instruction or "Please begin."})
+            reply, reply_fallback = await self._reply_phase(messages, metrics, text=text)
+            metrics["firstAudioMs"] = self._first_audio_ms
+            await self.emit({"type": "voice_state", "state": "IDLE"})
+            return TurnResult(
+                ok=True,
+                reply=reply,
+                metrics=metrics,
+                interrupted=self._interrupted,
+                tts_fallbacks=self._tts_fallbacks,
+                reply_fallback=reply_fallback,
+            )
+        finally:
+            self._cleanup_tasks()
 
     # ------------------------------------------------------------------ main
     async def run(
@@ -194,67 +320,10 @@ class Turn:
                 await asyncio.wait([grammar_task])
 
             # ---- reply stream -> sentences -> TTS
-            queue: asyncio.Queue[tuple[str, asyncio.Task[bytes]] | None] = asyncio.Queue()
-            self._worker = asyncio.create_task(self._tts_worker(queue))
-            chunker = SentenceChunker(max_chars=self.opts.max_tts_chars)
-            sentences: list[str] = []
-
-            pending: list[str] = []  # sentences waiting to be packed into one TTS call
-
-            def flush_pending() -> None:
-                if pending:
-                    self._enqueue_tts(queue, " ".join(pending))
-                    pending.clear()
-
-            async def on_sentence(s: str) -> None:
-                sentences.append(s)
-                await self.emit({"type": "agent_text", "text": s, "isFinal": False})
-                if not self.opts.per_sentence_tts:
-                    return
-                if not self.opts.batch_tts or len(sentences) == 1:
-                    self._enqueue_tts(queue, s)
-                    return
-                if pending and len(" ".join([*pending, s])) > self.opts.max_tts_chars:
-                    flush_pending()
-                pending.append(s)
-
             messages: list[Message] = [{"role": "system", "content": system_prompt}]
             messages += history[-self.opts.history_messages :]
             messages.append({"role": "user", "content": transcript})
-            got_token = False
-            reply_fallback = False
-            try:
-                async for delta in self.llm.stream_reply(messages):
-                    if not got_token:
-                        got_token = True
-                        metrics["llmFirstTokenMs"] = self._ms()
-                    for s in chunker.feed(delta):
-                        await on_sentence(s)
-                for s in chunker.flush():
-                    await on_sentence(s)
-            except Exception as e:
-                logger.warning("Reply LLM failed: %s", type(e).__name__)
-                for s in chunker.flush():
-                    await on_sentence(s)
-                if not sentences:
-                    reply_fallback = True
-                    await on_sentence(FALLBACK_REPLY)
-
-            if not sentences:  # model returned nothing
-                reply_fallback = True
-                await on_sentence(FALLBACK_REPLY)
-            flush_pending()
-            reply = " ".join(sentences)
-            if not self.opts.per_sentence_tts:
-                for part in split_long(clean_for_speech(reply), self.opts.max_tts_chars):
-                    self._enqueue_tts(queue, part)
-            await self.emit({"type": "agent_text", "text": reply, "isFinal": True})
-
-            queue.put_nowait(None)
-            await asyncio.wait([self._worker])
-            if not self._worker.cancelled() and (exc := self._worker.exception()) is not None:
-                raise exc
-            await self.emit({"type": "audio_end"})
+            reply, reply_fallback = await self._reply_phase(messages, metrics)
 
             corrections: list[GrammarCorrection] = []
             done, _ = await asyncio.wait([grammar_task])
@@ -271,15 +340,13 @@ class Turn:
                 transcript=transcript,
                 reply=reply,
                 corrections=corrections,
+                suggestions=self._suggestions,
                 metrics=metrics,
                 interrupted=self._interrupted,
                 tts_fallbacks=self._tts_fallbacks,
                 reply_fallback=reply_fallback,
             )
         finally:
-            for t in self._tts_tasks:
-                t.cancel()
-            if self._worker is not None and not self._worker.done():
-                self._worker.cancel()
+            self._cleanup_tasks()
             if grammar_task is not None and not grammar_task.done():
                 grammar_task.cancel()

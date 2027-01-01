@@ -5,7 +5,9 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass, field
 
+from app.content.loader import ContentLibrary
 from app.core.config import Settings
+from app.services.docstore import DocStore, MemoryDocStore, build_docstore
 from app.services.groq_pool import GroqClient, KeyPool
 from app.services.llm import (
     GrammarChecker,
@@ -19,6 +21,7 @@ from app.services.metrics import TurnMetricsStore
 from app.services.storage import Repository, build_repository
 from app.services.stt import GroqWhisperSTT, MockSTT, STTService
 from app.services.tts import GroqTTS, MockTTS, TTSService
+from app.services.tutor import GroqTutor, MockTutor, TutorLLM
 from app.services.usage import UsageRecorder
 
 logger = logging.getLogger(__name__)
@@ -36,6 +39,13 @@ class Services:
     groq: GroqClient | None = None
     metrics: TurnMetricsStore = field(default_factory=TurnMetricsStore)
     usage: UsageRecorder = field(default_factory=UsageRecorder)
+    docs: DocStore = field(default_factory=MemoryDocStore)
+    content: ContentLibrary = field(default_factory=ContentLibrary)
+    tutor: TutorLLM = field(default_factory=MockTutor)
+
+    def __post_init__(self) -> None:
+        if not self.content.loaded:
+            self.content = ContentLibrary.load(self.settings.resolved_content_dir)
 
     @property
     def mode(self) -> str:
@@ -62,6 +72,7 @@ def build_groq_services(
 
 def build_services(settings: Settings, repo: Repository | None = None) -> Services:
     repo = repo or build_repository(settings)
+    docs = build_docstore(repo)
     usage = UsageRecorder()
     if settings.use_mocks:
         logger.info("Groq disabled (no keys or ENVIRONMENT=test): using mock AI services")
@@ -73,6 +84,7 @@ def build_services(settings: Settings, repo: Repository | None = None) -> Servic
             grammar=MockGrammarChecker(),
             tts=MockTTS(),
             usage=usage,
+            docs=docs,
         )
     pool = KeyPool(settings.groq_key_list, default_cooldown=settings.groq_default_cooldown_s)
     client = GroqClient(
@@ -94,4 +106,8 @@ def build_services(settings: Settings, repo: Repository | None = None) -> Servic
         pool=pool,
         groq=client,
         usage=usage,
+        docs=docs,
+        tutor=GroqTutor(
+            client, settings.groq_grammar_model, reasoning_effort=settings.groq_grammar_reasoning_effort
+        ),
     )
