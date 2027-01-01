@@ -1,0 +1,479 @@
+{
+  "source": {
+    "book": "Practice Makes Perfect: English Conversation (Jean Yates)",
+    "chapters": ["1", "2", "3", "4", "5", "6"],
+    "note": "The choice of conversation functions, phrases and structures follows chapters 1-6 of the book. Chapter 2 is split into two lessons. Every summary, explanation, example, dialogue and exercise here is original."
+  },
+  "lessons": [
+    {
+      "id": "introductions",
+      "title": "Introducing yourself and others",
+      "function": "introductions",
+      "chapter": "EC-1",
+      "difficulty": 1,
+      "summary": "Say who you are, introduce the people around you, and ask the easy first questions that get a conversation started. You'll also practise the short 'Yes, I am' answers that make you sound confident.",
+      "keyPhrases": [
+        {"id": "intro-nice-to-meet", "phrase": "Nice to meet you.", "use": "the moment you have just been introduced to someone for the first time", "register": "neutral", "example": "Hi, I'm Priya from the design team. Nice to meet you."},
+        {"id": "intro-nice-meeting", "phrase": "It was nice meeting you.", "use": "when you are saying goodbye to someone you only met today", "register": "neutral", "example": "I have to catch my cab now. It was nice meeting you, Karthik."},
+        {"id": "intro-hi-im", "phrase": "Hi, I'm ...", "use": "to give your own name in a relaxed, everyday way", "register": "casual", "example": "Hi, I'm Dev. I just moved into the flat upstairs."},
+        {"id": "intro-may-i-introduce", "phrase": "May I introduce myself?", "use": "to offer your name formally, for example to a senior guest at a conference", "register": "formal", "example": "Excuse me, sir, may I introduce myself? I'm Ananya Iyer from the Chennai office."},
+        {"id": "intro-this-is", "phrase": "This is ..., my ...", "use": "to present one person to another person standing with you, and say how you know them", "register": "neutral", "example": "Ma, this is Joel, my project partner from college."},
+        {"id": "intro-like-you-to-meet", "phrase": "I'd like you to meet ...", "use": "to introduce someone politely, a little more formally than a plain 'this is'", "register": "formal", "example": "Mr. Shah, I'd like you to meet our new finance head, Ritu Malhotra."},
+        {"id": "intro-have-you-met", "phrase": "Have you two met?", "use": "to check whether two people you are with already know each other", "register": "neutral", "example": "Aisha, Vivek, have you two met? You both went to NIT Trichy."},
+        {"id": "intro-what-do-you-do", "phrase": "What do you do?", "use": "to ask about someone's job or main occupation", "register": "neutral", "example": "So, what do you do? I'm a pharmacist at Ruby Hall."},
+        {"id": "intro-tell-me-about", "phrase": "Tell me a bit about yourself.", "use": "to let someone choose what to share about their life instead of asking many direct questions", "register": "neutral", "example": "Welcome aboard! Tell me a bit about yourself."},
+        {"id": "intro-you-must-be", "phrase": "You must be ...", "use": "to guess the name of a person you were expecting to meet", "register": "neutral", "example": "You must be Neha. Sunil said you'd be at the gate."},
+        {"id": "intro-right-tag", "phrase": "..., right?", "use": "to check informally that a fact you believe about someone is true", "register": "casual", "example": "You're from Nagpur, right?"},
+        {"id": "intro-looking-forward", "phrase": "I'm looking forward to working with you.", "use": "to tell a new colleague you're happy about the work you will do together", "register": "neutral", "example": "Thanks for the warm welcome. I'm looking forward to working with you all."}
+      ],
+      "structures": [
+        {"pattern": "I'm + name / My name is + name", "explanation": "Start with your name, then add one useful detail such as your role or where you're from. 'I'm' is relaxed; 'My name is' is a touch more formal.", "examples": ["I'm Rahul, the new data analyst.", "My name is Farah Sheikh, and I'll be handling your account."]},
+        {"pattern": "This is + name (+ , my + relationship) / These are + names", "explanation": "Use 'this is' for one person and 'these are' for two or more. Adding the relationship helps the other person start talking.", "examples": ["This is Arjun, my manager.", "These are my roommates, Kabir and Sid."]},
+        {"pattern": "What do you do? - I'm a/an + job / I'm the + unique title / I work at + place", "explanation": "Use 'a' or 'an' for a job many people have, and 'the' when only one person holds that title. 'I work at/for' gives the place instead.", "examples": ["I'm an electrical engineer.", "I'm the principal of the school.", "I work at a bank in Camp."]},
+        {"pattern": "Short answers: Yes, I am. / No, I'm not. / Yes, I do. / No, I don't.", "explanation": "Reply with the same helping verb used in the question. Don't contract a 'yes' answer: say 'Yes, I am', never 'Yes, I'm'.", "examples": ["Are you the new intern? - Yes, I am.", "Do you live nearby? - No, I don't. I live in Wakad."]},
+        {"pattern": "look forward to + verb-ing / can't wait to + verb", "explanation": "Both show you're happy about something coming up. After 'look forward to', the verb takes -ing because 'to' is a preposition here.", "examples": ["I'm looking forward to meeting your parents.", "I can't wait to start."]}
+      ],
+      "dialogue": [
+        {"speaker": "Sneha", "line": "Rahul, come, let me introduce you to the team. Farhan, this is Rahul Deshmukh. He's joining us as a data analyst from today."},
+        {"speaker": "Farhan", "line": "Hi Rahul, nice to meet you. I'm Farhan. I look after the reporting dashboards."},
+        {"speaker": "Rahul", "line": "Nice to meet you too. Sneha told me you built the sales dashboard."},
+        {"speaker": "Farhan", "line": "Guilty! So you're the one from Nagpur she mentioned, right?"},
+        {"speaker": "Rahul", "line": "That's right. I studied in Nagpur, then worked in Bengaluru for two years."},
+        {"speaker": "Farhan", "line": "What made you move to Pune?"},
+        {"speaker": "Rahul", "line": "Mostly the role, honestly. And my sister lives in Kothrud, so it's nice to be close to family."},
+        {"speaker": "Sneha", "line": "Farhan, have you met Meera yet? She's our new intern from Symbiosis."},
+        {"speaker": "Farhan", "line": "Not yet, I'll say hello at lunch. Rahul, want to join us? We usually go down to the canteen at one."},
+        {"speaker": "Rahul", "line": "I'd love to. Thanks, I'm really looking forward to working with you all."}
+      ],
+      "commonMistakes": [
+        {"wrong": "What is your good name?", "right": "May I know your name? / What's your name?", "why": "'Good name' is a translation of 'shubh naam'. It's warm at home, but in interviews or with international colleagues it sounds odd."},
+        {"wrong": "Myself Rahul, from Nagpur.", "right": "I'm Rahul, from Nagpur.", "why": "'Myself' can't replace 'I am'. It only works when the subject is already there, as in 'I made it myself'."},
+        {"wrong": "I am having two brothers.", "right": "I have two brothers.", "why": "When 'have' means owning or being related, it doesn't take -ing. Keep 'having' for actions: 'I'm having lunch.'"},
+        {"wrong": "I did my engineering from VIT.", "right": "I studied engineering at VIT.", "why": "You study at a college. 'From' works with the degree itself: 'I have a degree from VIT.'"},
+        {"wrong": "Nice meeting you. (said while first shaking hands)", "right": "Nice to meet you.", "why": "'Nice to meet you' is the greeting. 'It was nice meeting you' is how you close the conversation when you leave."}
+      ],
+      "speakingPrompts": [
+        "Introduce yourself in 30 seconds as you would on the first day of a new job: name, background and one thing you enjoy.",
+        "You're at a cousin's birthday party with your college friend. Introduce your friend to your aunt and say how you know each other.",
+        "Someone at a conference asks, 'So, what do you do?' Answer, then ask them the same question back.",
+        "Your new flatmate says, 'Tell me a bit about yourself.' Give a relaxed answer with at least three details.",
+        "End a conversation with someone you just met at a networking event, and say something friendly about seeing them again."
+      ],
+      "exercises": [
+        {"id": "introductions-ex1", "type": "mcq", "question": "Your manager walks up with a new colleague. What is the most natural way for the manager to introduce her?", "options": ["This is Anjali. She's joining our design team.", "Here is Anjali, join our design team.", "She is Anjali, meet.", "Myself Anjali, design team."], "answer": 0, "explanation": "'This is + name' followed by one detail is the standard way to introduce someone."},
+        {"id": "introductions-ex2", "type": "fill", "sentence": "Hi, ___ Karthik. I work in the finance team.", "answer": "I'm", "accept": ["I'm", "I am"], "explanation": "Give your name with 'I'm' (or 'I am'), not 'myself'."},
+        {"id": "introductions-ex3", "type": "mcq", "question": "Someone asks, 'Are you the new intern?' You are. Which short answer is correct?", "options": ["Yes, I'm.", "Yes, I do.", "Yes, I am.", "Yes, I'm being."], "answer": 2, "explanation": "The question uses 'are', so the answer uses 'am'. Positive short answers are never contracted."},
+        {"id": "introductions-ex4", "type": "mcq", "question": "What does 'What do you do?' usually ask about?", "options": ["Your plans for this weekend", "Your job or occupation", "What you are doing right now", "Your favourite hobby"], "answer": 1, "explanation": "Without a time or place added, 'What do you do?' means 'What is your job?'"},
+        {"id": "introductions-ex5", "type": "fill", "sentence": "I'm really looking forward to ___ with you. (work)", "answer": "working", "accept": ["working"], "explanation": "After 'look forward to', use the -ing form of the verb."},
+        {"id": "introductions-ex6", "type": "mcq", "question": "You're leaving a networking event after chatting with someone for the first time. What do you say?", "options": ["Myself leaving now.", "It was nice meeting you.", "What is your good name?", "Have you two met?"], "answer": 1, "explanation": "'It was nice meeting you' is the usual way to end a first conversation."},
+        {"id": "introductions-ex7", "type": "fill", "sentence": "She's ___ head of HR here, so she'll sign your offer letter.", "answer": "the", "accept": ["the"], "explanation": "There's only one head of HR, so use 'the' rather than 'a'."},
+        {"id": "introductions-ex8", "type": "mcq", "question": "Which sentence is correct?", "options": ["I am having a sister in Chennai.", "I have a sister in Chennai.", "I am have a sister in Chennai.", "I having a sister in Chennai."], "answer": 1, "explanation": "'Have' for family and possessions stays in the simple form: 'I have'."}
+      ],
+      "tags": ["social", "professional", "first-meeting"]
+    },
+    {
+      "id": "likes-dislikes",
+      "title": "Talking about likes and dislikes",
+      "function": "likes-dislikes",
+      "chapter": "EC-2",
+      "difficulty": 1,
+      "summary": "Say what you enjoy and what you can't stand, find things in common with someone, and accept or turn down casual plans. These are the phrases that turn a polite chat into a friendly one.",
+      "keyPhrases": [
+        {"id": "likes-big-fan", "phrase": "I'm a big fan of ...", "use": "to say you really enjoy a kind of thing, such as a sport, a band or a cuisine", "register": "neutral", "example": "I'm a big fan of Chettinad food. The spicier, the better."},
+        {"id": "likes-not-big-fan", "phrase": "I'm not a big fan of ...", "use": "to say gently, without sounding rude, that you don't much like something", "register": "neutral", "example": "I'm not a big fan of early mornings, to be honest."},
+        {"id": "likes-cant-stand", "phrase": "I can't stand ...", "use": "to say strongly that you hate something", "register": "casual", "example": "I can't stand people who play music on speaker in the metro."},
+        {"id": "likes-really-into", "phrase": "I'm really into ...", "use": "to say informally that a hobby has become a big interest for you lately", "register": "casual", "example": "I'm really into bouldering these days. I go every Sunday."},
+        {"id": "likes-what-do-you-like", "phrase": "What do you like to do on weekends?", "use": "to ask someone about their hobbies and free-time activities", "register": "neutral", "example": "So, what do you like to do on weekends? I mostly sleep!"},
+        {"id": "likes-up-for", "phrase": "Are you up for ...?", "use": "to ask a friend casually whether they want to do an activity", "register": "casual", "example": "Are you up for a quick game of badminton after work?"},
+        {"id": "likes-dont-feel-like", "phrase": "I don't really feel like it.", "use": "to say you're not in the mood for an activity right now", "register": "casual", "example": "Thanks, but I don't really feel like going out tonight. Long day."},
+        {"id": "likes-id-love-to", "phrase": "I'd love to!", "use": "to accept an invitation warmly", "register": "neutral", "example": "Dinner at your place on Saturday? I'd love to!"},
+        {"id": "likes-prefer", "phrase": "I prefer ... to ...", "use": "to compare two options and say which one you like more", "register": "neutral", "example": "I prefer trains to flights for short trips."},
+        {"id": "likes-me-too", "phrase": "Me too.", "use": "to agree when someone says something positive about what they like or do", "register": "casual", "example": "I love the rain in Mumbai. - Me too."},
+        {"id": "likes-me-neither", "phrase": "Me neither.", "use": "to agree with a negative sentence, for example when someone says they don't like something", "register": "casual", "example": "I don't like crowded malls. - Me neither."},
+        {"id": "likes-in-common", "phrase": "We have a lot in common.", "use": "to point out that you and someone share many interests", "register": "neutral", "example": "You play chess and you love Ghibli films? We have a lot in common."},
+        {"id": "likes-grab-a-bite", "phrase": "Shall we grab a bite?", "use": "to suggest getting some food quickly and informally", "register": "casual", "example": "I'm starving. Shall we grab a bite before the movie?"}
+      ],
+      "structures": [
+        {"pattern": "like / love / enjoy / hate + verb-ing", "explanation": "After these verbs, an -ing form names the activity. 'Like to + verb' is also fine, but 'enjoy' always takes -ing.", "examples": ["I love trekking in the Sahyadris.", "She enjoys cooking for friends."]},
+        {"pattern": "Do you like ...? vs Would you like ...?", "explanation": "'Do you like' asks about general taste. 'Would you like' is a polite offer or invitation for now.", "examples": ["Do you like filter coffee? - Yes, I love it.", "Would you like some coffee? - Yes, please."]},
+        {"pattern": "prefer + X + to + Y / would rather + verb + than + verb", "explanation": "Use 'prefer ... to' with nouns or -ing forms. Use 'would rather' with the base verb. Don't use 'than' after 'prefer'.", "examples": ["I prefer chai to coffee.", "I'd rather walk than wait for an auto."]},
+        {"pattern": "Agreeing: Me too / So do I (positive) - Me neither / Neither do I (negative)", "explanation": "Match the agreement to the other person's sentence. If their sentence is negative, use 'neither'.", "examples": ["I like jazz. - So do I.", "I can't dance. - Neither can I."]}
+      ],
+      "dialogue": [
+        {"speaker": "Ishita", "line": "Hi, you must be Tanvi! The broker said you'd come by at six. I'm Ishita."},
+        {"speaker": "Tanvi", "line": "Hi! Sorry I'm late, the traffic on Outer Ring Road was crazy. Nice to meet you."},
+        {"speaker": "Ishita", "line": "No worries. So tell me, are you a morning person or a night owl?"},
+        {"speaker": "Tanvi", "line": "Night owl, totally. I'm not a big fan of early alarms. What about you?"},
+        {"speaker": "Ishita", "line": "The opposite. I go for a run at six, but I'm quiet about it, I promise."},
+        {"speaker": "Tanvi", "line": "That's fine, I can sleep through anything. Do you cook?"},
+        {"speaker": "Ishita", "line": "I love cooking, actually. Mostly Kerala food. I can't stand ordering in every day."},
+        {"speaker": "Tanvi", "line": "Me neither! I'm really into baking, so we could split the kitchen."},
+        {"speaker": "Ishita", "line": "Perfect. Fair warning, I'm a huge fan of old Hindi songs. You'll hear Kishore Kumar on Sundays."},
+        {"speaker": "Tanvi", "line": "Honestly, I'd prefer that to my last flatmate's heavy metal."},
+        {"speaker": "Ishita", "line": "Ha! Are you up for grabbing a bite downstairs? There's a good dosa place."},
+        {"speaker": "Tanvi", "line": "I'd love to. I'm starving."}
+      ],
+      "commonMistakes": [
+        {"wrong": "I am liking this new cafe.", "right": "I like this new cafe.", "why": "'Like', 'love' and 'prefer' describe feelings, not actions, so they normally stay in the simple form."},
+        {"wrong": "I like very much cricket.", "right": "I like cricket very much. / I really like cricket.", "why": "'Very much' goes after the thing you like, not between the verb and its object."},
+        {"wrong": "I prefer tea than coffee.", "right": "I prefer tea to coffee. / I'd rather have tea than coffee.", "why": "'Prefer' pairs with 'to'. 'Than' belongs with 'would rather'."},
+        {"wrong": "Me also.", "right": "Me too.", "why": "'Me too' is the fixed short reply. 'Also' goes inside a full sentence: 'I also like it.'"},
+        {"wrong": "I am not interested to watch it.", "right": "I'm not interested in watching it.", "why": "'Interested' is followed by 'in' and then an -ing form."},
+        {"wrong": "I enjoyed a lot at the party.", "right": "I really enjoyed the party. / I enjoyed myself a lot.", "why": "'Enjoy' needs an object: the thing you enjoyed, or 'myself'."}
+      ],
+      "speakingPrompts": [
+        "Tell a new friend three things you love doing on weekends and one thing you can't stand.",
+        "Compare two cities you know. Say which one you prefer and why.",
+        "A colleague invites you to a Saturday trek. Accept warmly, then ask one question about the plan.",
+        "A friend asks if you're up for a late movie tonight, but you're tired. Turn it down kindly and suggest another day.",
+        "Find three things you have in common with the tutor by asking about food, music and travel."
+      ],
+      "exercises": [
+        {"id": "likes-dislikes-ex1", "type": "mcq", "question": "Your friend says, 'I don't like horror films.' You feel the same. What do you say?", "options": ["Me too.", "Me neither.", "Me also.", "So do I."], "answer": 1, "explanation": "Her sentence is negative, so you agree with 'Me neither' (or 'Neither do I')."},
+        {"id": "likes-dislikes-ex2", "type": "fill", "sentence": "I prefer tea ___ coffee.", "answer": "to", "accept": ["to"], "explanation": "'Prefer' takes 'to' between the two choices."},
+        {"id": "likes-dislikes-ex3", "type": "mcq", "question": "Which sentence is correct?", "options": ["I am liking this cafe a lot.", "I like very much this cafe.", "I really like this cafe.", "I like this cafe very much much."], "answer": 2, "explanation": "'Like' stays in the simple form, and 'really' goes before the verb."},
+        {"id": "likes-dislikes-ex4", "type": "fill", "sentence": "I'm not interested ___ watching the match tonight.", "answer": "in", "accept": ["in"], "explanation": "The pattern is 'interested in + verb-ing'."},
+        {"id": "likes-dislikes-ex5", "type": "mcq", "question": "A colleague asks, 'Are you up for a movie on Friday?' What is she asking?", "options": ["Whether you'll be awake on Friday", "Whether you want to go to a movie", "Whether you've already seen the movie", "Whether you can book the tickets"], "answer": 1, "explanation": "'Be up for something' means to want to do it."},
+        {"id": "likes-dislikes-ex6", "type": "fill", "sentence": "I really enjoy ___ for my friends. (cook)", "answer": "cooking", "accept": ["cooking"], "explanation": "'Enjoy' is always followed by the -ing form."},
+        {"id": "likes-dislikes-ex7", "type": "mcq", "question": "Which is the strongest way to say you dislike something?", "options": ["I'm not a big fan of it.", "It's not really my thing.", "I can't stand it.", "I don't mind it."], "answer": 2, "explanation": "'I can't stand it' means you really hate it. The others are much softer, and 'I don't mind it' is actually positive."}
+      ],
+      "tags": ["social", "casual", "small-talk"]
+    },
+    {
+      "id": "opinions",
+      "title": "Giving and asking for opinions",
+      "function": "opinions",
+      "chapter": "EC-2",
+      "difficulty": 3,
+      "summary": "Ask people what they think, give your own view with reasons, and agree or disagree without starting a fight. Useful for group discussions, team meetings and interviews.",
+      "keyPhrases": [
+        {"id": "op-what-do-you-think", "phrase": "What do you think of ...?", "use": "to ask someone for their view on one particular thing", "register": "neutral", "example": "What do you think of the new attendance rule?"},
+        {"id": "op-in-my-opinion", "phrase": "In my opinion, ...", "use": "to give your view in a clear, neutral way, for example in a group discussion", "register": "formal", "example": "In my opinion, the metro fare is fair for the distance covered."},
+        {"id": "op-if-you-ask-me", "phrase": "If you ask me, ...", "use": "to offer your personal view casually, often when nobody has asked you directly", "register": "casual", "example": "If you ask me, the match was decided by that one dropped catch."},
+        {"id": "op-way-i-see-it", "phrase": "The way I see it, ...", "use": "to begin explaining how you personally understand a situation", "register": "neutral", "example": "The way I see it, we have two choices: cut costs or raise the fee."},
+        {"id": "op-to-be-honest", "phrase": "To be honest, ...", "use": "to introduce a view the listener may not want to hear", "register": "neutral", "example": "To be honest, I don't think the poster design is ready yet."},
+        {"id": "op-completely-agree", "phrase": "I completely agree.", "use": "to show full agreement with what someone just said", "register": "neutral", "example": "We need more practice before the finals. - I completely agree."},
+        {"id": "op-see-your-point", "phrase": "I see your point, but ...", "use": "to show you understand someone's view just before you disagree with it", "register": "neutral", "example": "I see your point, but a cheaper venue would be too far for most students."},
+        {"id": "op-not-sure-agree", "phrase": "I'm not sure I agree.", "use": "to disagree softly and politely, without giving your counter-argument yet", "register": "neutral", "example": "You think online classes are just as good? I'm not sure I agree."},
+        {"id": "op-fair-point", "phrase": "That's a fair point.", "use": "to admit that the other person has said something reasonable", "register": "neutral", "example": "That's a fair point. I hadn't thought about the monsoon."},
+        {"id": "op-plus", "phrase": "Plus, ...", "use": "to add one more reason that supports what you've just said", "register": "casual", "example": "The hostel is cheap. Plus, it's five minutes from the library."},
+        {"id": "op-building-on", "phrase": "Building on what ... said, ...", "use": "to add to another speaker's point in a discussion", "register": "formal", "example": "Building on what Neha said, we could also ask alumni to sponsor prizes."},
+        {"id": "op-come-on", "phrase": "Come on, ...", "use": "to tell a friend, in a light way, that they're exaggerating", "register": "casual", "example": "Come on, the exam wasn't that hard!"}
+      ],
+      "structures": [
+        {"pattern": "In my opinion / If you ask me / The way I see it + full sentence", "explanation": "These openers signal that what follows is your view, not a fact. Pick 'in my opinion' for formal settings and 'if you ask me' with friends.", "examples": ["In my opinion, the city needs more buses, not more flyovers.", "If you ask me, the sequel was better."]},
+        {"pattern": "What do you think of + noun? / How do you feel about + noun or verb-ing?", "explanation": "Both invite an opinion. 'How do you feel about' is slightly softer and works well for plans and changes.", "examples": ["What do you think of the new canteen menu?", "How do you feel about working Saturdays?"]},
+        {"pattern": "I see your point, but + your view", "explanation": "First show you've listened, then disagree. It keeps the discussion friendly and makes people more open to your point.", "examples": ["I see your point, but the deadline is too tight.", "That's fair, but students also need a break."]},
+        {"pattern": "First of all, ... Plus / Also, ... Not to mention ...", "explanation": "List your reasons in order. 'Not to mention' adds a final point that you think is obvious or especially strong.", "examples": ["First of all, it's cheaper. Plus, it's closer. Not to mention the food is better."]},
+        {"pattern": "agree with + person / agree on + topic / agree to + plan", "explanation": "The preposition changes with what comes after 'agree'. Note that 'agree' is a verb, so there is no 'am' before it.", "examples": ["I agree with Rohan.", "We agreed on a date.", "The principal agreed to the plan."]}
+      ],
+      "dialogue": [
+        {"speaker": "Aditya", "line": "Okay, we need to decide today. What do you think of getting a stand-up comedian for the closing night?"},
+        {"speaker": "Neha", "line": "To be honest, I'm not sure that's the best use of the budget. Last year's comedian took nearly half of it."},
+        {"speaker": "Sameer", "line": "I see your point, but closing night is what people remember. Plus, ticket sales went up last year."},
+        {"speaker": "Neha", "line": "That's a fair point. But the way I see it, a local band would fill the ground for a third of the price."},
+        {"speaker": "Aditya", "line": "The sponsors want a big name, though. Something they can put on the posters."},
+        {"speaker": "Sameer", "line": "Exactly. If you ask me, we book the comedian and cut the decoration budget."},
+        {"speaker": "Neha", "line": "Come on, Sameer, the decorations are already ordered! We can't cancel them now."},
+        {"speaker": "Aditya", "line": "Building on what Neha said, what if we have the band on Saturday and the comedian for a shorter slot?"},
+        {"speaker": "Neha", "line": "I completely agree. The sponsors are happy and we don't go broke."},
+        {"speaker": "Sameer", "line": "Fine, I'm in. It's a fair compromise."}
+      ],
+      "commonMistakes": [
+        {"wrong": "According to me, the rule is unfair.", "right": "In my opinion, the rule is unfair. / I think the rule is unfair.", "why": "'According to' points to another source, like 'according to the report'. For your own view, use 'in my opinion' or 'I think'."},
+        {"wrong": "I am agree with you.", "right": "I agree with you.", "why": "'Agree' is already a verb, so it doesn't need 'am' in front of it."},
+        {"wrong": "Let's discuss about the budget.", "right": "Let's discuss the budget. / Let's talk about the budget.", "why": "'Discuss' takes its object directly. 'About' belongs with 'talk' or with the noun: 'a discussion about'."},
+        {"wrong": "I am not agreeing to your point.", "right": "I don't agree with your point.", "why": "'Agree' describes a state of mind, so use the simple form. You agree with a person or an opinion."},
+        {"wrong": "We should stress upon road safety.", "right": "We should stress road safety. / We should put stress on road safety.", "why": "The verb 'stress' (like 'emphasise') takes a direct object. 'On' only follows the noun form."}
+      ],
+      "speakingPrompts": [
+        "Give your opinion on whether colleges should ban phones in classrooms. Use at least two reasons.",
+        "The tutor will say that working from home is always better. Disagree politely and explain why.",
+        "Ask the tutor what they think of a recent film or cricket match, then respond to their view.",
+        "In a group discussion on 'Should Hindi be compulsory in all schools?', add to someone else's point and then give your own.",
+        "Tell a friend, honestly but kindly, that you don't like their plan for a weekend trip."
+      ],
+      "exercises": [
+        {"id": "opinions-ex1", "type": "mcq", "question": "In a group discussion, which is the best way to begin giving your view?", "options": ["According to me, ...", "In my opinion, ...", "As per me, ...", "Myself I think, ..."], "answer": 1, "explanation": "'In my opinion' is clear and formal. 'According to me' and 'As per me' sound wrong to most listeners."},
+        {"id": "opinions-ex2", "type": "mcq", "question": "Which sentence is correct?", "options": ["We discussed about the new policy.", "We discussed on the new policy.", "We discussed the new policy.", "We did discussion about the new policy."], "answer": 2, "explanation": "'Discuss' needs no preposition."},
+        {"id": "opinions-ex3", "type": "fill", "sentence": "I see your ___, but I still think the fee is too high.", "answer": "point", "accept": ["point"], "explanation": "'I see your point, but...' acknowledges the other view before you disagree."},
+        {"id": "opinions-ex4", "type": "fill", "sentence": "I completely agree ___ you.", "answer": "with", "accept": ["with"], "explanation": "You agree with a person."},
+        {"id": "opinions-ex5", "type": "mcq", "question": "Your friend says the new metro line is 'totally useless'. You think that's an exaggeration. What's a natural casual reply?", "options": ["Come on, it's not that bad.", "That's a fair point.", "I completely agree.", "According to me, yes."], "answer": 0, "explanation": "'Come on' lightly tells a friend they're exaggerating."},
+        {"id": "opinions-ex6", "type": "mcq", "question": "Which phrase prepares the listener for an opinion they may not like?", "options": ["Plus, ...", "To be honest, ...", "Building on that, ...", "Me too."], "answer": 1, "explanation": "'To be honest' warns the listener that a frank view is coming."},
+        {"id": "opinions-ex7", "type": "fill", "sentence": "The hostel is cheap. ___, it's only five minutes from campus.", "answer": "Plus", "accept": ["Plus", "Also", "Besides"], "explanation": "'Plus' adds another reason that supports the same opinion."},
+        {"id": "opinions-ex8", "type": "mcq", "question": "What does 'That's a fair point' show?", "options": ["You strongly disagree", "You accept that the other person's idea is reasonable", "You want to change the topic", "You didn't hear what they said"], "answer": 1, "explanation": "It admits the other person has made a sensible argument, even if you don't fully agree."}
+      ],
+      "tags": ["discussion", "group-discussion", "professional", "interview"]
+    },
+    {
+      "id": "describing",
+      "title": "Describing people, places and things",
+      "function": "describing",
+      "chapter": "EC-3",
+      "difficulty": 2,
+      "summary": "Describe what someone is like and what they look like, talk about a place and what's in it, and react to other people's descriptions. You'll learn to add detail without sounding like a list.",
+      "keyPhrases": [
+        {"id": "desc-whats-like", "phrase": "What's he like?", "use": "to ask about someone's personality or character", "register": "neutral", "example": "You met the new professor? What's she like?"},
+        {"id": "desc-look-like-q", "phrase": "What does she look like?", "use": "to ask about someone's physical appearance, such as height or hair", "register": "neutral", "example": "I'm picking your cousin up from the station. What does he look like?"},
+        {"id": "desc-looks-just-like", "phrase": "She looks just like ...", "use": "to say one person closely resembles another in appearance", "register": "neutral", "example": "Your daughter looks just like you at that age."},
+        {"id": "desc-sounds-like", "phrase": "Sounds like ...", "use": "to react to someone's story by giving your guess about the situation", "register": "casual", "example": "He cleans the kitchen every night? Sounds like you've got the perfect roommate."},
+        {"id": "desc-quite-character", "phrase": "He's quite a character.", "use": "to describe someone who is unusual or funny in a memorable way", "register": "casual", "example": "Our landlord is quite a character. He names all the plants on the terrace."},
+        {"id": "desc-hardly-ever", "phrase": "hardly ever", "use": "to say that something almost never happens", "register": "neutral", "example": "My brother hardly ever calls unless he needs money."},
+        {"id": "desc-i-mean", "phrase": "I mean, ...", "use": "to explain or give an example of what you have just said", "register": "casual", "example": "She's very organised. I mean, she plans her meals a week ahead."},
+        {"id": "desc-at-least", "phrase": "At least ...", "use": "to point out the one good side of a mostly bad situation", "register": "neutral", "example": "The room is tiny, but at least it has a window."},
+        {"id": "desc-no-wonder", "phrase": "No wonder ...", "use": "to say something isn't surprising, given what you have just learned", "register": "neutral", "example": "You slept at 3 a.m.? No wonder you look tired."},
+        {"id": "desc-exact-opposite", "phrase": "the exact opposite of ...", "use": "to say two people or things are completely different", "register": "neutral", "example": "My sister is the exact opposite of me. She loves parties."},
+        {"id": "desc-kind-of", "phrase": "kind of + adjective", "use": "to soften a description so it sounds less harsh", "register": "casual", "example": "The flat is kind of small, but it's really cosy."},
+        {"id": "desc-theres-a", "phrase": "There's a ... near ...", "use": "to tell someone what can be found in a place", "register": "neutral", "example": "There's a good chai stall right outside the hostel gate."}
+      ],
+      "structures": [
+        {"pattern": "What is + person/place + like? vs What does + person + look like?", "explanation": "'What's she like?' asks about personality or general qualities. 'What does she look like?' asks only about appearance.", "examples": ["What's your new boss like? - Strict but fair.", "What does your boss look like? - Tall, with grey hair and glasses."]},
+        {"pattern": "look / sound / seem + adjective; look / sound + like + noun", "explanation": "Use the adjective alone after these verbs, and add 'like' before a noun or a full clause.", "examples": ["You look tired.", "That sounds like a great plan.", "It looks like the auto strike is still on."]},
+        {"pattern": "There is + singular noun / There are + plural noun", "explanation": "Use these to say what exists in a place. Match 'is' or 'are' to the noun that follows.", "examples": ["There's a park behind my building.", "There are three ATMs on this road."]},
+        {"pattern": "really / quite / a bit / kind of + adjective", "explanation": "Adjust how strong a description is. 'Really' makes it stronger; 'a bit' and 'kind of' make it softer and more polite.", "examples": ["The food was really good.", "The room is a bit dark."]},
+        {"pattern": "X looks like Y / X and Y look alike", "explanation": "'Like' needs something after it. 'Alike' comes at the end, when both people are the subject.", "examples": ["Ravi looks like his father.", "Ravi and his father look alike."]}
+      ],
+      "dialogue": [
+        {"speaker": "Karan", "line": "So how's the new hostel? What's your roommate like?"},
+        {"speaker": "Aman", "line": "He's quite a character. He's from Shillong, plays the guitar and somehow knows every bus route in Delhi."},
+        {"speaker": "Karan", "line": "Sounds like fun. Does he keep the room clean?"},
+        {"speaker": "Aman", "line": "He's the exact opposite of me. I mean, he folds his clothes every morning and his desk is spotless."},
+        {"speaker": "Karan", "line": "No wonder you sound so happy. Your last roommate hardly ever washed a plate."},
+        {"speaker": "Aman", "line": "Don't remind me! The room is kind of small, but it gets a lot of light."},
+        {"speaker": "Karan", "line": "And the area? Is there anything nearby?"},
+        {"speaker": "Aman", "line": "There's a great chai stall right outside the gate, and there are two photocopy shops in the same lane."},
+        {"speaker": "Karan", "line": "At least you won't go hungry before exams. What does he look like? I might have seen him at the fest."},
+        {"speaker": "Aman", "line": "Tall, curly hair, always in a black hoodie. He looks a bit like the lead singer of the college band."},
+        {"speaker": "Karan", "line": "Oh, I know him! He's really friendly."}
+      ],
+      "commonMistakes": [
+        {"wrong": "How does he look? (to ask about appearance in general)", "right": "What does he look like?", "why": "'How does he look?' asks about his state right now, like tired or well. For height, hair and so on, ask 'What does he look like?'"},
+        {"wrong": "She is very much beautiful.", "right": "She is very beautiful.", "why": "Use 'very' alone before an adjective. 'Very much' goes with verbs: 'I like it very much.'"},
+        {"wrong": "He is very talented person.", "right": "He is a very talented person.", "why": "A singular countable noun like 'person' needs 'a' or 'the' in front of it."},
+        {"wrong": "There is many shops near the station.", "right": "There are many shops near the station.", "why": "'Shops' is plural, so the verb is 'are'."},
+        {"wrong": "My cousin sister is visiting.", "right": "My cousin is visiting.", "why": "In English, 'cousin' covers both genders. If it matters, use her name or 'she'."},
+        {"wrong": "The two phones are same to same.", "right": "The two phones are exactly the same.", "why": "'Same to same' is not used outside India. Say 'exactly the same' or, for people, 'exactly alike'."}
+      ],
+      "speakingPrompts": [
+        "Describe your best friend's personality, with one example that shows what they're like.",
+        "Describe what a family member looks like so that someone could recognise them at a railway station.",
+        "Describe your neighbourhood to someone who is thinking of moving there: what's nearby, what's good and what's not.",
+        "Tell the tutor about the best and worst room or flat you've ever lived in.",
+        "Describe a favourite object you own, such as a phone, a bag or a bike, and why it matters to you."
+      ],
+      "exercises": [
+        {"id": "describing-ex1", "type": "mcq", "question": "You want to know about your new manager's personality. Which question do you ask?", "options": ["How does she look?", "What does she look like?", "What's she like?", "How is she looking like?"], "answer": 2, "explanation": "'What's she like?' asks about character. The 'look' questions are about appearance."},
+        {"id": "describing-ex2", "type": "fill", "sentence": "There ___ two bakeries on my street.", "answer": "are", "accept": ["are"], "explanation": "'Bakeries' is plural, so use 'there are'."},
+        {"id": "describing-ex3", "type": "mcq", "question": "You're meeting your friend's brother at the airport and need to recognise him. What do you ask?", "options": ["What's he like?", "What does he look like?", "How does he like?", "Who is he like?"], "answer": 1, "explanation": "'What does he look like?' asks about appearance."},
+        {"id": "describing-ex4", "type": "fill", "sentence": "The twins look exactly ___.", "answer": "alike", "accept": ["alike"], "explanation": "When both people are the subject, use 'alike' at the end."},
+        {"id": "describing-ex5", "type": "mcq", "question": "'He hardly ever calls me' means:", "options": ["He calls me very often", "He almost never calls me", "He calls me loudly", "He called me recently"], "answer": 1, "explanation": "'Hardly ever' means almost never."},
+        {"id": "describing-ex6", "type": "fill", "sentence": "She's ___ very patient teacher.", "answer": "a", "accept": ["a"], "explanation": "'Teacher' is a singular countable noun, so it needs 'a'."},
+        {"id": "describing-ex7", "type": "mcq", "question": "The flat is small and old, but it has a big window. Which sentence fits best?", "options": ["No wonder it's small.", "At least it gets good light.", "I mean, it's huge.", "It's the exact opposite."], "answer": 1, "explanation": "'At least' points out the good side of a mostly bad situation."}
+      ],
+      "tags": ["description", "social", "casual"]
+    },
+    {
+      "id": "striking-up-a-conversation",
+      "title": "Striking up a conversation",
+      "function": "small-talk",
+      "chapter": "EC-4",
+      "difficulty": 3,
+      "summary": "Start a chat with an old friend you bump into or a stranger at an event, keep it going with follow-up questions, and close it warmly. You'll also practise talking about past habits and near-future plans.",
+      "keyPhrases": [
+        {"id": "strike-fancy-running", "phrase": "Fancy running into you here!", "use": "when you unexpectedly meet someone you know in a place you'd never expect to see them", "register": "casual", "example": "Shreya? Fancy running into you here! I thought you lived in Kolkata."},
+        {"id": "strike-for-ages", "phrase": "I haven't seen you for ages.", "use": "to say a very long time has passed since you last met", "register": "casual", "example": "Kabir! I haven't seen you for ages. You look great."},
+        {"id": "strike-whats-up", "phrase": "What's up?", "use": "to greet a friend informally and ask how things are going", "register": "casual", "example": "Hey, what's up? - Not much, just heading to class."},
+        {"id": "strike-up-to", "phrase": "What are you up to these days?", "use": "to ask what someone has been doing lately, such as their work or studies", "register": "casual", "example": "So, what are you up to these days? Still at Infosys?"},
+        {"id": "strike-how-do-you-know", "phrase": "So, how do you know the bride?", "use": "to open a chat with a stranger at a wedding by asking about their link to the couple", "register": "neutral", "example": "So, how do you know the bride? I'm her colleague from Hyderabad."},
+        {"id": "strike-catch-up", "phrase": "We really need to catch up.", "use": "to say you want to meet properly and hear each other's news", "register": "casual", "example": "It's been too long. We really need to catch up over coffee."},
+        {"id": "strike-speaking-of", "phrase": "Speaking of which, ...", "use": "to move to a related topic that the last remark reminded you of", "register": "casual", "example": "The traffic was terrible. Speaking of which, how are you getting home tonight?"},
+        {"id": "strike-the-thing-is", "phrase": "The thing is, ...", "use": "to begin explaining the reason behind a situation or problem", "register": "casual", "example": "I'd love to come. The thing is, my exam is the next morning."},
+        {"id": "strike-fingers-crossed", "phrase": "Fingers crossed.", "use": "to say you are hoping something good will happen", "register": "casual", "example": "I've applied for the Delhi fellowship, so fingers crossed."},
+        {"id": "strike-good-for-you", "phrase": "Good for you!", "use": "to congratulate someone warmly on a decision or achievement", "register": "casual", "example": "You quit your job to start a bakery? Good for you!"},
+        {"id": "strike-no-way", "phrase": "No way!", "use": "to react with surprised delight to unexpected news", "register": "casual", "example": "You're working with my old roommate? No way!"},
+        {"id": "strike-keep-in-touch", "phrase": "Let's keep in touch.", "use": "when parting, to say you want to stay in contact", "register": "neutral", "example": "It was great seeing you. Let's keep in touch this time."},
+        {"id": "strike-let-me-know", "phrase": "Let me know how it goes.", "use": "to ask someone to tell you later how an upcoming event turned out", "register": "neutral", "example": "All the best for the interview tomorrow. Let me know how it goes."}
+      ],
+      "structures": [
+        {"pattern": "Opening question about a shared situation", "explanation": "With strangers, start with what you both have in common right now: the event, the host, the food or the weather. It feels natural and isn't too personal.", "examples": ["So, are you from the bride's side or the groom's?", "Is this your first time at the fest?"]},
+        {"pattern": "Answer + one extra detail + question back", "explanation": "Don't stop at 'yes' or 'fine'. Add something the other person can pick up, then hand the conversation back.", "examples": ["Yes, I'm from Indore. I moved here for work last year. What about you?"]},
+        {"pattern": "used to + verb (past habit) / be used to + verb-ing (familiar with)", "explanation": "'Used to' talks about something that was true before but isn't now. 'Be used to' means something no longer feels strange.", "examples": ["You used to sit in the front row.", "I'm used to the Mumbai rain now."]},
+        {"pattern": "as soon as + present simple, + will + verb", "explanation": "For the future, keep the 'as soon as' part in the present tense, even though the meaning is future.", "examples": ["I'll call you as soon as I land.", "As soon as the results come out, I'll let you know."]},
+        {"pattern": "be about to + verb", "explanation": "Use this for something that will happen very soon.", "examples": ["I was about to message you!", "The baraat is about to arrive."]}
+      ],
+      "dialogue": [
+        {"speaker": "Pooja", "line": "Nikhil? Fancy running into you here! I haven't seen you for ages."},
+        {"speaker": "Nikhil", "line": "Pooja! It's been what, six years? How do you know the groom?"},
+        {"speaker": "Pooja", "line": "He's my cousin, so I'm from the groom's side. What about you?"},
+        {"speaker": "Nikhil", "line": "The bride and I work together in Gurgaon. She invited the whole team."},
+        {"speaker": "Pooja", "line": "No way! So what are you up to these days?"},
+        {"speaker": "Nikhil", "line": "I'm a product manager at a fintech startup. Long hours, but I enjoy it. You used to want to be a doctor, right?"},
+        {"speaker": "Pooja", "line": "I'm doing my MD here in Jaipur, actually. I've just applied for a fellowship in Delhi, so fingers crossed."},
+        {"speaker": "Nikhil", "line": "Good for you! Speaking of Delhi, are you coming to the reception there next week?"},
+        {"speaker": "Pooja", "line": "I was about to book my tickets. The thing is, my exams finish the same day."},
+        {"speaker": "Nikhil", "line": "Well, we really need to catch up properly. Let's keep in touch this time."},
+        {"speaker": "Pooja", "line": "Definitely. And if you're ever in Jaipur, I'll take you to the best kachori place in the old city."}
+      ],
+      "commonMistakes": [
+        {"wrong": "I passed out of college in 2023.", "right": "I graduated from college in 2023.", "why": "Outside India, 'pass out' means to faint. 'Graduate' is understood everywhere."},
+        {"wrong": "I haven't seen you since long.", "right": "I haven't seen you for a long time. / I haven't seen you for ages.", "why": "'Since' needs a starting point, like 'since 2020'. For a length of time, use 'for'."},
+        {"wrong": "Where are you staying? (meaning your permanent home)", "right": "Where do you live?", "why": "In most English, 'stay' suggests somewhere temporary, like a hotel or a relative's house. Use 'live' for your home."},
+        {"wrong": "What's up? - I am fine, thank you.", "right": "What's up? - Not much. How about you?", "why": "'What's up?' asks what's happening, not how you are. A short 'Not much' or a quick bit of news is the usual reply."},
+        {"wrong": "Are you married? Why not? (as a first question to a stranger)", "right": "So, how do you know the couple?", "why": "Questions about marriage, salary or weight can feel intrusive to people you've just met. Start with the event you're both at."}
+      ],
+      "speakingPrompts": [
+        "You bump into a school friend at Pune railway station after five years. Greet them and find out what they're doing now.",
+        "You're seated next to a stranger at a cousin's wedding dinner. Start a conversation and keep it going for at least four turns.",
+        "Tell the tutor about something you used to do as a child that you don't do anymore.",
+        "A friend has just told you they got into a master's programme abroad. React, ask two follow-up questions, and wish them well.",
+        "End a conversation at a party politely because you need to leave, and suggest meeting again."
+      ],
+      "exercises": [
+        {"id": "striking-up-a-conversation-ex1", "type": "mcq", "question": "You see your old school friend at Mumbai airport, which is a surprise. What do you say?", "options": ["Fancy running into you here!", "Nice to meet you.", "See you then.", "What is your good name?"], "answer": 0, "explanation": "'Fancy running into you here' is for unexpectedly meeting someone you already know."},
+        {"id": "striking-up-a-conversation-ex2", "type": "fill", "sentence": "I haven't seen you ___ ages!", "answer": "for", "accept": ["for", "in"], "explanation": "Use 'for' (or 'in') with a length of time. 'Since' needs a starting point."},
+        {"id": "striking-up-a-conversation-ex3", "type": "mcq", "question": "A friend says, 'Hey, what's up?' Which reply is most natural?", "options": ["I am fine, thank you.", "Not much. How about you?", "Yes, I am up.", "Nothing is up, sir."], "answer": 1, "explanation": "'What's up?' asks what's going on. 'Not much' plus a question back is the usual reply."},
+        {"id": "striking-up-a-conversation-ex4", "type": "fill", "sentence": "I'll message you as soon as I ___ home.", "answer": "get", "accept": ["get", "reach"], "explanation": "After 'as soon as', use the present tense even when you mean the future."},
+        {"id": "striking-up-a-conversation-ex5", "type": "mcq", "question": "Which sentence will an international colleague understand correctly?", "options": ["I passed out of IIT in 2022.", "I graduated from IIT in 2022.", "I am passed out from IIT in 2022.", "I did pass out IIT in 2022."], "answer": 1, "explanation": "'Graduated from' is clear everywhere; 'passed out' can sound like you fainted."},
+        {"id": "striking-up-a-conversation-ex6", "type": "fill", "sentence": "When I was in school, I ___ to play cricket every evening.", "answer": "used", "accept": ["used"], "explanation": "'Used to + verb' describes a past habit that has stopped."},
+        {"id": "striking-up-a-conversation-ex7", "type": "mcq", "question": "At a wedding, which is the best way to open a conversation with a stranger?", "options": ["So, how do you know the couple?", "How much do you earn?", "Why are you still single?", "Who are you?"], "answer": 0, "explanation": "Asking about the shared event is friendly and not too personal."}
+      ],
+      "tags": ["small-talk", "social", "party", "casual"]
+    },
+    {
+      "id": "appointments",
+      "title": "Making dates and appointments",
+      "function": "appointments",
+      "chapter": "EC-5",
+      "difficulty": 2,
+      "summary": "Book, suggest, accept and change a time, on the phone or in person. You'll get the prepositions for days and times right and learn polite ways to say a time doesn't work.",
+      "keyPhrases": [
+        {"id": "appt-book", "phrase": "I'd like to book an appointment with ...", "use": "to ask a clinic or office for a time slot with a particular person", "register": "formal", "example": "Hello, I'd like to book an appointment with Dr. Kulkarni, please."},
+        {"id": "appt-are-you-free", "phrase": "Are you free on ...?", "use": "to ask whether someone has time on a particular day", "register": "neutral", "example": "Are you free on Thursday afternoon? I'd like to go over the report."},
+        {"id": "appt-how-about", "phrase": "How about ...?", "use": "to suggest a specific day or time", "register": "neutral", "example": "Monday's packed for me. How about Tuesday at eleven?"},
+        {"id": "appt-lets-say", "phrase": "Let's say ..., then.", "use": "to settle firmly on a time after some back and forth", "register": "casual", "example": "Four is too early for me. Let's say 4:30, then."},
+        {"id": "appt-works-for-me", "phrase": "That works for me.", "use": "to accept a suggested time", "register": "neutral", "example": "Friday at ten? That works for me."},
+        {"id": "appt-cant-make-it", "phrase": "I'm afraid I can't make it.", "use": "to say politely that you won't be able to come at a suggested time", "register": "neutral", "example": "I'm afraid I can't make it on Monday. I'll be in Mumbai."},
+        {"id": "appt-reschedule", "phrase": "Would it be possible to reschedule?", "use": "to ask politely to change the time of a meeting that's already fixed", "register": "formal", "example": "Something urgent has come up at work. Would it be possible to reschedule?"},
+        {"id": "appt-bring-forward", "phrase": "Could we bring it forward to ...?", "use": "to ask to move a meeting to an earlier time", "register": "neutral", "example": "My train is at six. Could we bring it forward to three?"},
+        {"id": "appt-push-back", "phrase": "Can we push it back by ...?", "use": "to ask to move a meeting to a later time", "register": "neutral", "example": "I'm stuck in traffic. Can we push it back by half an hour?"},
+        {"id": "appt-something-came-up", "phrase": "Something's come up.", "use": "to explain, without details, that an unexpected problem stops you from keeping a plan", "register": "neutral", "example": "Sorry, something's come up at home. Can we meet tomorrow instead?"},
+        {"id": "appt-too-much-plate", "phrase": "I've got too much on my plate.", "use": "to explain that you're very busy right now", "register": "casual", "example": "I can't take on the new project. I've got too much on my plate this month."},
+        {"id": "appt-let-you-know", "phrase": "I'll let you know by ...", "use": "to promise to confirm something before a certain time", "register": "neutral", "example": "I need to check with my manager. I'll let you know by this evening."},
+        {"id": "appt-see-you-then", "phrase": "See you then.", "use": "to end a conversation once the time has been fixed", "register": "casual", "example": "Great, Saturday at eight at Vaishali. See you then."}
+      ],
+      "structures": [
+        {"pattern": "in + month/year/part of day; on + day/date; at + clock time", "explanation": "Use the smallest unit to pick the preposition: 'at' for exact times, 'on' for days and dates, 'in' for longer periods. Say 'at night' but 'in the morning'.", "examples": ["The workshop is in March.", "The interview is on Friday, the 12th.", "The call is at 4:30 in the afternoon."]},
+        {"pattern": "Could we / Would it be possible to + verb?", "explanation": "These make a change request sound polite. 'Would it be possible' is the more formal choice, good for clients and senior people.", "examples": ["Could we move the call to Wednesday?", "Would it be possible to meet after lunch?"]},
+        {"pattern": "I'm afraid + negative statement", "explanation": "'I'm afraid' softens bad news. It doesn't mean you are scared.", "examples": ["I'm afraid Thursday doesn't work for me.", "I'm afraid the doctor is fully booked today."]},
+        {"pattern": "Present continuous for fixed plans", "explanation": "When something is already arranged with other people, use 'am/is/are + verb-ing' for the future.", "examples": ["I'm meeting the client on Tuesday.", "We're flying to Kochi next weekend."]},
+        {"pattern": "I'll + verb (decision made while speaking)", "explanation": "Use 'will' for a promise or decision you make on the spot during the conversation.", "examples": ["I'll send you a calendar invite now.", "I'll call the clinic and check."]}
+      ],
+      "dialogue": [
+        {"speaker": "Riya", "line": "Good morning, Mr. Iyer. This is Riya from Nexora. Is this a good time to talk?"},
+        {"speaker": "Mr. Iyer", "line": "Morning, Riya. Yes, go ahead, I have a few minutes."},
+        {"speaker": "Riya", "line": "It's about our review meeting on Thursday at three. I'm afraid something's come up, and our lead engineer can't make it."},
+        {"speaker": "Mr. Iyer", "line": "I see. Could we do Friday instead? I'm free in the morning."},
+        {"speaker": "Riya", "line": "Friday morning works for us. How about 10:30?"},
+        {"speaker": "Mr. Iyer", "line": "I have a call at ten that usually runs long. Can we push it back to 11:30?"},
+        {"speaker": "Riya", "line": "Let's say 11:30, then. Would you prefer to meet online or at your office?"},
+        {"speaker": "Mr. Iyer", "line": "Online is fine. I've got too much on my plate this week to travel."},
+        {"speaker": "Riya", "line": "Understood. I'll send you a calendar invite right after this call."},
+        {"speaker": "Mr. Iyer", "line": "Good. And if your engineer gets free earlier, let me know. I'm happy to bring it forward."},
+        {"speaker": "Riya", "line": "Will do. Thanks for being flexible, Mr. Iyer. See you on Friday."}
+      ],
+      "commonMistakes": [
+        {"wrong": "Can we prepone the meeting to 10?", "right": "Can we bring the meeting forward to 10?", "why": "'Prepone' is common in India, but most international clients won't know it. 'Bring forward' or 'move up' is understood everywhere."},
+        {"wrong": "I will revert back by evening.", "right": "I'll get back to you by this evening.", "why": "'Revert' means to return to an earlier state, so 'revert back' repeats itself, and neither form means 'reply' outside India."},
+        {"wrong": "The meeting is on 5 pm.", "right": "The meeting is at 5 pm.", "why": "Use 'at' for clock times and 'on' for days and dates."},
+        {"wrong": "Let's meet today evening.", "right": "Let's meet this evening.", "why": "With parts of today, English uses 'this': this morning, this afternoon, this evening. ('Tonight' for later.)"},
+        {"wrong": "Kindly do the needful and confirm.", "right": "Could you please confirm the time?", "why": "'Do the needful' sounds old-fashioned and vague. Say exactly what you want the person to do."},
+        {"wrong": "I am out of station on Monday.", "right": "I'm out of town on Monday. / I'm travelling on Monday.", "why": "'Out of station' comes from old Indian official usage and confuses people outside India."}
+      ],
+      "speakingPrompts": [
+        "Call a dental clinic and book a check-up for next week, giving two times that suit you.",
+        "Your friend suggests dinner on Saturday, but you're busy. Say no politely and suggest two other options.",
+        "Tell your manager you need to move tomorrow's one-on-one to a later time, and explain briefly why.",
+        "A client asks to bring a meeting forward by a day. Accept, confirm the new date and time, and say what you'll send them.",
+        "Describe your schedule for next week using in, on and at correctly."
+      ],
+      "exercises": [
+        {"id": "appointments-ex1", "type": "fill", "sentence": "The interview is ___ Friday.", "answer": "on", "accept": ["on"], "explanation": "Use 'on' with days and dates."},
+        {"id": "appointments-ex2", "type": "fill", "sentence": "Let's meet ___ 4:30 near the main gate.", "answer": "at", "accept": ["at"], "explanation": "Use 'at' with exact clock times."},
+        {"id": "appointments-ex3", "type": "mcq", "question": "You need to move a call with a client in London from 3 pm to 1 pm. Which sounds best?", "options": ["Can we prepone it to 1?", "Can we bring it forward to 1?", "Can we push it back to 1?", "Can we revert it to 1?"], "answer": 1, "explanation": "'Bring forward' means move earlier and is understood everywhere. 'Push back' means later."},
+        {"id": "appointments-ex4", "type": "mcq", "question": "'Can we push the meeting back by an hour?' means:", "options": ["Make it an hour earlier", "Make it an hour later", "Cancel it", "Make it last an hour"], "answer": 1, "explanation": "'Push back' moves an event to a later time."},
+        {"id": "appointments-ex5", "type": "mcq", "question": "Which reply accepts a suggested time?", "options": ["I'm afraid I can't make it.", "That works for me.", "Something's come up.", "I've got too much on my plate."], "answer": 1, "explanation": "'That works for me' says yes to the suggested time. The others explain why you can't."},
+        {"id": "appointments-ex6", "type": "fill", "sentence": "Let me check with my team. I'll get ___ to you by this evening.", "answer": "back", "accept": ["back"], "explanation": "'Get back to someone' means to reply to them later."},
+        {"id": "appointments-ex7", "type": "mcq", "question": "Which sentence is correct?", "options": ["Let's meet today evening.", "Let's meet this evening.", "Let's meet in this evening.", "Let's meet on evening today."], "answer": 1, "explanation": "For part of today, use 'this' with no preposition: 'this evening'."}
+      ],
+      "tags": ["scheduling", "professional", "phone"]
+    },
+    {
+      "id": "wants-needs",
+      "title": "Expressing wants and needs",
+      "function": "wants-needs",
+      "chapter": "EC-6",
+      "difficulty": 2,
+      "summary": "Say clearly what you want, what you really need and what you can live without, whether you're flat-hunting, shopping or asking your team for help. You'll learn how strong each word is, from 'I'd like' to 'I need'.",
+      "keyPhrases": [
+        {"id": "need-looking-for", "phrase": "I'm looking for ...", "use": "to tell an agent or shop assistant what you are trying to find", "register": "neutral", "example": "I'm looking for a one-bedroom flat near Gachibowli."},
+        {"id": "need-id-like", "phrase": "I'd like ...", "use": "to say politely what you want, when you're not sure you'll get it", "register": "neutral", "example": "I'd like a room with a balcony, if possible."},
+        {"id": "need-i-need", "phrase": "I need ...", "use": "to say something is essential, not just nice to have", "register": "neutral", "example": "I need to be within walking distance of the office."},
+        {"id": "need-have-to", "phrase": "I have to ...", "use": "to talk about a duty or rule you must follow", "register": "neutral", "example": "I have to be at the office by nine, so I can't come for breakfast."},
+        {"id": "need-have-in-mind", "phrase": "What do you have in mind?", "use": "to ask someone to describe the kind of thing they want", "register": "neutral", "example": "A birthday gift for your dad? What do you have in mind?"},
+        {"id": "need-dont-mind", "phrase": "I don't mind ...", "use": "to say something is acceptable to you and doesn't bother you", "register": "neutral", "example": "I don't mind a higher floor, as long as there's a lift."},
+        {"id": "need-would-rather", "phrase": "I'd rather ...", "use": "to say which of two options you'd choose", "register": "neutral", "example": "I'd rather pay a bit more than share a room."},
+        {"id": "need-preferably", "phrase": "preferably", "use": "to add your first choice without making it a strict condition", "register": "neutral", "example": "Something in Kondapur, preferably on a quiet street."},
+        {"id": "need-deal-breaker", "phrase": "That's a deal-breaker for me.", "use": "to say one problem would make you reject the whole option", "register": "casual", "example": "No water in the mornings? That's a deal-breaker for me."},
+        {"id": "need-budget", "phrase": "My budget is around ...", "use": "to tell someone roughly how much you can spend", "register": "neutral", "example": "My budget is around twenty thousand a month, including maintenance."},
+        {"id": "need-could-i-have", "phrase": "Could I have ..., please?", "use": "to ask for something politely in a shop, office or restaurant", "register": "neutral", "example": "Could I have a copy of the agreement, please?"},
+        {"id": "need-heads-up", "phrase": "Thanks for the heads-up.", "use": "to thank someone for warning you about something in advance", "register": "casual", "example": "The landlord visits on Sundays? Thanks for the heads-up."},
+        {"id": "need-one-more-thing", "phrase": "One more thing, ...", "use": "to add a last point or question you almost forgot", "register": "neutral", "example": "One more thing: is the deposit refundable?"},
+        {"id": "need-go-to", "phrase": "my go-to person for ...", "use": "to name the person you always rely on first for a certain kind of help", "register": "casual", "example": "Ask Imran. He's my go-to person for laptop problems."}
+      ],
+      "structures": [
+        {"pattern": "want + noun / want + to + verb / want + person + to + verb", "explanation": "When you want someone else to act, put the person straight after 'want', then 'to + verb'. Don't use 'want that'.", "examples": ["I want a quieter room.", "I want to move next month.", "I want you to check the lease."]},
+        {"pattern": "would like + noun / would like + to + verb", "explanation": "'Would like' is the polite form of 'want'. It's the safe choice with strangers, shops and seniors.", "examples": ["I'd like a window seat.", "We'd like to see the flat this evening."]},
+        {"pattern": "need / have to / be required to", "explanation": "'Need' is about what's essential to you. 'Have to' is about duties and rules. 'Be required to' is formal and points to an authority.", "examples": ["I need a laptop for this course.", "I have to pay rent by the fifth.", "Tenants are required to register with the police."]},
+        {"pattern": "I don't mind + noun or verb-ing", "explanation": "Use this to show flexibility. It means 'that's fine with me'.", "examples": ["I don't mind sharing the kitchen.", "I don't mind a small room."]},
+        {"pattern": "would rather + verb + than + verb", "explanation": "Compare two actions. Both verbs stay in the base form.", "examples": ["I'd rather walk than take an auto.", "She'd rather live alone than share."]}
+      ],
+      "dialogue": [
+        {"speaker": "Mr. Reddy", "line": "Welcome, please sit. Tell me, what kind of flat do you have in mind?"},
+        {"speaker": "Vikram", "line": "I'm looking for a one-bedroom place near Gachibowli, preferably within walking distance of my office."},
+        {"speaker": "Mr. Reddy", "line": "Only for you, or with family?"},
+        {"speaker": "Vikram", "line": "Just me for now. I'd rather live alone, but I don't mind sharing a bigger flat if rents are too high."},
+        {"speaker": "Mr. Reddy", "line": "And your budget?"},
+        {"speaker": "Vikram", "line": "Around eighteen thousand a month, including maintenance."},
+        {"speaker": "Mr. Reddy", "line": "For that, you'll get something clean, but maybe no balcony. Do you need parking?"},
+        {"speaker": "Vikram", "line": "Not really, I don't have a car. But I need a reliable water supply. No water is a deal-breaker for me."},
+        {"speaker": "Mr. Reddy", "line": "Understood. I'll show you two flats this evening. One more thing: most owners here ask for a two-month deposit."},
+        {"speaker": "Vikram", "line": "Thanks for the heads-up. Could I have both addresses, please? I'd like to check the commute first."},
+        {"speaker": "Mr. Reddy", "line": "Of course. I'll send the locations on WhatsApp right away."}
+      ],
+      "commonMistakes": [
+        {"wrong": "I want that you check the flat today.", "right": "I want you to check the flat today.", "why": "'Want' is followed by the person and then 'to + verb', not by a 'that' clause."},
+        {"wrong": "Can you borrow me your charger?", "right": "Can you lend me your charger? / Can I borrow your charger?", "why": "You borrow from someone; someone lends to you."},
+        {"wrong": "I have a doubt about the rent.", "right": "I have a question about the rent.", "why": "Outside India, 'doubt' means you suspect something is wrong. If you just want information, it's a 'question'."},
+        {"wrong": "I am needing a bigger room.", "right": "I need a bigger room.", "why": "'Need' and 'want' describe states, so they normally stay in the simple form."},
+        {"wrong": "Give me one water bottle.", "right": "Could I have a bottle of water, please?", "why": "A bare command can sound rude to a stranger, and English uses 'a' rather than 'one' unless the number matters."}
+      ],
+      "speakingPrompts": [
+        "You're calling a broker about renting a flat. Describe what you want, what you need and your budget.",
+        "Tell a shop assistant you're looking for a laptop for college. Say what's essential and what you don't mind compromising on.",
+        "In a team meeting, explain that you need help from another team to finish your task, and say exactly what you need by when.",
+        "Compare two job offers: say which you'd rather take and why.",
+        "Your friend is planning a group trip. Say what you'd like to do, and one thing that would be a deal-breaker for you."
+      ],
+      "exercises": [
+        {"id": "wants-needs-ex1", "type": "mcq", "question": "Which sentence is correct?", "options": ["I want that you call the owner.", "I want you to call the owner.", "I want you call the owner.", "I am wanting you to call the owner."], "answer": 1, "explanation": "The pattern is 'want + person + to + verb'."},
+        {"id": "wants-needs-ex2", "type": "fill", "sentence": "Could you ___ me your charger for a minute?", "answer": "lend", "accept": ["lend"], "explanation": "Someone lends something to you. You borrow something from them."},
+        {"id": "wants-needs-ex3", "type": "mcq", "question": "Living near the metro is essential for you. Which sentence says so most strongly?", "options": ["I'd like to live near the metro.", "I don't mind living near the metro.", "I need to live near the metro.", "I'd rather live near the metro."], "answer": 2, "explanation": "'Need' marks something as essential. The others are preferences."},
+        {"id": "wants-needs-ex4", "type": "fill", "sentence": "I don't mind ___ a flat with one more person. (share)", "answer": "sharing", "accept": ["sharing"], "explanation": "'Don't mind' is followed by the -ing form."},
+        {"id": "wants-needs-ex5", "type": "mcq", "question": "At a cafe counter, which is the most polite?", "options": ["Give me one cold coffee.", "Could I have a cold coffee, please?", "One cold coffee, do it.", "I am needing cold coffee."], "answer": 1, "explanation": "'Could I have ..., please?' is the standard polite request."},
+        {"id": "wants-needs-ex6", "type": "fill", "sentence": "I'd rather walk ___ take an auto.", "answer": "than", "accept": ["than"], "explanation": "'Would rather' compares two actions with 'than'."},
+        {"id": "wants-needs-ex7", "type": "mcq", "question": "Your friend warns you that the landlord is strict about late-night guests. You reply:", "options": ["Thanks for the heads-up.", "One more thing.", "Preferably.", "My budget is around that."], "answer": 0, "explanation": "'Thanks for the heads-up' thanks someone for an advance warning."}
+      ],
+      "tags": ["requests", "shopping", "housing", "professional"]
+    }
+  ]
+}
